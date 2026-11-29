@@ -10,3 +10,4 @@ tests/aceite/compra.test.tsx
 tests/aceite/restante.test.tsx
 tests/aceite/entrega.test.tsx
 tests/aceite/cobertura.test.tsx
+tests/aceite/corredor.test.tsx

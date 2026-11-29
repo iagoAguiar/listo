@@ -119,13 +119,16 @@ describe("R21 / R22: cabeçalho duplo e item marcado no fim", () => {
 });
 
 describe("R23: preço e quantidade editáveis no modo compra", () => {
-  it("recalcula o total ao mudar o preço do item", async () => {
+  it("esconde o preço até Ajustar e recalcula o total ao mudar", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
     await repo.adicionarItem(lista.id, { nome: "Arroz", quantidadeMilesimos: 2000, precoUnitarioCentavos: 1250 });
 
     renderizar(`/listas/${lista.id}/compra`, repo);
 
+    expect(await screen.findByTestId("linha-item-arroz")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/preço de arroz/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: /ajustar/i }));
     const preco = await screen.findByLabelText(/preço de arroz/i);
     await user.clear(preco);
     await user.type(preco, "20,00");
@@ -138,17 +141,19 @@ describe("R23: preço e quantidade editáveis no modo compra", () => {
 });
 
 describe("R24 / R25: item rápido no modo compra", () => {
-  it("adiciona já marcado como adquirido e soma no carrinho", async () => {
+  it("abre a folha no Adicionar, sem checkbox de catálogo, e soma no carrinho", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
     await repo.adicionarItem(lista.id, { nome: "Arroz", quantidadeMilesimos: 1000, precoUnitarioCentavos: 2500 });
 
     renderizar(`/listas/${lista.id}/compra`, repo);
 
-    await user.click(await screen.findByRole("button", { name: "+" }));
+    expect(await screen.findByTestId("linha-item-arroz")).toBeInTheDocument();
+    expect(screen.queryByLabelText(/novo item/i)).not.toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Adicionar" }));
     await user.type(screen.getByLabelText(/novo item/i), "Sabão");
     await user.type(screen.getByLabelText(/^preço$/i), "9,99");
-    expect(screen.getByLabelText(/salvar este produto no meu catálogo/i)).toBeChecked();
+    expect(screen.queryByLabelText(/salvar este produto no meu catálogo/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: /adicionar e marcar/i }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(2));

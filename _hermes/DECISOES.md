@@ -74,3 +74,11 @@ os commits de fatia direto (build + QA + push verificados antes). `develop` só 
 quando houver segundo colaborador ou release para fora.
 **Consequência:** sem branches descartáveis por fatia; o histórico linear de `main` é o
 registro. Merge em `main` de release publicada continua exigindo fala do Iago.
+
+## D-007 — Compra no corredor: recibo primeiro, formulário na folha
+
+**Data:** 2026-11-29 · **Aprovação:** A-08, fala literal: "Sim está aprovado"
+**Contexto:** o critique do celular (22/40) propôs inverter o pedido de 23/11 (formulário sempre no topo). O protótipo em `_hermes/prototipos/alta/compra-corredor/` foi o que ele viu.
+**Decisão:** no modo compra o formulário não nasce aberto. O número grande é "ainda cabe" = orçamento − soma dos itens adquiridos; se negativo, "estourou". "Total estimado" e "Total no carrinho" continuam na tela, em segundo plano. Adicionar abre uma folha no polegar (nome, quantidade, preço, "Adicionar e marcar"). O catálogo grava em silêncio, sem checkbox. Quantidade e preço do item só aparecem em "Ajustar". "Nova lista" fica na zona do polegar em Início e Listas. D-005 não muda: `valor_final_centavos` segue a soma de todos os itens.
+**Consequência:** dois testes congelados em `tests/aceite/restante.test.tsx` (R23, preço visível sem Ajustar; R24/R25, botão "+" e checkbox de catálogo) contradizem esta decisão. Fala de 2026-11-29 "Sim" autoriza `tests.unlock` só para esse arquivo. O oráculo volta a congelar depois da edição.
+
