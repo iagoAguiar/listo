@@ -2,7 +2,7 @@
 
 **Fase:** Compra no corredor construída. 98 testes verdes. Ainda não publicado.
 **Quando:** 2026-11-29 20:54
-**Repo:** `github.com/iagoAguiar/listo` (público) · `main` = `origin/main` · HEAD `5c1d9b3` (2026-11-23)
+**Repo:** `github.com/iagoAguiar/listo` (público) · fatia local em `6056049`, sem push
 **Site:** https://iagoaguiar.github.io/listo/ — HTTP 200 conferido hoje.
 **Gate:** aberto. `spec.approved` sha256 `5867893f…` bate com `_hermes/spec.md`.
 
