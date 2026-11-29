@@ -76,10 +76,9 @@ recua. Uso com uma mão, no corredor, com luz ruim e dedão.
 - **Telas de tarefa** (detalhe, compra, finalizar, formulário): sem barra. Voltar é link no topo,
   e o botão de ação fica fixo embaixo, acima da safe area.
 - Roteamento continua o do React Router — voltar do navegador funciona porque nada usa `replace`.
-- Lista não concluída, aberta em Listas, cai direto no modo compra. Nome, quantidade e preço
-  já estão no topo: nenhum toque para revelar o formulário. O "+" só devolve o foco ao nome.
-  Depois de adicionar, o foco volta ao nome. Lista concluída continua no detalhe, só leitura.
-- Classificação: REUSE do formulário e do rodapé. Sem componente novo.
+- Lista não concluída, aberta em Listas, cai direto no modo compra. O formulário não nasce aberto (D-007, A-08). "Adicionar" abre uma folha no polegar. Lista concluída continua no detalhe, só leitura.
+- "Nova lista" não é uma terceira aba. Fica fixo acima da barra, no polegar, em Início e Listas.
+- Classificação: EXTEND da linha de item (editar só no Ajustar) e CREATE da folha inferior.
 
 ## O que este sistema não faz
 

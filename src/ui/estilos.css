@@ -340,6 +340,51 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 }
 .compositor button[type="submit"] { min-height: 48px; }
 
+.linha-edicao .discreto { grid-column: 1 / -1; justify-self: start; }
+
+.hero-saldo { padding: 4px 0 12px; }
+.folha {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 20;
+  margin: 0 auto;
+  max-width: 520px;
+  background: var(--superficie);
+  border-radius: 16px 16px 0 0;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  padding: 16px 16px calc(16px + var(--seguro-baixo));
+}
+.folha button[type="submit"],
+.rodape-acao .botao { min-height: 52px; width: 100%; }
+.link-finalizar {
+  display: block;
+  text-align: center;
+  min-height: 44px;
+  line-height: 44px;
+}
+.acao-linha {
+  border: none;
+  background: transparent;
+  color: var(--destaque);
+  min-height: 44px;
+  font-weight: 650;
+  padding: 0;
+}
+.acao-polegar {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: calc(var(--barra) + var(--seguro-baixo) + 8px);
+  z-index: 6;
+  max-width: 488px;
+  margin-inline: auto;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tela.com-polegar { padding-bottom: calc(var(--barra) + var(--seguro-baixo) + 84px); }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }

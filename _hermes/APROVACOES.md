@@ -9,7 +9,8 @@
 | A-06 | Renumerar RF duplicados (006/007) e padronizar o nome **ListO** no doc | sim | baixo | ✅ aprovado 2026-11-22 |
 | A-05 | Stack técnica (detalhada em D-003) | Vite + React 19 + TS strict + Dexie + Zustand + Tailwind + Vitest/Playwright + PWA | alto depois de 1 fatia | ✅ aprovado 2026-11-22 |
 | A-05b | Backend da V1 (detalhado em D-004) | FastAPI + Postgres (Supabase descartado pelo Iago) | alto depois de 1 fatia | ✅ aprovado 2026-11-22 |
-| A-07 | Aprovar `_hermes/spec.md` do MVP (R1–R45 / CA-R1–CA-R45) | aprovar | alto | ⏳ aguardando fala final |
+| A-07 | Aprovar `_hermes/spec.md` do MVP (R1–R45 / CA-R1–CA-R45) | aprovar | alto | ✅ aprovado 2026-11-22 (fala "Aprovado"; gate `5867893f…`) |
+| A-08 | Protótipo alta `compra-corredor`: recibo primeiro, saldo grande, adicionar na folha do polegar, sem checkbox de catálogo, ajustar só sob demanda | aprovar como mostrado | médio | ✅ aprovado 2026-11-29, fala "Sim está aprovado" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."

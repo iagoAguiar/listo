@@ -22,7 +22,9 @@ export default function ModoCompra() {
   const [novoNome, setNovoNome] = useState("");
   const [novoPreco, setNovoPreco] = useState("");
   const [novaQuantidade, setNovaQuantidade] = useState("1");
-  const [salvarNoCatalogo, setSalvarNoCatalogo] = useState(true);
+  const [folhaAberta, setFolhaAberta] = useState(false);
+  const [ajustandoId, setAjustandoId] = useState<string | null>(null);
+  const [removido, setRemovido] = useState<ItemRegistro | null>(null);
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
@@ -34,6 +36,12 @@ export default function ModoCompra() {
     void recarregar();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id, repo]);
+
+  useEffect(() => {
+    if (!removido) return undefined;
+    const relogio = setTimeout(() => setRemovido(null), 8000);
+    return () => clearTimeout(relogio);
+  }, [removido]);
 
   useEffect(() => {
     if (!lista || lista.status !== "planejamento" || iniciou.current) return;
@@ -57,6 +65,10 @@ export default function ModoCompra() {
       ativo = false;
     };
   }, [novoNome, repo]);
+
+  useEffect(() => {
+    if (folhaAberta) campoNome.current?.focus();
+  }, [folhaAberta]);
 
   if (!lista) return <main className="tela">Carregando…</main>;
 
@@ -126,12 +138,29 @@ export default function ModoCompra() {
       setNovoPreco("");
       setNovaQuantidade("1");
       setSugestoes([]);
+      setFolhaAberta(false);
       await recarregar();
-      campoNome.current?.focus();
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^item inválido: /, ""));
     }
   }
+
+  async function remover(item: ItemRegistro) {
+    setErro("");
+    await repo.removerItem(item.id);
+    setAjustandoId(null);
+    setRemovido(item);
+    await recarregar();
+  }
+
+  async function desfazer() {
+    if (!removido) return;
+    await repo.restaurarItem(removido);
+    setRemovido(null);
+    await recarregar();
+  }
+
+  const aindaCabe = lista.orcamento_centavos - noCarrinho;
 
   return (
     <main className="tela tarefa compra">
@@ -140,7 +169,15 @@ export default function ModoCompra() {
         <h1>{lista.nome}</h1>
       </header>
 
-      <form className="formulario compositor" onSubmit={adicionarRapido}>
+      <section className="hero-saldo" data-testid="ainda-cabe">
+        <span className="rotulo">{aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
+        <strong className={aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}>
+          {formatarBRL(aindaCabe)}
+        </strong>
+      </section>
+
+      {folhaAberta ? (
+      <form className="formulario folha" onSubmit={adicionarRapido}>
         <div className="compositor-campos">
           <label>
             Novo item
@@ -171,14 +208,6 @@ export default function ModoCompra() {
             />
           </label>
         </div>
-        <label className="checkbox">
-          <input
-            type="checkbox"
-            checked={salvarNoCatalogo}
-            onChange={(e) => setSalvarNoCatalogo(e.target.checked)}
-          />
-          Salvar este produto no meu catálogo
-        </label>
         {sugestoes.length > 0 ? (
           <ul className="sugestoes">
             {sugestoes.map((sugestao) => (
@@ -195,8 +224,12 @@ export default function ModoCompra() {
             {erro}
           </p>
         ) : null}
+        <button type="button" className="botao-secundario" onClick={() => setFolhaAberta(false)}>
+          Fechar
+        </button>
         <button type="submit">Adicionar e marcar</button>
       </form>
+      ) : null}
 
       <section className="cartao totais duplo">
         <div>
@@ -241,43 +274,59 @@ export default function ModoCompra() {
                 </strong>
               </label>
 
-              <div className="linha-edicao">
-                <input
-                  key={`qtd-${item.id}-${item.quantidade_milesimos}`}
-                  aria-label={`Quantidade de ${item.nome}`}
-                  inputMode="decimal"
-                  defaultValue={formatarQuantidade(item.quantidade_milesimos)}
-                  onChange={(e) => {
-                    e.target.value = e.target.value.replace(/[^\d.,]/g, "");
-                  }}
-                  onBlur={(e) => void salvarEdicao(item, "quantidade", e.target.value)}
-                />
-                <input
-                  key={`preco-${item.id}-${item.preco_unitario_centavos}`}
-                  aria-label={`Preço de ${item.nome}`}
-                  inputMode="numeric"
-                  defaultValue={mascararDinheiro(String(item.preco_unitario_centavos))}
-                  onChange={(e) => {
-                    e.target.value = mascararDinheiro(e.target.value);
-                  }}
-                  onBlur={(e) => void salvarEdicao(item, "preco", e.target.value)}
-                />
-              </div>
+              <button
+                type="button"
+                className="acao-linha"
+                onClick={() => setAjustandoId(ajustandoId === item.id ? null : item.id)}
+              >
+                Ajustar
+              </button>
+              {ajustandoId === item.id ? (
+                <div className="linha-edicao">
+                  <input
+                    key={`qtd-${item.id}-${item.quantidade_milesimos}`}
+                    aria-label={`Quantidade de ${item.nome}`}
+                    inputMode="decimal"
+                    defaultValue={formatarQuantidade(item.quantidade_milesimos)}
+                    onChange={(e) => {
+                      e.target.value = e.target.value.replace(/[^\d.,]/g, "");
+                    }}
+                    onBlur={(e) => void salvarEdicao(item, "quantidade", e.target.value)}
+                  />
+                  <input
+                    key={`preco-${item.id}-${item.preco_unitario_centavos}`}
+                    aria-label={`Preço de ${item.nome}`}
+                    inputMode="numeric"
+                    defaultValue={mascararDinheiro(String(item.preco_unitario_centavos))}
+                    onChange={(e) => {
+                      e.target.value = mascararDinheiro(e.target.value);
+                    }}
+                    onBlur={(e) => void salvarEdicao(item, "preco", e.target.value)}
+                  />
+                  <button type="button" className="discreto" onClick={() => void remover(item)}>
+                    Remover
+                  </button>
+                </div>
+              ) : null}
             </li>
           );
         })}
       </ul>
 
-      <footer className="rodape-acao duplo">
-        <button
-          type="button"
-          aria-label="+"
-          className="botao-secundario"
-          onClick={() => campoNome.current?.focus()}
-        >
-          +
+      {removido ? (
+        <div className="aviso acao-desfazer" role="status">
+          Item removido.{" "}
+          <button type="button" onClick={() => void desfazer()}>
+            Desfazer
+          </button>
+        </div>
+      ) : null}
+
+      <footer className="rodape-acao">
+        <button type="button" className="botao" onClick={() => setFolhaAberta(true)}>
+          Adicionar
         </button>
-        <Link className="botao" to={`/listas/${id}/finalizar`}>
+        <Link className="link-finalizar" to={`/listas/${id}/finalizar`}>
           Finalizar compra
         </Link>
       </footer>

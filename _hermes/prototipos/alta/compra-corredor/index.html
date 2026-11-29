@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ListO — protótipo · compra no corredor</title>
+<style>
+  :root {
+    color-scheme: light;
+    --fundo: #ecfdf5;
+    --superficie: #ffffff;
+    --texto: #0f172a;
+    --suave: #475569;
+    --linha: #d1e7e0;
+    --destaque: #047857;
+    --destaque-forte: #065f46;
+    --perigo: #dc2626;
+    --ok: #047857;
+    --ok-fundo: #d1fae5;
+    --ok-texto: #065f46;
+    --aviso-fundo: #fef3c7;
+    --aviso-texto: #92400e;
+    --perigo-fundo: #fee2e2;
+    --perigo-texto: #b91c1c;
+    --mudo: #eef2f1;
+    --anel: #047857;
+    --raio: 14px;
+    --raio-controle: 12px;
+    --espaco: 16px;
+    --barra: 64px;
+    --seguro-baixo: env(safe-area-inset-bottom, 0px);
+    --seguro-cima: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    background: #d7e8e1;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, a, input { -webkit-tap-highlight-color: transparent; }
+  button, input { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--anel); outline-offset: 2px; }
+  a { color: var(--destaque); text-decoration: none; font-weight: 650; }
+  h1, h2, p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  .faixa-proto {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 16px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 13px;
+  }
+  .faixa-proto a { color: #a7f3d0; font-weight: 650; }
+  .faixa-proto button {
+    background: transparent;
+    border: 0;
+    color: #fff;
+    min-height: 44px;
+    padding: 0 4px;
+    font-weight: 650;
+  }
+  .faixa-acoes { display: flex; gap: 12px; align-items: center; white-space: nowrap; }
+
+  .app {
+    width: 100%;
+    max-width: 420px;
+    flex: 1;
+    min-height: 0;
+    margin: 0 auto;
+    background: var(--fundo);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  @media (min-width: 520px) {
+    body { display: block; height: auto; padding: 24px 0 40px; }
+    .app {
+      flex: none;
+      min-height: 844px;
+      height: 844px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--linha);
+    }
+  }
+
+  .tela {
+    flex: 1;
+    overflow: auto;
+    padding: calc(12px + var(--seguro-cima)) var(--espaco) calc(var(--barra) + 76px + var(--seguro-baixo));
+  }
+  .tela.tarefa { padding-bottom: calc(108px + var(--seguro-baixo)); }
+  .cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 48px;
+    margin-bottom: 16px;
+  }
+  .cabecalho h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+  .voltar {
+    min-height: 48px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 15px;
+  }
+  .rotulo { font-size: 13px; color: var(--suave); font-weight: 650; }
+  .suave { color: var(--suave); font-size: 15px; }
+  .dinheiro {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .valor { font-variant-numeric: tabular-nums; font-weight: 650; }
+
+  .hero {
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .hero .dinheiro { color: var(--ok); margin: 4px 0 8px; }
+  .hero.estourou { background: var(--perigo-fundo); border-color: #fecaca; }
+  .hero.estourou .dinheiro { color: var(--perigo); }
+  .hero .linha-meta { font-size: 15px; color: var(--suave); }
+
+  .grupo { margin: 8px 0 4px; font-size: 13px; color: var(--suave); font-weight: 650; }
+  .item {
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 4px 14px 8px;
+    margin-bottom: 8px;
+  }
+  .item.marcado { background: var(--ok-fundo); border-color: #a7f3d0; }
+  .linha-principal {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    min-height: 64px;
+    cursor: pointer;
+  }
+  .linha-principal input {
+    width: 28px;
+    height: 28px;
+    accent-color: var(--destaque);
+  }
+  .nome { font-weight: 650; display: block; overflow-wrap: anywhere; }
+  .item.marcado .nome { text-decoration: line-through; color: var(--suave); }
+  .detalhe { display: block; font-size: 13px; color: var(--suave); }
+  .ajustar, .remover, .discreto {
+    min-height: 48px;
+    border: 0;
+    background: transparent;
+    color: var(--suave);
+    font-weight: 650;
+    padding: 0;
+    text-align: left;
+  }
+  .remover { color: var(--perigo); }
+  .painel {
+    display: grid;
+    gap: 8px;
+    padding-bottom: 8px;
+  }
+  .painel[hidden] { display: none; }
+  .passo {
+    display: grid;
+    grid-template-columns: 48px 1fr 48px;
+    gap: 8px;
+    align-items: center;
+  }
+  .passo button, .icone {
+    min-height: 48px;
+    min-width: 48px;
+    border-radius: var(--raio-controle);
+    border: 1px solid var(--linha);
+    background: var(--superficie);
+    font-size: 22px;
+    font-weight: 650;
+  }
+  .passo input, label input, .campo input {
+    width: 100%;
+    min-height: 48px;
+    border: 1px solid var(--linha);
+    border-radius: var(--raio-controle);
+    padding: 8px 12px;
+    background: var(--superficie);
+    font-variant-numeric: tabular-nums;
+  }
+  label.campo { display: grid; gap: 4px; font-size: 13px; font-weight: 650; color: var(--suave); }
+  .grade-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; align-items: end; }
+
+  .cartao {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 14px;
+    margin-bottom: 8px;
+    min-height: 72px;
+    color: inherit;
+    font-weight: 500;
+  }
+  .cartao .nome { font-weight: 650; }
+  .bloco-direita { text-align: right; display: grid; gap: 4px; justify-items: end; }
+  .etiqueta {
+    font-size: 12px;
+    font-weight: 650;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--mudo);
+    color: var(--suave);
+  }
+  .etiqueta.comprando { background: var(--aviso-fundo); color: var(--aviso-texto); }
+  .etiqueta.concluida { background: var(--ok-fundo); color: var(--ok-texto); }
+  .vazio {
+    background: var(--superficie);
+    border: 1px dashed var(--linha);
+    border-radius: var(--raio);
+    padding: 24px 16px;
+    text-align: center;
+    color: var(--suave);
+  }
+  .vazio strong { display: block; color: var(--texto); margin-bottom: 4px; }
+
+  .rodape, .polegar {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    padding: 12px 16px calc(12px + var(--seguro-baixo));
+    background: var(--superficie);
+    border-top: 1px solid var(--linha);
+    z-index: 5;
+  }
+  .polegar { bottom: calc(var(--barra) + var(--seguro-baixo)); border-top: 0; background: transparent; padding-bottom: 8px; }
+  .rodape.duplo, .acoes {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 8px;
+  }
+  button.primario, a.primario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 52px;
+    border: 0;
+    border-radius: var(--raio-controle);
+    background: var(--destaque);
+    color: #fff;
+    font-weight: 700;
+    width: 100%;
+  }
+  button.primario:active { background: var(--destaque-forte); }
+  button.secundario {
+    min-height: 52px;
+    border-radius: var(--raio-controle);
+    border: 1px solid var(--linha);
+    background: var(--superficie);
+    color: var(--destaque);
+    font-weight: 700;
+  }
+  .barra {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: calc(var(--barra) + var(--seguro-baixo));
+    padding-bottom: var(--seguro-baixo);
+    display: flex;
+    background: var(--superficie);
+    border-top: 1px solid var(--linha);
+    z-index: 6;
+  }
+  .barra a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 48px;
+    color: var(--suave);
+    font-size: 12px;
+    font-weight: 650;
+  }
+  .barra a.ativo { color: var(--destaque); }
+  .barra svg { display: block; }
+
+  .cortina {
+    position: absolute;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.4);
+    z-index: 8;
+  }
+  .cortina[hidden] { display: none; }
+  .folha {
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    z-index: 9;
+    background: var(--superficie);
+    border-radius: 20px 20px 0 0;
+    border-top: 1px solid var(--linha);
+    padding: 8px 16px calc(16px + var(--seguro-baixo));
+    max-height: 88%;
+    overflow: auto;
+  }
+  .folha[hidden] { display: none; }
+  .alca {
+    width: 40px; height: 4px; border-radius: 999px;
+    background: var(--linha); margin: 4px auto 12px;
+  }
+  .folha header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 48px;
+    margin-bottom: 8px;
+  }
+  .folha header h2 { font-size: 20px; letter-spacing: -0.02em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+  .chips button {
+    min-height: 44px;
+    border-radius: 999px;
+    border: 1px solid var(--linha);
+    background: #f4fbf8;
+    padding: 0 14px;
+    font-weight: 650;
+  }
+  .erro {
+    color: var(--perigo-texto);
+    background: var(--perigo-fundo);
+    border-radius: var(--raio-controle);
+    padding: 12px 14px;
+    font-size: 14px;
+    margin-bottom: 8px;
+  }
+  .desfazer {
+    position: absolute;
+    left: 16px; right: 16px;
+    bottom: calc(84px + var(--seguro-baixo));
+    z-index: 7;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: var(--aviso-fundo);
+    color: var(--aviso-texto);
+    border-radius: var(--raio-controle);
+    padding: 8px 14px;
+    min-height: 52px;
+  }
+  .desfazer button {
+    min-height: 44px;
+    border: 0;
+    background: transparent;
+    color: var(--aviso-texto);
+    font-weight: 700;
+  }
+  .nota { font-size: 13px; color: var(--suave); margin-top: 8px; }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="faixa-proto" data-testid="proto-faixa">
+  <span>Protótipo · dados fictícios</span>
+  <span class="faixa-acoes"><a href="#vazio">vazias</a><button type="button" id="resetar">recomeçar</button></span>
+</div>
+<div class="app" id="app"></div>
+<script>
+const CATALOGO = ["Açúcar", "Óleo de soja", "Macarrão", "Margarina", "Papel higiênico", "Arroz tipo 1", "Feijão carioca"];
+const ORCAMENTO_INICIAL = 12000;
+const LISTA_NOME = "Compras da semana";
+const LISTA_DATA = "sábado, 29 nov";
+
+function itensIniciais() {
+  return [
+    { id: "1", nome: "Arroz tipo 1", detalhe: "5 kg", qtd: 1, preco: 2490, adquirido: false },
+    { id: "2", nome: "Feijão carioca", detalhe: "1 kg", qtd: 2, preco: 850, adquirido: false },
+    { id: "3", nome: "Leite integral", detalhe: "1 L", qtd: 4, preco: 549, adquirido: true },
+    { id: "4", nome: "Banana prata", detalhe: "kg", qtd: 1.2, preco: 690, adquirido: false },
+    { id: "5", nome: "Café torrado", detalhe: "500 g", qtd: 1, preco: 1890, adquirido: true },
+    { id: "6", nome: "Sabão em pó", detalhe: "1 kg", qtd: 1, preco: 2190, adquirido: false },
+    { id: "7", nome: "Ovos", detalhe: "dúzia", qtd: 1, preco: 1490, adquirido: true },
+    { id: "8", nome: "Tomate", detalhe: "kg", qtd: 0.8, preco: 799, adquirido: false }
+  ];
+}
+
+const estado = {
+  tela: "compra",
+  itens: itensIniciais(),
+  orcamento: ORCAMENTO_INICIAL,
+  nomeLista: LISTA_NOME,
+  aberto: null,
+  folha: false,
+  erro: "",
+  removido: null,
+  timer: null,
+  nova: { nome: "", data: "2026-11-29", orcamento: "" }
+};
+
+function brl(centavos) {
+  const neg = centavos < 0;
+  const abs = Math.abs(Math.round(centavos));
+  const inteiro = Math.floor(abs / 100);
+  const frac = String(abs % 100).padStart(2, "0");
+  const milhar = String(inteiro).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  return (neg ? "−" : "") + "R$ " + milhar + "," + frac;
+}
+function qtdTxt(n) {
+  return String(n).replace(".", ",");
+}
+function parcial(item) {
+  return Math.round(item.qtd * item.preco);
+}
+function soma(pred) {
+  return estado.itens.filter(pred).reduce((s, item) => s + parcial(item), 0);
+}
+function semAcento(s) {
+  return s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
+}
+function ir(tela) {
+  estado.tela = tela;
+  estado.folha = false;
+  location.hash = tela === "compra" ? "compra" : tela;
+  render();
+}
+
+function marcar(id, valor) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  item.adquirido = valor;
+  if (!valor) estado.aberto = null;
+  render();
+}
+function ajustar(id) {
+  estado.aberto = estado.aberto === id ? null : id;
+  render();
+  if (estado.aberto) {
+    const campo = document.querySelector("[data-testid='compra-item-preco']");
+    if (campo) campo.focus();
+  }
+}
+function mudarQtd(id, delta) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  const prox = Math.round((item.qtd + delta) * 10) / 10;
+  item.qtd = Math.max(0.1, prox);
+  render();
+}
+function mudarPreco(id, texto) {
+  const item = estado.itens.find((i) => i.id === id);
+  if (!item) return;
+  const digitos = texto.replace(/\D/g, "").slice(0, 8);
+  item.preco = digitos ? Number(digitos) : 0;
+  render();
+}
+function remover(id) {
+  const idx = estado.itens.findIndex((i) => i.id === id);
+  if (idx < 0) return;
+  estado.removido = { item: estado.itens[idx], idx };
+  estado.itens.splice(idx, 1);
+  estado.aberto = null;
+  clearTimeout(estado.timer);
+  estado.timer = setTimeout(() => {
+    estado.removido = null;
+    render();
+  }, 8000);
+  render();
+}
+function desfazer() {
+  if (!estado.removido) return;
+  const { item, idx } = estado.removido;
+  estado.itens.splice(Math.min(idx, estado.itens.length), 0, item);
+  estado.removido = null;
+  clearTimeout(estado.timer);
+  render();
+}
+function abrirFolha() {
+  estado.folha = true;
+  estado.erro = "";
+  render();
+  const nome = document.querySelector("[data-testid='compra-folha-nome']");
+  if (nome) nome.focus();
+}
+function fecharFolha() {
+  estado.folha = false;
+  estado.erro = "";
+  render();
+}
+function adicionar(evento) {
+  evento.preventDefault();
+  const dados = new FormData(evento.target);
+  const nome = String(dados.get("nome") || "").trim();
+  if (!nome) {
+    estado.erro = "Diga o nome do item.";
+    render();
+    const campo = document.querySelector("[data-testid='compra-folha-nome']");
+    if (campo) campo.focus();
+    return;
+  }
+  const qtd = Math.max(0.1, Number(String(dados.get("qtd") || "1").replace(",", ".")) || 1);
+  const preco = Number(String(dados.get("preco") || "0").replace(/\D/g, "")) || 0;
+  estado.itens.push({
+    id: String(Date.now()),
+    nome,
+    detalhe: "un",
+    qtd,
+    preco,
+    adquirido: true
+  });
+  estado.folha = false;
+  estado.erro = "";
+  render();
+}
+function criarLista(evento) {
+  evento.preventDefault();
+  const dados = new FormData(evento.target);
+  const nome = String(dados.get("nome") || "").trim();
+  if (!nome) {
+    estado.erro = "Dê um nome para a lista.";
+    render();
+    return;
+  }
+  const orc = Number(String(dados.get("orcamento") || "").replace(/\D/g, "")) || 0;
+  estado.nomeLista = nome;
+  estado.orcamento = orc;
+  estado.itens = [];
+  estado.erro = "";
+  ir("compra");
+}
+
+function iconeCasa() {
+  return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 4 3 12h2v8h6v-5h2v5h6v-8h2z"/></svg>';
+}
+function iconeLista() {
+  return '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6h2v2H4zm4 0h12v2H8zM4 11h2v2H4zm4 0h12v2H8zM4 16h2v2H4zm4 0h12v2H8z"/></svg>';
+}
+function barra(ativo) {
+  return `<nav class="barra" aria-label="Principal">
+    <a href="#inicio" class="${ativo === "inicio" ? "ativo" : ""}" data-testid="nav-inicio">${iconeCasa()}Início</a>
+    <a href="#listas" class="${ativo === "listas" ? "ativo" : ""}" data-testid="nav-listas">${iconeLista()}Listas</a>
+  </nav>
+  <div class="polegar"><a class="primario" href="#nova" data-testid="${ativo}-nova-lista">Nova lista</a></div>`;
+}
+function hero() {
+  const carrinho = soma((i) => i.adquirido);
+  const falta = soma((i) => !i.adquirido);
+  const cabe = estado.orcamento - carrinho;
+  const estourou = cabe < 0;
+  return `<section class="hero ${estourou ? "estourou" : "ok"}" data-testid="compra-saldo" aria-live="polite">
+    <div class="rotulo">${estourou ? "estourou" : "ainda cabe"} · orçamento ${brl(estado.orcamento)}</div>
+    <div class="dinheiro">${brl(cabe)}</div>
+    <div class="linha-meta">no carrinho ${brl(carrinho)} · falta pegar ${brl(falta)}</div>
+  </section>`;
+}
+function linhaItem(item) {
+  const aberto = estado.aberto === item.id;
+  return `<li class="item ${item.adquirido ? "marcado" : ""}" data-testid="compra-item-linha">
+    <label class="linha-principal">
+      <input type="checkbox" data-testid="compra-item-marcar" ${item.adquirido ? "checked" : ""} data-id="${item.id}" aria-label="Marcar ${item.nome}" />
+      <span>
+        <span class="nome">${item.nome}</span>
+        <span class="detalhe">${qtdTxt(item.qtd)} × ${brl(item.preco)}</span>
+      </span>
+      <strong class="valor">${brl(parcial(item))}</strong>
+    </label>
+    <button type="button" class="ajustar" data-acao="ajustar" data-id="${item.id}">${aberto ? "Fechar" : "Ajustar"}</button>
+    <div class="painel" ${aberto ? "" : "hidden"}>
+      <label class="campo">Quantidade
+        <span class="passo">
+          <button type="button" data-acao="menos" data-id="${item.id}" aria-label="Diminuir quantidade">−</button>
+          <input inputmode="decimal" value="${qtdTxt(item.qtd)}" data-acao="qtd" data-id="${item.id}" aria-label="Quantidade de ${item.nome}" />
+          <button type="button" data-acao="mais" data-id="${item.id}" aria-label="Aumentar quantidade">+</button>
+        </span>
+      </label>
+      <label class="campo">Preço unitário
+        <input inputmode="decimal" data-testid="compra-item-preco" value="${brl(item.preco).replace("R$ ", "")}" data-acao="preco" data-id="${item.id}" aria-label="Preço de ${item.nome}" />
+      </label>
+      <button type="button" class="remover" data-testid="compra-item-remover" data-acao="remover" data-id="${item.id}">Remover</button>
+    </div>
+  </li>`;
+}
+function grupo(titulo, lista) {
+  if (!lista.length) return "";
+  return `<h2 class="grupo">${titulo}</h2><ul>${lista.map(linhaItem).join("")}</ul>`;
+}
+function telaCompra() {
+  const pendentes = estado.itens.filter((i) => !i.adquirido);
+  const pegos = estado.itens.filter((i) => i.adquirido);
+  const vazio = estado.itens.length === 0
+    ? `<div class="vazio" data-testid="compra-vazio"><strong>Nada no carrinho ainda.</strong>Toque em Adicionar para o que já está na mão.</div>`
+    : grupo("Para pegar", pendentes) + grupo("No carrinho", pegos);
+  const desfazer = estado.removido
+    ? `<div class="desfazer" data-testid="compra-desfazer" role="status"><span>${estado.removido.item.nome} removido</span><button type="button" id="desfazer">Desfazer</button></div>`
+    : "";
+  return `<main class="tela tarefa">
+    <header class="cabecalho">
+      <a class="voltar" href="#listas">Listas</a>
+      <span class="etiqueta comprando">Comprando</span>
+    </header>
+    <h1>${estado.nomeLista}</h1>
+    <p class="suave" style="margin-bottom:12px">${LISTA_DATA}</p>
+    ${hero()}
+    ${vazio}
+    ${desfazer}
+  </main>
+  <div class="rodape duplo">
+    <button type="button" class="secundario" id="finalizar">Finalizar</button>
+    <button type="button" class="primario" data-testid="compra-adicionar" id="abrir-folha">Adicionar</button>
+  </div>
+  <div class="cortina" ${estado.folha ? "" : "hidden"} id="cortina"></div>
+  <form class="folha" data-testid="compra-folha" ${estado.folha ? "" : "hidden"} id="folha" role="dialog" aria-modal="true" aria-labelledby="folha-titulo">
+    <div class="alca"></div>
+    <header>
+      <h2 id="folha-titulo">Adicionar item</h2>
+      <button type="button" class="discreto" id="fechar-folha">Fechar</button>
+    </header>
+    ${estado.erro ? `<p class="erro" role="alert">${estado.erro}</p>` : ""}
+    <label class="campo">Nome
+      <input name="nome" data-testid="compra-folha-nome" autocomplete="off" enterkeyhint="next" />
+    </label>
+    <div class="chips" id="chips" hidden></div>
+    <div class="grade-2">
+      <label class="campo">Quantidade
+        <input name="qtd" inputmode="decimal" value="1" data-testid="compra-folha-qtd" />
+      </label>
+      <label class="campo">Preço
+        <input name="preco" inputmode="decimal" placeholder="0,00" data-testid="compra-folha-preco" />
+      </label>
+    </div>
+    <p class="nota">Entra marcado. O catálogo guarda sozinho — sem pergunta extra.</p>
+    <div style="height:12px"></div>
+    <button class="primario" type="submit" data-testid="compra-folha-salvar">Adicionar e marcar</button>
+  </form>`;
+}
+function telaInicio() {
+  const falta = soma((i) => !i.adquirido);
+  return `<main class="tela">
+    <header class="cabecalho"><h1>ListO</h1><span class="suave">novembro</span></header>
+    <section class="hero ok">
+      <div class="rotulo">gasto do mês</div>
+      <div class="dinheiro">R$ 486,20</div>
+      <div class="linha-meta">3 listas concluídas · só neste aparelho</div>
+    </section>
+    <h2 class="grupo">Próxima compra</h2>
+    <a class="cartao" href="#compra" data-testid="inicio-proxima">
+      <span><span class="nome">${estado.nomeLista}</span><span class="detalhe">falta pegar ${brl(falta)}</span></span>
+      <span class="bloco-direita"><span class="etiqueta comprando">Comprando</span><strong class="valor">${brl(estado.orcamento)}</strong></span>
+    </a>
+  </main>${barra("inicio")}`;
+}
+function cartaoLista(nome, data, status, valor, href) {
+  const rotulo = status === "concluida" ? "Concluída" : status === "comprando" ? "Comprando" : "Planejando";
+  return `<a class="cartao" href="${href}" data-testid="listas-card">
+    <span><span class="nome">${nome}</span><span class="detalhe">${data}</span></span>
+    <span class="bloco-direita"><span class="etiqueta ${status}">${rotulo}</span><strong class="valor">${valor}</strong></span>
+  </a>`;
+}
+function telaListas(vazia) {
+  const miolo = vazia
+    ? `<div class="vazio" data-testid="listas-vazio"><strong>Nenhuma lista ainda.</strong>A primeira começa aqui embaixo.</div>`
+    : cartaoLista(estado.nomeLista, LISTA_DATA, "comprando", brl(estado.orcamento), "#compra")
+      + cartaoLista("Churrasco", "domingo, 16 nov", "concluida", "R$ 214,80", "#inicio")
+      + cartaoLista("Feira", "sábado, 8 nov", "concluida", "R$ 96,40", "#inicio");
+  return `<main class="tela">
+    <header class="cabecalho"><h1>Listas</h1></header>
+    ${miolo}
+  </main>${barra("listas")}`;
+}
+function telaNova() {
+  return `<main class="tela tarefa">
+    <header class="cabecalho"><a class="voltar" href="#inicio">Início</a></header>
+    <h1>Nova lista</h1>
+    <p class="suave" style="margin:8px 0 16px">Nome, data e quanto pode gastar.</p>
+    ${estado.erro ? `<p class="erro" role="alert">${estado.erro}</p>` : ""}
+    <form id="form-nova" class="painel" style="display:grid;gap:12px">
+      <label class="campo">Nome
+        <input name="nome" data-testid="nova-nome" value="${estado.nova.nome}" />
+      </label>
+      <label class="campo">Data
+        <input name="data" type="date" value="2026-11-29" />
+      </label>
+      <label class="campo">Orçamento
+        <input name="orcamento" inputmode="decimal" placeholder="0,00" data-testid="nova-orcamento" />
+      </label>
+      <button class="primario" type="submit" data-testid="nova-criar">Criar e comprar</button>
+    </form>
+  </main>`;
+}
+function telaFinal() {
+  const carrinho = soma((i) => i.adquirido);
+  return `<main class="tela tarefa">
+    <header class="cabecalho"><a class="voltar" href="#compra">Voltar</a></header>
+    <h1>Revisar</h1>
+    <p class="suave" style="margin:8px 0 16px">Aqui a compra fecharia. Neste protótipo, nada é salvo.</p>
+    <section class="hero"><div class="rotulo">no carrinho</div><div class="dinheiro">${brl(carrinho)}</div></section>
+  </main>`;
+}
+
+function render() {
+  const app = document.getElementById("app");
+  const tela = estado.tela;
+  const html = tela === "inicio" ? telaInicio()
+    : tela === "listas" ? telaListas(false)
+    : tela === "vazio" ? telaListas(true)
+    : tela === "nova" ? telaNova()
+    : tela === "final" ? telaFinal()
+    : telaCompra();
+  app.innerHTML = html;
+  ligar();
+  if (estado.folha && window.visualViewport) {
+    const folha = document.getElementById("folha");
+    const desloca = Math.max(0, window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop);
+    if (folha) folha.style.bottom = desloca + "px";
+  }
+}
+function ligar() {
+  document.querySelectorAll("[data-testid='compra-item-marcar']").forEach((el) => {
+    el.addEventListener("change", () => marcar(el.dataset.id, el.checked));
+  });
+  document.querySelectorAll("[data-acao]").forEach((el) => {
+    const id = el.dataset.id;
+    const acao = el.dataset.acao;
+    if (acao === "ajustar") el.addEventListener("click", () => ajustar(id));
+    if (acao === "mais") el.addEventListener("click", () => mudarQtd(id, 1));
+    if (acao === "menos") el.addEventListener("click", () => mudarQtd(id, -1));
+    if (acao === "remover") el.addEventListener("click", () => remover(id));
+    if (acao === "qtd") el.addEventListener("change", () => {
+      const item = estado.itens.find((i) => i.id === id);
+      if (!item) return;
+      item.qtd = Math.max(0.1, Number(el.value.replace(",", ".")) || item.qtd);
+      render();
+    });
+    if (acao === "preco") el.addEventListener("change", () => mudarPreco(id, el.value));
+  });
+  const abrir = document.getElementById("abrir-folha");
+  if (abrir) abrir.addEventListener("click", abrirFolha);
+  const fechar = document.getElementById("fechar-folha");
+  if (fechar) fechar.addEventListener("click", fecharFolha);
+  const cortina = document.getElementById("cortina");
+  if (cortina) cortina.addEventListener("click", fecharFolha);
+  const folha = document.getElementById("folha");
+  if (folha) {
+    folha.addEventListener("submit", adicionar);
+    const nome = folha.querySelector("[name='nome']");
+    nome.addEventListener("input", () => pintarChips(nome.value));
+  }
+  const desfazerBtn = document.getElementById("desfazer");
+  if (desfazerBtn) desfazerBtn.addEventListener("click", desfazer);
+  const finalizar = document.getElementById("finalizar");
+  if (finalizar) finalizar.addEventListener("click", () => ir("final"));
+  const formNova = document.getElementById("form-nova");
+  if (formNova) formNova.addEventListener("submit", criarLista);
+}
+function pintarChips(texto) {
+  const box = document.getElementById("chips");
+  if (!box) return;
+  const q = semAcento(texto.trim());
+  if (q.length < 2) { box.hidden = true; box.innerHTML = ""; return; }
+  const achados = CATALOGO.filter((n) => semAcento(n).includes(q)).slice(0, 4);
+  box.hidden = achados.length === 0;
+  box.innerHTML = achados.map((n) => `<button type="button" data-chip="${n}">${n}</button>`).join("");
+  box.querySelectorAll("[data-chip]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nome = document.querySelector("[data-testid='compra-folha-nome']");
+      nome.value = btn.dataset.chip;
+      document.querySelector("[data-testid='compra-folha-preco']").focus();
+    });
+  });
+}
+
+window.addEventListener("hashchange", () => {
+  const nome = (location.hash || "#compra").slice(1);
+  estado.tela = ["inicio", "listas", "vazio", "nova", "final", "compra"].includes(nome) ? nome : "compra";
+  estado.erro = "";
+  render();
+});
+document.getElementById("resetar").addEventListener("click", () => {
+  estado.itens = itensIniciais();
+  estado.orcamento = ORCAMENTO_INICIAL;
+  estado.nomeLista = LISTA_NOME;
+  estado.aberto = null;
+  estado.folha = false;
+  estado.removido = null;
+  estado.erro = "";
+  ir("compra");
+});
+function posicionarFolha() {
+  const folha = document.getElementById("folha");
+  if (!folha || !window.visualViewport) return;
+  const desloca = Math.max(0, window.innerHeight - window.visualViewport.height - window.visualViewport.offsetTop);
+  folha.style.bottom = desloca + "px";
+}
+if (window.visualViewport) {
+  window.visualViewport.addEventListener("resize", posicionarFolha);
+}
+estado.tela = (location.hash || "#compra").slice(1) || "compra";
+if (!["inicio", "listas", "vazio", "nova", "final", "compra"].includes(estado.tela)) estado.tela = "compra";
+render();
+</script>
+</body>
+</html>

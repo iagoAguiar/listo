@@ -33,3 +33,25 @@ Append-only. Uma linha por evento relevante, com data.
   sem o toque no "+". O "+" só devolve o foco ao nome. Depois de adicionar, o foco volta.
 - Lista concluída continua no detalhe. 92/92 verdes. Classificação: REUSE do formulário.
 
+## 2026-11-29 — board alinhado ao estado real
+
+- BOARD reescrito: site Pages no ar (HTTP 200), HEAD `5c1d9b3`, gate ainda válido (`5867893f…`). "Publicar o MVP" saiu do próximo — já feito. Próximo é planejar UX. Grafo local de 2026-11-25, não versionado.
+
+## 2026-11-29 — protótipo de alta da compra no corredor
+
+- Critique do celular (22/40) virou proposta visual, não código. HTML em `_hermes/prototipos/alta/compra-corredor/`. Dados fictícios. Inverte o pedido de 23/11 (form no topo) de propósito, para julgamento.
+- Publicado em https://notebook-server.tail3cd1af.ts.net:8447/#compra (app em 127.0.0.1:8912, HTTP 200). Design system não muda até o veredito.
+
+## 2026-11-29 — layout aprovado, build parado no oráculo
+
+- Fala: "Sim está aprovado" (A-08, D-007). Preview :8447 despublicado, servidor 8912 derrubado.
+- Spec da fatia em `_hermes/spec-v2.md` (R46–R55). Não substitui o spec do MVP. "Ainda cabe" na compra = orçamento − carrinho. Valor final gravado continua D-005.
+- Trava: `tests/aceite/restante.test.tsx` congelado exige preço visível sem Ajustar (R23) e botão "+" com checkbox de catálogo (R24/R25). Sem fala para `tests.unlock`, o código não entra.
+
+## 2026-11-29 — compra no corredor construída
+
+- Fala "Sim" liberou o oráculo. `tests.unlock` existiu só durante a edição e foi removido.
+- R23 e R24 reescritos. Novos CA em `tests/aceite/corredor.test.tsx`, congelados antes do código.
+- `npm test`: 98/98. `tsc --noEmit`: limpo. Commit de teste `f9436a3`. Código ainda local: sem push, o site publicado não muda.
+
+

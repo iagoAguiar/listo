@@ -31,10 +31,9 @@ export default function Inicio() {
   }, [repo]);
 
   return (
-    <main className="tela">
+    <main className="tela com-polegar">
       <header className="cabecalho">
         <h1>ListO</h1>
-        <Link className="botao-topo" to="/listas/nova">Nova lista</Link>
       </header>
 
       {!carregado ? (
@@ -69,6 +68,9 @@ export default function Inicio() {
           </section>
         </>
       )}
+      <Link className="botao acao-polegar" data-testid="inicio-nova-lista" to="/listas/nova">
+        Nova lista
+      </Link>
     </main>
   );
 }
