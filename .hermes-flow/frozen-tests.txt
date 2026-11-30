@@ -12,3 +12,4 @@ tests/aceite/entrega.test.tsx
 tests/aceite/cobertura.test.tsx
 tests/aceite/corredor.test.tsx
 tests/aceite/compositor.test.tsx
+tests/aceite/orcamento-mes.test.ts

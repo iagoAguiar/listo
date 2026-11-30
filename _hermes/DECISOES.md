@@ -110,4 +110,12 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** o mês da lista é o mês da `data`, não o da conclusão. O orçamento do mês é opcional; ausência é sem limite. O que sai do mês é o valor final, e só quando a lista fica concluída. Lista aberta não reserva. Estourar avisa e não bloqueia. O orçamento da lista e o "ainda cabe" não mudam.
 **Consequência:** R31 troca a data usada. R42 não se aplica ao mês. Spec da fatia em `_hermes/spec-v6.md` (R66–R75).
 
+## D-012 — Orçamento do mês é uma tabela, e o backup continua na versão 1
+
+**Data:** 2026-11-30 · **Fase:** arquitetura · **Status:** aceito
+**Contexto:** R66–R75 pedem um teto por mês, calculado, e backup. O oráculo congelado de R43 exige `versao: 1`.
+**Decisão:** tabela `orcamentos_mes`, chave `mes` (`YYYY-MM`), campo `orcamento_centavos` inteiro maior que zero. Sem registro, o mês não tem limite. Gasto e saldo não são gravados. O backup versão 1 ganha o campo opcional `orcamentos_mes`. Backup antigo, sem o campo, importa as listas e deixa os meses sem limite.
+**Alternativas descartadas:** subir para versão 2 quebraria o oráculo de R43. Guardar o teto na lista misturaria o mês com a ida.
+**Consequência:** Dexie sobe para a versão 2 só para criar a tabela. Importar não apaga teto que o backup antigo não conhece.
+
 
