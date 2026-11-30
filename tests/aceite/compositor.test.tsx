@@ -1,0 +1,119 @@
+import "fake-indexeddb/auto";
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { MemoryRouter } from "react-router-dom";
+import { describe, expect, it } from "vitest";
+import { criarBanco } from "../../src/dados/db";
+import { criarRepositorio, type Repositorio } from "../../src/dados/repositorio";
+import App from "../../src/ui/App";
+import { ProvedorRepositorio } from "../../src/ui/Provedor";
+
+let contador = 0;
+
+async function novoAmbiente(): Promise<{ repo: Repositorio; user: ReturnType<typeof userEvent.setup> }> {
+  const db = criarBanco(`ui-compositor-${contador++}`);
+  await db.open();
+  return { repo: criarRepositorio(db), user: userEvent.setup() };
+}
+
+function renderizar(rota: string, repo: Repositorio) {
+  render(
+    <ProvedorRepositorio repo={repo}>
+      <MemoryRouter initialEntries={[rota]}>
+        <App />
+      </MemoryRouter>
+    </ProvedorRepositorio>,
+  );
+}
+
+const listaBase = {
+  nome: "Compras da semana",
+  data: "2026-11-30",
+  tipo: "mensal" as const,
+  orcamentoCentavos: 12000,
+  formaPagamento: "pix" as const,
+};
+
+describe("CA-R56: compositor no lugar do rodapé", () => {
+  it("abre um campo só, sem preço, quantidade ou o botão Adicionar", async () => {
+    const { repo, user } = await novoAmbiente();
+    const lista = await repo.criarLista(listaBase);
+
+    renderizar(`/listas/${lista.id}/compra`, repo);
+    await user.click(await screen.findByRole("button", { name: "Adicionar" }));
+
+    expect(screen.getByLabelText(/o que entrou/i)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Entrou" })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/^preço$/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Adicionar" })).not.toBeInTheDocument();
+  });
+});
+
+describe("CA-R57: Entrou grava e o compositor fica", () => {
+  it("marca o item, quantidade 1, preço 0, e limpa o campo", async () => {
+    const { repo, user } = await novoAmbiente();
+    const lista = await repo.criarLista(listaBase);
+
+    renderizar(`/listas/${lista.id}/compra`, repo);
+    await user.click(await screen.findByRole("button", { name: "Adicionar" }));
+    await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
+    await user.click(screen.getByRole("button", { name: "Entrou" }));
+
+    await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
+    const [item] = await repo.listarItens(lista.id);
+    expect(item?.nome).toBe("Sabão");
+    expect(item?.adquirido).toBe(true);
+    expect(item?.quantidade_milesimos).toBe(1000);
+    expect(item?.preco_unitario_centavos).toBe(0);
+    expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
+  });
+});
+
+describe("CA-R58: chip do catálogo adiciona na hora", () => {
+  it("mostra Leite sem digitar e grava o último preço", async () => {
+    const { repo, user } = await novoAmbiente();
+    const outra = await repo.criarLista({ ...listaBase, nome: "Outra" });
+    await repo.adicionarItem(outra.id, { nome: "Leite", quantidadeMilesimos: 1000, precoUnitarioCentavos: 549 });
+    const lista = await repo.criarLista(listaBase);
+
+    renderizar(`/listas/${lista.id}/compra`, repo);
+    await user.click(await screen.findByRole("button", { name: "Adicionar" }));
+    await user.click(await screen.findByRole("button", { name: /leite/i }));
+
+    await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
+    const [item] = await repo.listarItens(lista.id);
+    expect(item?.nome).toBe("Leite");
+    expect(item?.adquirido).toBe(true);
+    expect(item?.preco_unitario_centavos).toBe(549);
+    expect(screen.getByLabelText(/o que entrou/i)).toBeInTheDocument();
+  });
+});
+
+describe("CA-R59: nome vazio", () => {
+  it("não grava e mostra o erro", async () => {
+    const { repo, user } = await novoAmbiente();
+    const lista = await repo.criarLista(listaBase);
+
+    renderizar(`/listas/${lista.id}/compra`, repo);
+    await user.click(await screen.findByRole("button", { name: "Adicionar" }));
+    await user.click(screen.getByRole("button", { name: "Entrou" }));
+
+    expect(await screen.findByRole("alert")).toBeInTheDocument();
+    expect(await repo.listarItens(lista.id)).toHaveLength(0);
+  });
+});
+
+describe("CA-R60: Pronto devolve o rodapé", () => {
+  it("esconde o campo e mostra Adicionar", async () => {
+    const { repo, user } = await novoAmbiente();
+    const lista = await repo.criarLista(listaBase);
+
+    renderizar(`/listas/${lista.id}/compra`, repo);
+    await user.click(await screen.findByRole("button", { name: "Adicionar" }));
+    await user.click(screen.getByRole("button", { name: "Pronto" }));
+
+    expect(screen.queryByLabelText(/o que entrou/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Adicionar" })).toBeInTheDocument();
+  });
+});

@@ -149,18 +149,19 @@ describe("R24 / R25: item rápido no modo compra", () => {
     renderizar(`/listas/${lista.id}/compra`, repo);
 
     expect(await screen.findByTestId("linha-item-arroz")).toBeInTheDocument();
-    expect(screen.queryByLabelText(/novo item/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/o que entrou/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Adicionar" }));
-    await user.type(screen.getByLabelText(/novo item/i), "Sabão");
-    await user.type(screen.getByLabelText(/^preço$/i), "9,99");
+    await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
+    expect(screen.queryByLabelText(/^preço$/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/salvar este produto no meu catálogo/i)).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: /adicionar e marcar/i }));
+    await user.click(screen.getByRole("button", { name: "Entrou" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(2));
     const itens = await repo.listarItens(lista.id);
     expect(itens[1]?.nome).toBe("Sabão");
     expect(itens[1]?.adquirido).toBe(true);
-    await waitFor(() => expect(screen.getByTestId("no-carrinho")).toHaveTextContent("R$ 9,99"));
+    expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
   });
 });
 

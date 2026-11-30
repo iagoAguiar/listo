@@ -76,7 +76,7 @@ describe("CA-R50: nome vazio não cria item", () => {
 
     renderizar(`/listas/${lista.id}/compra`, repo);
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
-    await user.click(screen.getByRole("button", { name: /adicionar e marcar/i }));
+    await user.click(screen.getByRole("button", { name: "Entrou" }));
 
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(await repo.listarItens(lista.id)).toHaveLength(0);
