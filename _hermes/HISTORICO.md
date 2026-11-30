@@ -72,6 +72,14 @@ Append-only. Uma linha por evento relevante, com data.
 - Oráculo `0d09d2f`. Código `997f242`. `node --run test`: 103/103. `tsc --noEmit` limpo.
 - Preço fica no compositor, ao lado de Entrou. Quantidade continua 1. Chip segue um toque.
 
+## 2026-11-30 — quantidade e preço unitário
+
+- Fala: "na hora de acionar deve ter o preço unitário e quantidade" (A-11, D-010).
+- Oráculo `b64222a`. Código `4e65a9c`.
+- Medido em 390×844: folha 309px, hero visível, rótulos Nome / Quantidade / Preço unitário, alvos de 48px. Sabão 2 × 9,99 gravou R$ 19,98 e o saldo foi de 80,00 para 60,02.
+- Shape (10 dimensões): 29/40. Subiu reconhecimento e controle. Continua sem desfazer o item que acabou de entrar.
+
+
 
 
 

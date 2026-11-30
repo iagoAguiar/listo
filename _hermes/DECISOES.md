@@ -96,4 +96,11 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** o compositor pede nome e preço antes de "Entrou". Quantidade continua 1. Preço digitado ganha do catálogo. Preço vazio usa o último preço conhecido, ou 0. Chip do catálogo continua um toque. "Ajustar" e D-005 não mudam.
 **Consequência:** R56 deixa de proibir o campo de preço. Spec da fatia em `_hermes/spec-v4.md` (R61–R62).
 
+## D-010 — Quantidade e preço unitário no mesmo gesto
+
+**Data:** 2026-11-30 · **Aprovação:** A-11, fala: "na hora de acionar deve ter o preço unitário e quantidade".
+**Contexto:** D-009 pedia nome e preço e fixava quantidade em 1. No celular isso impedia cadastrar 2 unidades ou 1,5 kg no momento de entrar.
+**Decisão:** o compositor mostra Nome, Quantidade e Preço unitário, com rótulo visível. Quantidade nasce 1; − e + mudam de 1 em 1 e o campo aceita decimal. "Entrou" grava os três. Chip preenche nome e preço e não grava sozinho. "Ajustar" e D-005 não mudam.
+**Consequência:** R61 deixa de proibir quantidade. Spec da fatia em `_hermes/spec-v5.md` (R63–R65).
+
 
