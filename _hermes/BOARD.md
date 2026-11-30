@@ -2,7 +2,7 @@
 
 **Fase:** Quantidade e preço unitário no adicionar. Medido. Sem push.
 **Quando:** 2026-11-30
-**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `4e65a9c`, sem push
+**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `d966b76`, sem push
 **Site:** https://iagoaguiar.github.io/listo/ — ainda a versão antiga.
 **Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v5.md` (A-11, D-010).
 
