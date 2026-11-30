@@ -149,11 +149,12 @@ describe("R24 / R25: item rápido no modo compra", () => {
     renderizar(`/listas/${lista.id}/compra`, repo);
 
     expect(await screen.findByTestId("linha-item-arroz")).toBeInTheDocument();
-    expect(screen.queryByLabelText(/o que entrou/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^nome$/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Adicionar" }));
-    await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
-    await user.type(screen.getByLabelText(/^preço$/i), "9,99");
-    expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText(/^nome$/i), "Sabão");
+    await user.clear(screen.getByLabelText(/^quantidade$/i));
+    await user.type(screen.getByLabelText(/^quantidade$/i), "2");
+    await user.type(screen.getByLabelText(/^preço unitário$/i), "9,99");
     expect(screen.queryByLabelText(/salvar este produto no meu catálogo/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Entrou" }));
 
@@ -161,8 +162,9 @@ describe("R24 / R25: item rápido no modo compra", () => {
     const itens = await repo.listarItens(lista.id);
     expect(itens[1]?.nome).toBe("Sabão");
     expect(itens[1]?.adquirido).toBe(true);
+    expect(itens[1]?.quantidade_milesimos).toBe(2000);
     expect(itens[1]?.preco_unitario_centavos).toBe(999);
-    expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
+    expect(screen.getByLabelText(/^nome$/i)).toHaveValue("");
   });
 });
 

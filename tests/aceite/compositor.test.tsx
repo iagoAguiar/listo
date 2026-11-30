@@ -34,41 +34,44 @@ const listaBase = {
   formaPagamento: "pix" as const,
 };
 
-describe("CA-R61: nome e preço no compositor", () => {
-  it("abre os dois campos e não pede quantidade", async () => {
+describe("CA-R63: nome, quantidade e preço unitário", () => {
+  it("mostra os três campos com rótulo, sem o botão Adicionar", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
 
     renderizar(`/listas/${lista.id}/compra`, repo);
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
 
-    expect(screen.getByLabelText(/o que entrou/i)).toBeInTheDocument();
-    expect(screen.getByLabelText(/^preço$/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^nome$/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
+    expect(screen.getByLabelText(/^preço unitário$/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Entrou" })).toBeInTheDocument();
-    expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Adicionar" })).not.toBeInTheDocument();
   });
 });
 
-describe("CA-R62: Entrou grava nome e preço juntos", () => {
-  it("marca o item, quantidade 1, preço digitado, e limpa os dois campos", async () => {
+describe("CA-R64: Entrou grava quantidade e preço unitário", () => {
+  it("grava 2 × R$ 9,99 e devolve quantidade 1", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
 
     renderizar(`/listas/${lista.id}/compra`, repo);
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
-    await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
-    await user.type(screen.getByLabelText(/^preço$/i), "9,99");
+    await user.type(screen.getByLabelText(/^nome$/i), "Sabão");
+    await user.clear(screen.getByLabelText(/^quantidade$/i));
+    await user.type(screen.getByLabelText(/^quantidade$/i), "2");
+    await user.type(screen.getByLabelText(/^preço unitário$/i), "9,99");
     await user.click(screen.getByRole("button", { name: "Entrou" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
     const [item] = await repo.listarItens(lista.id);
     expect(item?.nome).toBe("Sabão");
     expect(item?.adquirido).toBe(true);
-    expect(item?.quantidade_milesimos).toBe(1000);
+    expect(item?.quantidade_milesimos).toBe(2000);
     expect(item?.preco_unitario_centavos).toBe(999);
-    expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
-    expect(screen.getByLabelText(/^preço$/i)).toHaveValue("");
+    expect(screen.getByLabelText(/^nome$/i)).toHaveValue("");
+    expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
+    expect(screen.getByLabelText(/^preço unitário$/i)).toHaveValue("");
   });
 });
 
@@ -83,12 +86,19 @@ describe("CA-R58: chip do catálogo adiciona na hora", () => {
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
     await user.click(await screen.findByRole("button", { name: /leite/i }));
 
+    expect(screen.getByLabelText(/^nome$/i)).toHaveValue("Leite");
+    expect(screen.getByLabelText(/^preço unitário$/i)).toHaveValue("5,49");
+    expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
+    expect(await repo.listarItens(lista.id)).toHaveLength(0);
+
+    await user.click(screen.getByRole("button", { name: "Entrou" }));
+
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
     const [item] = await repo.listarItens(lista.id);
     expect(item?.nome).toBe("Leite");
     expect(item?.adquirido).toBe(true);
     expect(item?.preco_unitario_centavos).toBe(549);
-    expect(screen.getByLabelText(/o que entrou/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^nome$/i)).toBeInTheDocument();
   });
 });
 
@@ -115,7 +125,7 @@ describe("CA-R60: Pronto devolve o rodapé", () => {
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
     await user.click(screen.getByRole("button", { name: "Pronto" }));
 
-    expect(screen.queryByLabelText(/o que entrou/i)).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^nome$/i)).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Adicionar" })).toBeInTheDocument();
   });
 });
