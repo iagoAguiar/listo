@@ -9,7 +9,7 @@ import {
   type ItemDaLista,
 } from "../dominio/lista";
 import { aplicarItemAoCatalogo, sugerirProdutos, type Produto } from "../dominio/produto";
-import type { BancoListo, ItemRegistro, ListaRegistro, ProdutoRegistro } from "./db";
+import type { BancoListo, ItemRegistro, ListaRegistro, OrcamentoMesRegistro, ProdutoRegistro } from "./db";
 
 export interface SugestaoProduto {
   nome: string;
@@ -62,6 +62,10 @@ export interface Repositorio {
 
   concluirLista(id: string, opcoes?: { dataConclusao?: string }): Promise<ListaRegistro>;
   totalDoMes(mes: string): Promise<Centavos>;
+  definirOrcamentoDoMes(mes: string, centavos: Centavos | null): Promise<void>;
+  obterOrcamentoDoMes(mes: string): Promise<Centavos | null>;
+  gastoDoMes(mes: string): Promise<Centavos>;
+  saldoDoMes(mes: string): Promise<Centavos | null>;
   ultimasConcluidas(limite?: number): Promise<ListaRegistro[]>;
 
   listarProdutos(): Promise<ProdutoRegistro[]>;
@@ -225,12 +229,17 @@ export function criarRepositorio(db: BancoListo): Repositorio {
     },
 
     async exportarBackup() {
-      const [listas, itens, produtos] = await Promise.all([
+      const [listas, itens, produtos, orcamentosMes] = await Promise.all([
         db.listas.toArray(),
         db.itens.toArray(),
         db.produtos.toArray(),
+        db.orcamentos_mes.toArray(),
       ]);
-      return JSON.stringify({ versao: 1, exportadoEm: agora(), listas, itens, produtos }, null, 2);
+      return JSON.stringify(
+        { versao: 1, exportadoEm: agora(), listas, itens, produtos, orcamentos_mes: orcamentosMes },
+        null,
+        2,
+      );
     },
 
     async importarBackup(json) {
@@ -246,6 +255,7 @@ export function criarRepositorio(db: BancoListo): Repositorio {
         listas?: ListaRegistro[];
         itens?: ItemRegistro[];
         produtos?: ProdutoRegistro[];
+        orcamentos_mes?: OrcamentoMesRegistro[];
       };
 
       if (
@@ -258,7 +268,7 @@ export function criarRepositorio(db: BancoListo): Repositorio {
         throw new Error("backup inválido: formato inesperado");
       }
 
-      await db.transaction("rw", db.listas, db.itens, db.produtos, async () => {
+      await db.transaction("rw", db.listas, db.itens, db.produtos, db.orcamentos_mes, async () => {
         const mapaListas = new Map<string, string>();
 
         for (const lista of backup.listas ?? []) {
@@ -287,6 +297,17 @@ export function criarRepositorio(db: BancoListo): Repositorio {
             .first();
           if (existente) continue;
           await db.produtos.put({ ...produto, id: novoId(), criado_em: agora(), atualizado_em: agora() });
+        }
+
+        for (const orcamento of backup.orcamentos_mes ?? []) {
+          if (!orcamento?.mes || !Number.isInteger(orcamento.orcamento_centavos) || orcamento.orcamento_centavos <= 0) {
+            continue;
+          }
+          await db.orcamentos_mes.put({
+            mes: orcamento.mes,
+            orcamento_centavos: orcamento.orcamento_centavos,
+            atualizado_em: agora(),
+          });
         }
       });
 
@@ -412,6 +433,37 @@ export function criarRepositorio(db: BancoListo): Repositorio {
       return concluidas
         .filter((lista) => (lista.data_conclusao ?? "").slice(0, 7) === mes)
         .reduce((total, lista) => total + (lista.valor_final_centavos ?? 0), 0);
+    },
+
+    async definirOrcamentoDoMes(mes, centavos) {
+      if (centavos == null || centavos <= 0) {
+        await db.orcamentos_mes.delete(mes);
+        return;
+      }
+      if (!Number.isInteger(centavos)) throw new Error("orçamento do mês inválido");
+      await db.orcamentos_mes.put({ mes, orcamento_centavos: centavos, atualizado_em: agora() });
+    },
+
+    async obterOrcamentoDoMes(mes) {
+      const registro = await db.orcamentos_mes.get(mes);
+      return registro?.orcamento_centavos ?? null;
+    },
+
+    async gastoDoMes(mes) {
+      const concluidas = await db.listas.where("status").equals("concluida").toArray();
+      return concluidas
+        .filter((lista) => lista.data.slice(0, 7) === mes)
+        .reduce((total, lista) => total + (lista.valor_final_centavos ?? 0), 0);
+    },
+
+    async saldoDoMes(mes) {
+      const teto = await db.orcamentos_mes.get(mes);
+      if (!teto) return null;
+      const concluidas = await db.listas.where("status").equals("concluida").toArray();
+      const gasto = concluidas
+        .filter((lista) => lista.data.slice(0, 7) === mes)
+        .reduce((total, lista) => total + (lista.valor_final_centavos ?? 0), 0);
+      return teto.orcamento_centavos - gasto;
     },
 
     async ultimasConcluidas(limite = 5) {

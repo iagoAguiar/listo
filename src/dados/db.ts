@@ -43,10 +43,18 @@ export interface ProdutoRegistro {
   atualizado_em: string;
 }
 
+/** R66: teto opcional de um mês. Sem registro, o mês não tem limite. */
+export interface OrcamentoMesRegistro {
+  mes: string;
+  orcamento_centavos: Centavos;
+  atualizado_em: string;
+}
+
 export class BancoListo extends Dexie {
   declare listas: Table<ListaRegistro, string>;
   declare itens: Table<ItemRegistro, string>;
   declare produtos: Table<ProdutoRegistro, string>;
+  declare orcamentos_mes: Table<OrcamentoMesRegistro, string>;
 }
 
 /** R1: banco `listo` v1 com as três tabelas e os índices da spec. */
@@ -56,6 +64,9 @@ export function criarBanco(nome = "listo"): BancoListo {
     listas: "id, data, status, data_conclusao",
     itens: "id, lista_id, [lista_id+ordem]",
     produtos: "id, &nome_normalizado",
+  });
+  db.version(2).stores({
+    orcamentos_mes: "mes",
   });
   return db;
 }
