@@ -32,6 +32,10 @@ O grill fechou o "deduzindo direto": o valor sai do mês quando a lista fica con
 - **CA-R74.** Mês com saldo R$ 10,00 e lista com valor final R$ 30,00: finalizar mostra que o mês ficará R$ 20,00 negativo, e "Confirmar compra" segue habilitado. Confirmar conclui a lista e o saldo do mês fica negativo. Mês sem orçamento não mostra aviso, e confirmar conclui.
 - **CA-R75.** Orçamento de novembro salvo, exportado e importado, continua o mesmo. Backup antigo, sem orçamentos de mês, restaura as listas e deixa os meses sem limite.
 
+## Telas
+
+`data-testid`: `inicio-mes-anterior`, `inicio-mes-seguinte`, `inicio-mes-rotulo`, `inicio-orcamento`, `inicio-gasto`, `inicio-saldo`, `inicio-sem-limite`, `nova-lista-saldo-mes`, `nova-lista-data`, `finalizar-aviso-mes`, `finalizar-confirmar`.
+
 ## Dados
 
 Orçamento do mês: chave `YYYY-MM`, campo `orcamento_centavos` inteiro maior que zero. Sem registro, o mês não tem limite. Gasto e saldo são calculados, não gravados.

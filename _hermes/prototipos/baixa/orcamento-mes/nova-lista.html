@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nova lista — saldo do mês</title>
+<style>
+  body { margin:0; background:#ECFDF5; font-family:system-ui,sans-serif; color:#0F172A; }
+  main { max-width:390px; margin:0 auto; padding:28px 16px 32px; }
+  h1 { font-size:22px; margin:0 0 16px; }
+  label { display:block; font-size:13px; color:#475569; margin-top:12px; }
+  input { width:100%; font-size:18px; padding:12px; border:1px solid #D1E7E0; border-radius:12px; }
+  .saldo { background:#fff; border:1px solid #D1E7E0; border-radius:14px; padding:14px; margin-bottom:8px; }
+  .dinheiro { font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+  button { width:100%; margin-top:20px; background:#047857; color:#fff; border:0; border-radius:14px; padding:16px; font-size:16px; font-weight:700; }
+  a { color:#047857; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Nova lista</h1>
+  <section class="saldo">
+    <span>Saldo de novembro</span>
+    <strong class="dinheiro" data-testid="nova-lista-saldo-mes">R$ 610,00</strong>
+  </section>
+  <label for="nome">Nome da lista</label>
+  <input id="nome" value="Feira" />
+  <label for="data">Data</label>
+  <input id="data" type="date" value="2026-11-15" data-testid="nova-lista-data" />
+  <label for="orcamento">Orçamento da lista</label>
+  <input id="orcamento" inputmode="decimal" value="80,00" />
+  <button type="button">Criar</button>
+  <p><a href="inicio-sem-limite.html">Se a data for dezembro, aqui diz sem limite.</a></p>
+</main>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Finalizar — aviso de estouro</title>
+<style>
+  body { margin:0; background:#ECFDF5; font-family:system-ui,sans-serif; color:#0F172A; }
+  main { max-width:390px; margin:0 auto; padding:28px 16px 32px; }
+  h1 { font-size:22px; margin:0 0 16px; }
+  .cartao { background:#fff; border:1px solid #D1E7E0; border-radius:14px; padding:14px; margin-bottom:12px; }
+  .rotulo { display:block; font-size:13px; color:#475569; }
+  .dinheiro { font-size:34px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .aviso { background:#FEF2F2; color:#DC2626; border-radius:14px; padding:14px; margin-bottom:16px; }
+  button { width:100%; background:#047857; color:#fff; border:0; border-radius:14px; padding:16px; font-size:16px; font-weight:700; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Finalizar — Feira</h1>
+  <section class="cartao">
+    <span class="rotulo">Valor final</span>
+    <strong class="dinheiro">R$ 30,00</strong>
+  </section>
+  <p class="aviso" data-testid="finalizar-aviso-mes">O mês vai ficar R$ 20,00 negativo. Dá para confirmar mesmo assim.</p>
+  <button type="button" data-testid="finalizar-confirmar">Confirmar compra</button>
+</main>
+</body>
+</html>

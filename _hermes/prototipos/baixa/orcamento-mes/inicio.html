@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Início — novembro com orçamento</title>
+<style>
+  body { margin:0; background:#ECFDF5; font-family:system-ui,sans-serif; color:#0F172A; }
+  main { max-width:390px; margin:0 auto; padding:28px 16px 32px; }
+  h1 { font-size:28px; margin:0; }
+  .mes { display:flex; align-items:center; justify-content:space-between; margin:16px 0; }
+  .mes button { width:48px; height:48px; border:1px solid #D1E7E0; background:#fff; border-radius:12px; font-size:22px; }
+  .cartao { background:#fff; border:1px solid #D1E7E0; border-radius:14px; padding:14px; }
+  .rotulo { display:block; font-size:13px; color:#475569; }
+  .dinheiro { font-size:34px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .trio { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+  input { width:100%; font-size:22px; font-weight:700; border:0; padding:0; font-variant-numeric:tabular-nums; }
+  a { color:#047857; }
+</style>
+</head>
+<body>
+<main>
+  <h1>ListO</h1>
+  <div class="mes">
+    <button type="button" data-testid="inicio-mes-anterior" aria-label="Mês anterior">‹</button>
+    <strong data-testid="inicio-mes-rotulo">novembro 2026</strong>
+    <button type="button" data-testid="inicio-mes-seguinte" aria-label="Mês seguinte">›</button>
+  </div>
+  <section class="cartao">
+    <label class="rotulo" for="orcamento">Orçamento</label>
+    <input id="orcamento" data-testid="inicio-orcamento" inputmode="decimal" value="800,00" />
+    <div class="trio">
+      <div>
+        <span class="rotulo">Gasto</span>
+        <strong class="dinheiro" data-testid="inicio-gasto">R$ 190,00</strong>
+      </div>
+      <div>
+        <span class="rotulo">Saldo</span>
+        <strong class="dinheiro" data-testid="inicio-saldo">R$ 610,00</strong>
+      </div>
+    </div>
+  </section>
+  <p><a href="index.html">Estados</a></p>
+</main>
+</body>
+</html>
