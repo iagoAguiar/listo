@@ -224,7 +224,20 @@ export default function ModoCompra() {
       </section>
 
       {folhaAberta ? (
-      <form className="formulario folha" onSubmit={adicionarRapido} data-testid="compra-compositor">
+      <div className="pano" onClick={() => setFolhaAberta(false)}>
+      <form
+        className="formulario folha"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="titulo-adicionar"
+        onClick={(evento) => evento.stopPropagation()}
+        onKeyDown={(evento) => {
+          if (evento.key === "Escape") setFolhaAberta(false);
+        }}
+        onSubmit={adicionarRapido}
+        data-testid="compra-compositor"
+      >
+        <h2 id="titulo-adicionar">Adicionar item</h2>
         <div className="chips">
           {(novoNome.trim().length >= 2 ? sugestoes : chips).map((opcao) => (
             <button
@@ -313,6 +326,7 @@ export default function ModoCompra() {
           Pronto
         </button>
       </form>
+      </div>
       ) : null}
 
       <section className="cartao totais duplo">

@@ -345,16 +345,31 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 .hero-saldo { padding: 4px 0 12px; }
 .folha.formulario { gap: 0; margin: 0; }
 .folha > input { min-height: 48px; width: 100%; }
-.folha {
+.pano {
   position: fixed;
-  left: 0; right: 0; bottom: 0;
-  z-index: 20;
-  margin: 0 auto;
-  max-width: 520px;
+  inset: 0;
+  z-index: 30;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
+  background: color-mix(in srgb, var(--texto) 46%, transparent);
+}
+.folha {
+  position: relative;
+  width: min(100%, 420px);
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  margin: 0;
   background: var(--superficie);
-  border-radius: 16px 16px 0 0;
-  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
   padding: 16px 16px calc(16px + var(--seguro-baixo));
+}
+.folha h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
 }
 .folha button[type="submit"],
 .rodape-acao .botao { min-height: 52px; width: 100%; }
