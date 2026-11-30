@@ -12,6 +12,7 @@ export default function ModoCompra() {
   const repo = useRepositorio();
 
   const campoNome = useRef<HTMLInputElement>(null);
+  const campoQtd = useRef<HTMLInputElement>(null);
   const campoPreco = useRef<HTMLInputElement>(null);
   const iniciou = useRef(false);
 
@@ -23,6 +24,7 @@ export default function ModoCompra() {
 
   const [novoNome, setNovoNome] = useState("");
   const [novoPreco, setNovoPreco] = useState("");
+  const [novaQuantidade, setNovaQuantidade] = useState("1");
   const [folhaAberta, setFolhaAberta] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
@@ -136,10 +138,10 @@ export default function ModoCompra() {
     }
   }
 
-  async function gravar(nome: string, preco: number) {
+  async function gravar(nome: string, preco: number, quantidade: string) {
     const limpo = nome.trim();
     if (!limpo) {
-      setErro("Diga o que entrou.");
+      setErro("Diga o nome.");
       campoNome.current?.focus();
       return;
     }
@@ -149,13 +151,14 @@ export default function ModoCompra() {
         id,
         {
           nome: limpo,
-          quantidadeMilesimos: paraMilesimos("1"),
+          quantidadeMilesimos: paraMilesimos(quantidade || "1"),
           precoUnitarioCentavos: preco,
         },
         { adquirido: true },
       );
       setNovoNome("");
       setNovoPreco("");
+      setNovaQuantidade("1");
       setSugestoes([]);
       await recarregar();
       campoNome.current?.focus();
@@ -176,7 +179,14 @@ export default function ModoCompra() {
   async function adicionarRapido(evento: FormEvent) {
     evento.preventDefault();
     const preco = novoPreco ? paraCentavos(novoPreco) : precoConhecido(novoNome);
-    await gravar(novoNome, preco);
+    await gravar(novoNome, preco, novaQuantidade);
+  }
+
+  function passoQuantidade(delta: number) {
+    const atual = Number((novaQuantidade || "1").replace(",", "."));
+    const base = Number.isFinite(atual) ? atual : 1;
+    const proximo = Math.max(1, Math.round((base + delta) * 1000) / 1000);
+    setNovaQuantidade(String(proximo).replace(".", ","));
   }
 
   async function remover(item: ItemRegistro) {
@@ -220,46 +230,85 @@ export default function ModoCompra() {
             <button
               key={opcao.nome}
               type="button"
-              onClick={() => void gravar(opcao.nome, opcao.precoSugeridoCentavos)}
+              onClick={() => {
+                setNovoNome(opcao.nome);
+                setNovoPreco(
+                  opcao.precoSugeridoCentavos ? mascararDinheiro(String(opcao.precoSugeridoCentavos)) : "",
+                );
+                setNovaQuantidade("1");
+                setErro("");
+                campoQtd.current?.focus();
+              }}
             >
               {opcao.nome} · {formatarBRL(opcao.precoSugeridoCentavos)}
             </button>
           ))}
         </div>
-        <div className="linha-entrou">
-          <input
-            ref={campoNome}
-            aria-label="O que entrou?"
-            placeholder="O que entrou?"
-            value={novoNome}
-            onChange={(e) => setNovoNome(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key !== "Enter") return;
-              e.preventDefault();
-              campoPreco.current?.focus();
-            }}
-            maxLength={80}
-            autoComplete="off"
-            enterKeyHint="next"
-          />
-        </div>
-        <div className="linha-valor">
-          <input
-            ref={campoPreco}
-            aria-label="Preço"
-            inputMode="numeric"
-            placeholder="0,00"
-            value={novoPreco}
-            onChange={(e) => setNovoPreco(mascararDinheiro(e.target.value))}
-            enterKeyHint="done"
-          />
-          <button type="submit">Entrou</button>
+        <label className="rotulo-campo" htmlFor="campo-nome">
+          Nome
+        </label>
+        <input
+          id="campo-nome"
+          ref={campoNome}
+          value={novoNome}
+          onChange={(e) => setNovoNome(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== "Enter") return;
+            e.preventDefault();
+            campoQtd.current?.focus();
+          }}
+          maxLength={80}
+          autoComplete="off"
+          enterKeyHint="next"
+        />
+        <div className="grade-medida">
+          <div>
+            <label className="rotulo-campo" htmlFor="campo-qtd">
+              Quantidade
+            </label>
+            <div className="passo">
+              <button type="button" aria-label="Diminuir quantidade" onClick={() => passoQuantidade(-1)}>
+                −
+              </button>
+              <input
+                id="campo-qtd"
+                ref={campoQtd}
+                inputMode="decimal"
+                value={novaQuantidade}
+                onChange={(e) => setNovaQuantidade(e.target.value.replace(/[^\d.,]/g, ""))}
+                onKeyDown={(e) => {
+                  if (e.key !== "Enter") return;
+                  e.preventDefault();
+                  campoPreco.current?.focus();
+                }}
+                enterKeyHint="next"
+              />
+              <button type="button" aria-label="Aumentar quantidade" onClick={() => passoQuantidade(1)}>
+                +
+              </button>
+            </div>
+          </div>
+          <div>
+            <label className="rotulo-campo" htmlFor="campo-preco">
+              Preço unitário
+            </label>
+            <input
+              id="campo-preco"
+              ref={campoPreco}
+              inputMode="numeric"
+              placeholder="0,00"
+              value={novoPreco}
+              onChange={(e) => setNovoPreco(mascararDinheiro(e.target.value))}
+              enterKeyHint="done"
+            />
+          </div>
         </div>
         {erro ? (
           <p role="alert" className="erro">
             {erro}
           </p>
         ) : null}
+        <button type="submit">Entrou</button>
         <button type="button" className="pronto" onClick={() => setFolhaAberta(false)}>
           Pronto
         </button>
