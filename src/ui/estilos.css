@@ -371,6 +371,26 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   font-size: 1.15rem;
   letter-spacing: -0.02em;
 }
+.folha .saldo-modal {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ok-fundo);
+}
+.folha .saldo-modal span { font-size: 13px; font-weight: 650; color: var(--ok-texto); }
+.folha .saldo-modal strong {
+  font-size: 1.35rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ok);
+}
+.folha .saldo-modal.estourou { background: var(--perigo-fundo); }
+.folha .saldo-modal.estourou span { color: var(--perigo-texto); }
+.folha .saldo-modal.estourou strong { color: var(--perigo); }
+.folha button.botao:active { background: var(--destaque-forte); border-color: var(--destaque-forte); }
 .folha button[type="submit"],
 .rodape-acao .botao { min-height: 52px; width: 100%; }
 .folha .rotulo-campo {

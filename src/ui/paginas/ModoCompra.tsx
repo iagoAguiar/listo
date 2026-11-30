@@ -238,6 +238,10 @@ export default function ModoCompra() {
         data-testid="compra-compositor"
       >
         <h2 id="titulo-adicionar">Adicionar item</h2>
+        <p className={aindaCabe < 0 ? "saldo-modal estourou" : "saldo-modal"}>
+          <span>{aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
+          <strong>{formatarBRL(aindaCabe)}</strong>
+        </p>
         <div className="chips">
           {(novoNome.trim().length >= 2 ? sugestoes : chips).map((opcao) => (
             <button
@@ -321,7 +325,7 @@ export default function ModoCompra() {
             {erro}
           </p>
         ) : null}
-        <button type="submit">Entrou</button>
+        <button type="submit" className="botao">Adicionar</button>
         <button type="button" className="pronto" onClick={() => setFolhaAberta(false)}>
           Pronto
         </button>
