@@ -34,8 +34,8 @@ const listaBase = {
   formaPagamento: "pix" as const,
 };
 
-describe("CA-R56: compositor no lugar do rodapé", () => {
-  it("abre um campo só, sem preço, quantidade ou o botão Adicionar", async () => {
+describe("CA-R61: nome e preço no compositor", () => {
+  it("abre os dois campos e não pede quantidade", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
 
@@ -43,21 +43,22 @@ describe("CA-R56: compositor no lugar do rodapé", () => {
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
 
     expect(screen.getByLabelText(/o que entrou/i)).toBeInTheDocument();
+    expect(screen.getByLabelText(/^preço$/i)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Entrou" })).toBeInTheDocument();
-    expect(screen.queryByLabelText(/^preço$/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Adicionar" })).not.toBeInTheDocument();
   });
 });
 
-describe("CA-R57: Entrou grava e o compositor fica", () => {
-  it("marca o item, quantidade 1, preço 0, e limpa o campo", async () => {
+describe("CA-R62: Entrou grava nome e preço juntos", () => {
+  it("marca o item, quantidade 1, preço digitado, e limpa os dois campos", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
 
     renderizar(`/listas/${lista.id}/compra`, repo);
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
     await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
+    await user.type(screen.getByLabelText(/^preço$/i), "9,99");
     await user.click(screen.getByRole("button", { name: "Entrou" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
@@ -65,8 +66,9 @@ describe("CA-R57: Entrou grava e o compositor fica", () => {
     expect(item?.nome).toBe("Sabão");
     expect(item?.adquirido).toBe(true);
     expect(item?.quantidade_milesimos).toBe(1000);
-    expect(item?.preco_unitario_centavos).toBe(0);
+    expect(item?.preco_unitario_centavos).toBe(999);
     expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
+    expect(screen.getByLabelText(/^preço$/i)).toHaveValue("");
   });
 });
 

@@ -152,7 +152,7 @@ describe("R24 / R25: item rápido no modo compra", () => {
     expect(screen.queryByLabelText(/o que entrou/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Adicionar" }));
     await user.type(screen.getByLabelText(/o que entrou/i), "Sabão");
-    expect(screen.queryByLabelText(/^preço$/i)).not.toBeInTheDocument();
+    await user.type(screen.getByLabelText(/^preço$/i), "9,99");
     expect(screen.queryByLabelText(/quantidade/i)).not.toBeInTheDocument();
     expect(screen.queryByLabelText(/salvar este produto no meu catálogo/i)).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Entrou" }));
@@ -161,6 +161,7 @@ describe("R24 / R25: item rápido no modo compra", () => {
     const itens = await repo.listarItens(lista.id);
     expect(itens[1]?.nome).toBe("Sabão");
     expect(itens[1]?.adquirido).toBe(true);
+    expect(itens[1]?.preco_unitario_centavos).toBe(999);
     expect(screen.getByLabelText(/o que entrou/i)).toHaveValue("");
   });
 });
