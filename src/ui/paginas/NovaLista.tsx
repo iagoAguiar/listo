@@ -48,7 +48,7 @@ export default function NovaLista() {
         mercado,
         formaPagamento,
       });
-      navegar(`/listas/${lista.id}`);
+      navegar(`/listas/${lista.id}/compra`);
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^lista inválida: /, ""));
     }

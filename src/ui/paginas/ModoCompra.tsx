@@ -171,7 +171,10 @@ export default function ModoCompra() {
 
       <section className="hero-saldo" data-testid="ainda-cabe">
         <span className="rotulo">{aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
-        <strong className={aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}>
+        <strong
+          className={aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}
+          data-testid="orcamento"
+        >
           {formatarBRL(aindaCabe)}
         </strong>
       </section>
