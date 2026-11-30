@@ -89,7 +89,8 @@ Append-only. Uma linha por evento relevante, com data.
 
 - Fala: ver quanto ainda cabe na modal; o botão é "Adicionar", verde, não "Entrou".
 - Oráculo `284c5af`. Código `095539e`. O saldo usa o verde do design system (`--ok` / `--destaque` `#047857`).
-- Veredito: fala "Aprovado" (A-12). Preview :8447 despublicado. Sem push.
+- Veredito: fala "Aprovado" (A-12). Preview :8447 despublicado.
+- Publicado a pedido ("Sim publique"). `main` `c8a349f` no remoto. `gh-pages` `5faf780`. Pages status `built` às 21:15Z. O HTML público aponta `index-Cqyu04Bb.js` e `index-DhUnRYmQ.css`, ambos HTTP 200, com "Adicionar item", "ainda cabe" e `.pano`.
 
 
 
