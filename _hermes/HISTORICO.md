@@ -101,7 +101,8 @@ Append-only. Uma linha por evento relevante, com data.
 ## 2026-11-30 — orçamento do mês
 
 - Grill fechado. O valor sai do mês quando a lista fica concluída, pelo mês da data dela. Mês sem número não tem limite. Estourar avisa e não bloqueia.
-- D-011. Spec em `_hermes/spec-v6.md` (R66–R75). Sem código. Sem push.
+- D-011. Spec em `_hermes/spec-v6.md` (R66–R75).
+- Build na branch `feature/orcamento-mes`. Telas feitas, sem commit. CA-R1 congela as três tabelas e a tabela nova `orcamentos_mes` quebra essa linha. Parado até a fala autorizar a atualização do oráculo.
 
 
 
