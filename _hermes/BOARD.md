@@ -1,14 +1,14 @@
 # BOARD — ListO
 
-**Fase:** Adicionar abre numa modal. Sem push.
+**Fase:** Modal mostra o saldo e o botão Adicionar verde. Sem push.
 **Quando:** 2026-11-30
-**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `c1f090f`, sem push
+**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `095539e`, sem push
 **Site:** https://iagoaguiar.github.io/listo/ — ainda a versão antiga.
 **Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v5.md` (A-11, D-010).
 
 ## Estado
 - 103/103 na suíte isolada; 2 timeouts de carga na suíte cheia (R6 e CA-R5) passaram sozinhos.
-- Adicionar abre uma modal no topo: Nome, Quantidade e Preço unitário. Não fica presa no pé da tela.
+- Adicionar abre uma modal no topo com o saldo "ainda cabe" e o botão Adicionar verde.
 - Validação: https://notebook-server.tail3cd1af.ts.net:8447 (app em 127.0.0.1:8914).
 - Critique do shape: 29/40.
 

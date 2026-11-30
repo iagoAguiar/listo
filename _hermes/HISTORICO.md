@@ -85,6 +85,12 @@ Append-only. Uma linha por evento relevante, com data.
 - A folha saiu do pé da tela. Agora é uma modal no topo, com fundo escuro. O viewport deixou de encolher com o teclado, que era o que empurrava os campos.
 - Código `c1f090f`. Sem push.
 
+## 2026-11-30 — saldo e Adicionar na modal
+
+- Fala: ver quanto ainda cabe na modal; o botão é "Adicionar", verde, não "Entrou".
+- Oráculo `284c5af`. Código `095539e`. O saldo usa o verde do design system (`--ok` / `--destaque` `#047857`).
+
+
 
 
 
