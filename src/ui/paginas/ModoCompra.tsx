@@ -12,6 +12,7 @@ export default function ModoCompra() {
   const repo = useRepositorio();
 
   const campoNome = useRef<HTMLInputElement>(null);
+  const campoPreco = useRef<HTMLInputElement>(null);
   const iniciou = useRef(false);
 
   const [lista, setLista] = useState<ListaRegistro | null>(null);
@@ -21,6 +22,7 @@ export default function ModoCompra() {
   const [chips, setChips] = useState<SugestaoProduto[]>([]);
 
   const [novoNome, setNovoNome] = useState("");
+  const [novoPreco, setNovoPreco] = useState("");
   const [folhaAberta, setFolhaAberta] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
@@ -153,6 +155,7 @@ export default function ModoCompra() {
         { adquirido: true },
       );
       setNovoNome("");
+      setNovoPreco("");
       setSugestoes([]);
       await recarregar();
       campoNome.current?.focus();
@@ -172,7 +175,8 @@ export default function ModoCompra() {
 
   async function adicionarRapido(evento: FormEvent) {
     evento.preventDefault();
-    await gravar(novoNome, precoConhecido(novoNome));
+    const preco = novoPreco ? paraCentavos(novoPreco) : precoConhecido(novoNome);
+    await gravar(novoNome, preco);
   }
 
   async function remover(item: ItemRegistro) {
@@ -229,8 +233,24 @@ export default function ModoCompra() {
             placeholder="O que entrou?"
             value={novoNome}
             onChange={(e) => setNovoNome(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key !== "Enter") return;
+              e.preventDefault();
+              campoPreco.current?.focus();
+            }}
             maxLength={80}
             autoComplete="off"
+            enterKeyHint="next"
+          />
+        </div>
+        <div className="linha-valor">
+          <input
+            ref={campoPreco}
+            aria-label="Preço"
+            inputMode="numeric"
+            placeholder="0,00"
+            value={novoPreco}
+            onChange={(e) => setNovoPreco(mascararDinheiro(e.target.value))}
             enterKeyHint="done"
           />
           <button type="submit">Entrou</button>
