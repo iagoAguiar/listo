@@ -21,8 +21,20 @@ com o sha256 atual do spec). Sem gate válido, pare e peça aprovação ao Iago.
 
 ## Stack
 
-A definir na fase 1. Quando definida, este arquivo passa a listar os comandos
-exatos de instalar, rodar e testar — e nada além disso é aceito como evidência.
+Vite 8, React 19, TypeScript strict, Dexie (IndexedDB), Zustand, Zod, Vitest.
+CSS em `src/ui/estilos.css`. Service worker em `public/sw.js`. Sem backend no MVP.
+
+## Comandos
+
+```bash
+npm install
+node --run dev
+node --run test
+node --run typecheck
+VITE_BASE=/listo/ node --run build
+```
+
+Evidência é a saída desses comandos. Neste host, `npm test` e `npm run build` não acham `vitest`/`tsc`; `node --run` acha.
 
 ## Commits
 

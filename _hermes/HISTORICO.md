@@ -92,6 +92,13 @@ Append-only. Uma linha por evento relevante, com data.
 - Veredito: fala "Aprovado" (A-12). Preview :8447 despublicado.
 - Publicado a pedido ("Sim publique"). `main` `c8a349f` no remoto. `gh-pages` `5faf780`. Pages status `built` às 21:15Z. O HTML público aponta `index-Cqyu04Bb.js` e `index-DhUnRYmQ.css`, ambos HTTP 200, com "Adicionar item", "ainda cabe" e `.pano`.
 
+## 2026-11-30 — README público
+
+- O README ainda dizia que a stack não estava decidida. Reescrito com o que o repo roda.
+- Descrição e homepage do GitHub atualizadas. `graphify-out/` entrou no `.gitignore`.
+- `node --run build` saiu 0. `npm test` neste host continua sem achar o `vitest`.
+
+
 
 
 

@@ -17,4 +17,4 @@
 2. V1 fora.
 
 ## Próximo
-Nada em aberto nesta fatia.
+README no GitHub. Falta licença (não escolhi) e `_hermes/plan.md`.
