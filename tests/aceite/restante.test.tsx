@@ -156,7 +156,7 @@ describe("R24 / R25: item rápido no modo compra", () => {
     await user.type(screen.getByLabelText(/^quantidade$/i), "2");
     await user.type(screen.getByLabelText(/^preço unitário$/i), "9,99");
     expect(screen.queryByLabelText(/salvar este produto no meu catálogo/i)).not.toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Entrou" }));
+    await user.click(screen.getByRole("button", { name: "Adicionar" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(2));
     const itens = await repo.listarItens(lista.id);

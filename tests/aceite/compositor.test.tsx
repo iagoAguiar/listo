@@ -45,12 +45,15 @@ describe("CA-R63: nome, quantidade e preço unitário", () => {
     expect(screen.getByLabelText(/^nome$/i)).toBeInTheDocument();
     expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
     expect(screen.getByLabelText(/^preço unitário$/i)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Entrou" })).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Adicionar" })).not.toBeInTheDocument();
+    const modal = screen.getByRole("dialog");
+    expect(modal).toHaveTextContent(/ainda cabe/i);
+    expect(modal).toHaveTextContent("R$ 120,00");
+    expect(screen.getByRole("button", { name: "Adicionar" })).toHaveClass("botao");
+    expect(screen.queryByRole("link", { name: /finalizar/i })).not.toBeInTheDocument();
   });
 });
 
-describe("CA-R64: Entrou grava quantidade e preço unitário", () => {
+describe("CA-R64: Adicionar grava quantidade e preço unitário", () => {
   it("grava 2 × R$ 9,99 e devolve quantidade 1", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
@@ -61,7 +64,7 @@ describe("CA-R64: Entrou grava quantidade e preço unitário", () => {
     await user.clear(screen.getByLabelText(/^quantidade$/i));
     await user.type(screen.getByLabelText(/^quantidade$/i), "2");
     await user.type(screen.getByLabelText(/^preço unitário$/i), "9,99");
-    await user.click(screen.getByRole("button", { name: "Entrou" }));
+    await user.click(screen.getByRole("button", { name: "Adicionar" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
     const [item] = await repo.listarItens(lista.id);
@@ -91,7 +94,7 @@ describe("CA-R58: chip do catálogo adiciona na hora", () => {
     expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
     expect(await repo.listarItens(lista.id)).toHaveLength(0);
 
-    await user.click(screen.getByRole("button", { name: "Entrou" }));
+    await user.click(screen.getByRole("button", { name: "Adicionar" }));
 
     await waitFor(async () => expect(await repo.listarItens(lista.id)).toHaveLength(1));
     const [item] = await repo.listarItens(lista.id);
@@ -109,7 +112,7 @@ describe("CA-R59: nome vazio", () => {
 
     renderizar(`/listas/${lista.id}/compra`, repo);
     await user.click(await screen.findByRole("button", { name: "Adicionar" }));
-    await user.click(screen.getByRole("button", { name: "Entrou" }));
+    await user.click(screen.getByRole("button", { name: "Adicionar" }));
 
     expect(await screen.findByRole("alert")).toBeInTheDocument();
     expect(await repo.listarItens(lista.id)).toHaveLength(0);
