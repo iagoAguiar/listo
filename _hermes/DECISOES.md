@@ -82,3 +82,11 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** no modo compra o formulário não nasce aberto. O número grande é "ainda cabe" = orçamento − soma dos itens adquiridos; se negativo, "estourou". "Total estimado" e "Total no carrinho" continuam na tela, em segundo plano. Adicionar abre uma folha no polegar (nome, quantidade, preço, "Adicionar e marcar"). O catálogo grava em silêncio, sem checkbox. Quantidade e preço do item só aparecem em "Ajustar". "Nova lista" fica na zona do polegar em Início e Listas. D-005 não muda: `valor_final_centavos` segue a soma de todos os itens.
 **Consequência:** dois testes congelados em `tests/aceite/restante.test.tsx` (R23, preço visível sem Ajustar; R24/R25, botão "+" e checkbox de catálogo) contradizem esta decisão. Fala de 2026-11-29 "Sim" autoriza `tests.unlock` só para esse arquivo. O oráculo volta a congelar depois da edição.
 
+## D-008 — Adicionar no corredor é um campo, não um formulário
+
+**Data:** 2026-11-30 · **Aprovação:** A-09, escolha no formulário: "Compositor de um campo: chip ou Enter, preço depois". Escopo: só a jornada de adicionar.
+**Contexto:** a folha de D-007 pede nome, quantidade e preço e fecha a cada item. No celular (390×844) a folha tem 225px e o rodapé "Adicionar" continua embaixo, em y=736. Critique 21/40.
+**Decisão:** "Adicionar" troca o rodapé por um compositor com um campo ("O que entrou?"), chips do catálogo que ainda não estão na lista, "Entrou" e "Pronto". Quantidade nasce 1. Preço não é pedido neste passo: chip usa o último preço do catálogo; nome digitado sem preço conhecido grava 0. O compositor não fecha entre itens. "Pronto" devolve o rodapé. Fora desta fatia: teclado de preço na linha e desfazer o item que acabou de entrar. D-005 e "Ajustar" não mudam.
+**Consequência:** R49 da spec-v2 deixa de valer. Spec da fatia em `_hermes/spec-v3.md` (R56–R60). `tests.unlock` cobre `restante.test.tsx` e `corredor.test.tsx` só para trocar "Adicionar e marcar" e o preço digitado na folha.
+
+

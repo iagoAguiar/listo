@@ -54,4 +54,17 @@ Append-only. Uma linha por evento relevante, com data.
 - R23 e R24 reescritos. Novos CA em `tests/aceite/corredor.test.tsx`, congelados antes do código.
 - `npm test`: 98/98. `tsc --noEmit`: limpo. Commit de teste `f9436a3`. Código ainda local: sem push, o site publicado não muda.
 
+## 2026-11-30 — critique da jornada de adicionar
+
+- Alvo: folha de adicionar em `src/ui/paginas/ModoCompra.tsx`, vista em 390×844. Score 21/40. Detector do Impeccable ausente neste host.
+- Protótipo da alternativa em `_hermes/prototipos/alta/adicionar-corredor/`. Publicado em https://notebook-server.tail3cd1af.ts.net:8448 (app em 127.0.0.1:8916). O app em :8447 não muda. Sem código até o veredito — R49 ainda exige a folha de 3 campos.
+
+## 2026-11-30 — compositor no lugar da folha
+
+- Fala no formulário: compositor de um campo, preço depois, só a jornada de adicionar (A-09, D-008).
+- Oráculo `98b6274`. Código `143a2ff`. `node --run test`: 103/103. `tsc --noEmit` limpo.
+- Medido em 390×844 no preview local: folha fixa no pé (169px), campo a 52px, rodapé some, Enter grava e limpa, nome vazio avisa, Pronto devolve Adicionar. Chip da lista seguinte apareceu.
+- Critique do fluxo pronto, mesma rubrica (10 heurísticas, 0–4). Detector ausente. Score 26/40.
+
+
 

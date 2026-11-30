@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+<title>ListO — protótipo · adicionar no corredor</title>
+<style>
+  :root {
+    color-scheme: light;
+    --fundo: #ecfdf5;
+    --superficie: #ffffff;
+    --texto: #0f172a;
+    --suave: #475569;
+    --linha: #d1e7e0;
+    --destaque: #047857;
+    --destaque-forte: #065f46;
+    --perigo: #dc2626;
+    --ok-fundo: #d1fae5;
+    --perigo-fundo: #fee2e2;
+    --aviso-fundo: #fef3c7;
+    --aviso-texto: #92400e;
+    --raio: 14px;
+    --espaco: 16px;
+    --seguro-baixo: env(safe-area-inset-bottom, 0px);
+    --seguro-cima: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0;
+    background: #d7e8e1;
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  button, input { font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+  h1, p { margin: 0; }
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  .faixa {
+    position: sticky; top: 0; z-index: 30;
+    display: flex; justify-content: space-between; gap: 12px; align-items: center;
+    padding: 8px 16px; background: #0f172a; color: #fff; font-size: 13px;
+  }
+  .app {
+    width: 100%; max-width: 420px; height: 100dvh; margin: 0 auto;
+    background: var(--fundo); display: flex; flex-direction: column;
+    position: relative;
+  }
+  @media (min-width: 520px) {
+    body { padding: 24px 0 40px; }
+    .app {
+      height: 844px; border-radius: 28px; overflow: hidden;
+      border: 1px solid var(--linha); box-shadow: 0 12px 40px rgba(15, 23, 42, .12);
+    }
+  }
+  .miolo { flex: 1; overflow: auto; padding: calc(12px + var(--seguro-cima)) var(--espaco) 12px; }
+  .cabecalho { display: flex; align-items: center; justify-content: space-between; min-height: 48px; margin-bottom: 12px; }
+  .cabecalho h1 { font-size: 26px; letter-spacing: -0.02em; }
+  .voltar { color: var(--destaque); font-weight: 650; min-height: 48px; display: inline-flex; align-items: center; background: none; border: 0; padding: 0; }
+  .rotulo { font-size: 13px; color: var(--suave); font-weight: 650; }
+  .hero {
+    background: #fff; border: 1px solid var(--linha); border-radius: var(--raio);
+    padding: 14px 16px; margin-bottom: 12px;
+  }
+  .hero.estourou { background: var(--perigo-fundo); border-color: #fecaca; }
+  .dinheiro {
+    display: block; font-size: 34px; font-weight: 700; letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--destaque); margin: 2px 0 6px;
+  }
+  .hero.estourou .dinheiro { color: var(--perigo); }
+  .meta { color: var(--suave); font-size: 14px; }
+  .aviso-preco { color: var(--aviso-texto); font-weight: 650; }
+
+  .item {
+    background: #fff; border: 1px solid var(--linha); border-radius: var(--raio);
+    margin-bottom: 8px; min-height: 64px;
+    display: grid; grid-template-columns: 28px 1fr auto; gap: 12px; align-items: center;
+    padding: 8px 14px;
+  }
+  .item.marcado { background: var(--ok-fundo); border-color: #a7f3d0; }
+  .item input { width: 28px; height: 28px; accent-color: var(--destaque); }
+  .nome { font-weight: 650; display: block; }
+  .item.marcado .nome { text-decoration: line-through; color: var(--suave); }
+  .detalhe { display: block; font-size: 13px; color: var(--suave); }
+  .preco {
+    min-height: 48px; min-width: 48px; border: 0; background: transparent;
+    font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; padding: 0;
+  }
+  .preco.faltando {
+    color: var(--aviso-texto); background: var(--aviso-fundo);
+    border-radius: 10px; padding: 0 10px; font-size: 14px;
+  }
+  .vazio { color: var(--suave); padding: 24px 4px; }
+
+  .desfazer {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    background: #0f172a; color: #fff; border-radius: 12px; padding: 4px 14px;
+    min-height: 48px; margin-bottom: 8px;
+  }
+  .desfazer button { background: none; border: 0; color: #a7f3d0; font-weight: 700; min-height: 44px; }
+
+  .rodape, .compositor, .numpad {
+    flex: none; background: #fff; border-top: 1px solid var(--linha);
+    padding: 10px var(--espaco) calc(10px + var(--seguro-baixo));
+  }
+  .rodape { display: grid; gap: 4px; }
+  .botao {
+    min-height: 52px; border: 0; border-radius: 12px; background: var(--destaque);
+    color: #fff; font-weight: 700;
+  }
+  .botao:disabled { opacity: .45; }
+  .link-fim {
+    min-height: 44px; display: flex; align-items: center; justify-content: center;
+    color: var(--suave); font-weight: 650; background: none; border: 0;
+  }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+  .chip {
+    flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--linha); background: var(--fundo); font-weight: 650;
+  }
+  .linha-campo { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .linha-campo input {
+    min-height: 52px; border: 1px solid var(--linha); border-radius: 12px; padding: 0 14px;
+    background: var(--fundo);
+  }
+  .linha-campo input.erro { border-color: var(--perigo); background: var(--perigo-fundo); }
+  .entrou { min-width: 96px; }
+  .pronto {
+    margin-top: 4px; min-height: 44px; width: 100%; border: 0; background: none;
+    color: var(--suave); font-weight: 650;
+  }
+  .erro-texto { color: var(--perigo); font-size: 13px; font-weight: 650; margin: 6px 0 0; }
+  .numpad p { margin-bottom: 8px; }
+  .numpad input {
+    width: 100%; min-height: 56px; font-size: 28px; font-weight: 700; text-align: right;
+    border: 1px solid var(--linha); border-radius: 12px; padding: 0 14px; margin-bottom: 8px;
+  }
+  .numpad .acoes { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+  .secundario {
+    min-height: 52px; border-radius: 12px; border: 1px solid var(--linha); background: #fff; font-weight: 650;
+  }
+</style>
+</head>
+<body>
+  <div class="faixa">Protótipo · adicionar no corredor. Não é o app.</div>
+  <div class="app">
+    <div class="miolo" id="miolo">
+      <header class="cabecalho">
+        <button class="voltar" type="button">Voltar</button>
+        <h1>Feira</h1>
+      </header>
+      <section class="hero" id="hero" data-testid="compra-ainda-cabe">
+        <span class="rotulo" id="rotulo-saldo">ainda cabe</span>
+        <strong class="dinheiro" id="saldo">R$ 156,60</strong>
+        <p class="meta" id="meta">Carrinho R$ 23,40 · orçamento R$ 180,00</p>
+      </section>
+      <div id="desfazer" hidden></div>
+      <ul id="lista"></ul>
+    </div>
+
+    <footer class="rodape" id="rodape">
+      <button class="botao" type="button" id="abrir" data-testid="compra-adicionar">Adicionar</button>
+      <button class="link-fim" type="button">Finalizar compra</button>
+    </footer>
+
+    <form class="compositor" id="compositor" hidden data-testid="compra-compositor">
+      <div class="chips" id="chips" data-testid="compra-chips"></div>
+      <div class="linha-campo">
+        <input id="campo" data-testid="compra-campo-nome" placeholder="O que entrou?" maxlength="80" autocomplete="off" enterkeyhint="done" />
+        <button class="botao entrou" type="submit" data-testid="compra-entrou">Entrou</button>
+      </div>
+      <p class="erro-texto" id="erro" hidden>Diga o que entrou.</p>
+      <button class="pronto" type="button" id="pronto" data-testid="compra-pronto">Pronto</button>
+    </form>
+
+    <form class="numpad" id="numpad" hidden data-testid="compra-numpad">
+      <p class="rotulo" id="numpad-rotulo">Preço</p>
+      <input id="campo-preco" inputmode="decimal" placeholder="0,00" data-testid="compra-campo-preco" />
+      <div class="acoes">
+        <button class="secundario" type="button" id="cancelar-preco">Cancelar</button>
+        <button class="botao" type="submit">Confirmar preço</button>
+      </div>
+    </form>
+  </div>
+<script>
+const ORCAMENTO = 18000;
+const catalogo = [
+  { nome: "Leite", preco: 549 },
+  { nome: "Pão", preco: 890 },
+  { nome: "Ovos", preco: 1200 },
+  { nome: "Arroz", preco: 700 },
+];
+let itens = [
+  { id: "banana", nome: "Banana", preco: 450, qtd: 1, marcado: true },
+  { id: "cafe", nome: "Café", preco: 1890, qtd: 1, marcado: true },
+];
+let ultimo = null;
+let timer = null;
+let editando = null;
+
+const $ = (id) => document.getElementById(id);
+const brl = (c) => (c / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+
+function carrinho() {
+  return itens.filter((i) => i.marcado && i.preco != null).reduce((s, i) => s + i.preco * i.qtd, 0);
+}
+function semPreco() {
+  return itens.filter((i) => i.marcado && i.preco == null).length;
+}
+
+function pintar() {
+  const noCarrinho = carrinho();
+  const cabe = ORCAMENTO - noCarrinho;
+  const faltam = semPreco();
+  $("rotulo-saldo").textContent = cabe < 0 ? "estourou" : "ainda cabe";
+  $("saldo").textContent = brl(cabe);
+  $("hero").classList.toggle("estourou", cabe < 0);
+  $("meta").innerHTML = `Carrinho ${brl(noCarrinho)} · orçamento ${brl(ORCAMENTO)}` +
+    (faltam ? ` · <span class="aviso-preco">${faltam} sem preço</span>` : "");
+
+  const usados = new Set(itens.map((i) => i.nome));
+  $("chips").innerHTML = catalogo.filter((c) => !usados.has(c.nome)).map((c) =>
+    `<button type="button" class="chip" data-testid="compra-chip-${c.nome.toLowerCase()}" data-nome="${c.nome}">${c.nome} · ${brl(c.preco)}</button>`
+  ).join("") || `<span class="meta">Nada recente fora da lista.</span>`;
+
+  $("lista").innerHTML = itens.length ? itens.map((i) => `
+    <li class="item ${i.marcado ? "marcado" : ""}" data-testid="compra-linha-${i.id}">
+      <input type="checkbox" ${i.marcado ? "checked" : ""} data-marca="${i.id}" aria-label="${i.nome}" />
+      <span>
+        <span class="nome">${i.nome}</span>
+        <span class="detalhe">${i.qtd} × ${i.preco == null ? "preço a confirmar" : brl(i.preco)}</span>
+      </span>
+      ${i.preco == null
+        ? `<button type="button" class="preco faltando" data-preco="${i.id}" data-testid="compra-preco-${i.id}">sem preço</button>`
+        : `<button type="button" class="preco" data-preco="${i.id}" data-testid="compra-preco-${i.id}">${brl(i.preco * i.qtd)}</button>`}
+    </li>`).join("") : `<li class="vazio">Nada no carrinho ainda. Toque em Adicionar.</li>`;
+
+  const caixa = $("desfazer");
+  if (ultimo) {
+    caixa.hidden = false;
+    caixa.className = "desfazer";
+    caixa.innerHTML = `<span>${ultimo.nome} entrou</span><button type="button" data-testid="compra-desfazer">Desfazer</button>`;
+  } else caixa.hidden = true;
+}
+
+function entrar(nome, preco) {
+  const limpo = nome.trim();
+  if (!limpo) {
+    $("campo").classList.add("erro");
+    $("erro").hidden = false;
+    $("campo").focus();
+    return;
+  }
+  $("campo").classList.remove("erro");
+  $("erro").hidden = true;
+  const id = limpo.toLowerCase().normalize("NFD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "item";
+  itens.unshift({ id, nome: limpo, preco, qtd: 1, marcado: true });
+  ultimo = itens[0];
+  clearTimeout(timer);
+  timer = setTimeout(() => { ultimo = null; pintar(); }, 4000);
+  $("campo").value = "";
+  pintar();
+  $("miolo").scrollTop = 0;
+  $("campo").focus();
+}
+
+$("abrir").onclick = () => {
+  $("rodape").hidden = true;
+  $("compositor").hidden = false;
+  $("campo").focus();
+};
+$("pronto").onclick = () => {
+  $("compositor").hidden = true;
+  $("numpad").hidden = true;
+  $("rodape").hidden = false;
+};
+$("compositor").onsubmit = (e) => {
+  e.preventDefault();
+  const conhecido = catalogo.find((c) => c.nome.toLowerCase() === $("campo").value.trim().toLowerCase());
+  entrar($("campo").value, conhecido ? conhecido.preco : null);
+};
+$("chips").onclick = (e) => {
+  const chip = e.target.closest("[data-nome]");
+  if (!chip) return;
+  const c = catalogo.find((x) => x.nome === chip.dataset.nome);
+  entrar(c.nome, c.preco);
+};
+$("lista").onclick = (e) => {
+  const preco = e.target.closest("[data-preco]");
+  const marca = e.target.closest("[data-marca]");
+  if (marca) {
+    const item = itens.find((i) => i.id === marca.dataset.marca);
+    item.marcado = marca.checked;
+    pintar();
+    return;
+  }
+  if (!preco) return;
+  editando = itens.find((i) => i.id === preco.dataset.preco);
+  $("compositor").hidden = true;
+  $("rodape").hidden = true;
+  $("numpad").hidden = false;
+  $("numpad-rotulo").textContent = `Preço de ${editando.nome}`;
+  $("campo-preco").value = editando.preco == null ? "" : (editando.preco / 100).toFixed(2).replace(".", ",");
+  $("campo-preco").focus();
+};
+$("desfazer").onclick = (e) => {
+  if (!e.target.closest("button") || !ultimo) return;
+  itens = itens.filter((i) => i !== ultimo);
+  ultimo = null;
+  clearTimeout(timer);
+  pintar();
+};
+$("cancelar-preco").onclick = () => {
+  $("numpad").hidden = true;
+  $("compositor").hidden = false;
+  $("campo").focus();
+};
+$("numpad").onsubmit = (e) => {
+  e.preventDefault();
+  const texto = $("campo-preco").value.replace(/\./g, "").replace(",", ".");
+  const valor = Math.round(Number(texto) * 100);
+  if (!texto || Number.isNaN(valor) || valor < 0) return;
+  editando.preco = valor;
+  $("numpad").hidden = true;
+  $("compositor").hidden = false;
+  pintar();
+  $("campo").focus();
+};
+$("campo-preco").oninput = () => {
+  const digitos = $("campo-preco").value.replace(/\D/g, "").slice(0, 8);
+  $("campo-preco").value = digitos ? (Number(digitos) / 100).toFixed(2).replace(".", ",") : "";
+};
+
+pintar();
+</script>
+</body>
+</html>
