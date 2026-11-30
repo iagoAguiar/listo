@@ -79,6 +79,13 @@ Append-only. Uma linha por evento relevante, com data.
 - Medido em 390×844: folha 309px, hero visível, rótulos Nome / Quantidade / Preço unitário, alvos de 48px. Sabão 2 × 9,99 gravou R$ 19,98 e o saldo foi de 80,00 para 60,02.
 - Shape (10 dimensões): 29/40. Subiu reconhecimento e controle. Continua sem desfazer o item que acabou de entrar.
 
+## 2026-11-30 — modal de adicionar
+
+- Fala: os campos pulam com o teclado; prefere uma modal para digitar.
+- A folha saiu do pé da tela. Agora é uma modal no topo, com fundo escuro. O viewport deixou de encolher com o teclado, que era o que empurrava os campos.
+- Código `c1f090f`. Sem push.
+
+
 
 
 
