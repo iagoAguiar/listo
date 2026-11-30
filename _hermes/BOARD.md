@@ -4,7 +4,7 @@
 **Quando:** 2026-11-30
 **Repo:** `github.com/iagoAguiar/listo` (público) · `main` `f531aed` · site ainda em `gh-pages` `5faf780`
 **Site:** https://iagoaguiar.github.io/listo/ — build conferido (`index-Cqyu04Bb.js`).
-**Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v5.md` (A-11, D-010).
+**Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v6.md` (R66–R75, D-011).
 
 ## Estado
 - 103/103 na suíte isolada; 2 timeouts de carga na suíte cheia (R6 e CA-R5) passaram sozinhos.
