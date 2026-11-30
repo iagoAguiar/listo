@@ -2,7 +2,7 @@
 
 **Fase:** Compositor de adicionar no ar, local. Critique 26/40. Sem push.
 **Quando:** 2026-11-30
-**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `143a2ff`, sem push
+**Repo:** `github.com/iagoAguiar/listo` (público) · HEAD local `51b58a3`, sem push
 **Site:** https://iagoaguiar.github.io/listo/ — ainda a versão antiga.
 **Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v3.md` (A-09, D-008).
 
