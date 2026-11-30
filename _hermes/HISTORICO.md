@@ -66,5 +66,12 @@ Append-only. Uma linha por evento relevante, com data.
 - Medido em 390×844 no preview local: folha fixa no pé (169px), campo a 52px, rodapé some, Enter grava e limpa, nome vazio avisa, Pronto devolve Adicionar. Chip da lista seguinte apareceu.
 - Critique do fluxo pronto, mesma rubrica (10 heurísticas, 0–4). Detector ausente. Score 26/40.
 
+## 2026-11-30 — nome e preço no mesmo gesto
+
+- Fala: "Mas quero poder cadastrar o item e o valor juntos" (A-10, D-009).
+- Oráculo `0d09d2f`. Código `997f242`. `node --run test`: 103/103. `tsc --noEmit` limpo.
+- Preço fica no compositor, ao lado de Entrou. Quantidade continua 1. Chip segue um toque.
+
+
 
 

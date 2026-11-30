@@ -89,4 +89,11 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** "Adicionar" troca o rodapé por um compositor com um campo ("O que entrou?"), chips do catálogo que ainda não estão na lista, "Entrou" e "Pronto". Quantidade nasce 1. Preço não é pedido neste passo: chip usa o último preço do catálogo; nome digitado sem preço conhecido grava 0. O compositor não fecha entre itens. "Pronto" devolve o rodapé. Fora desta fatia: teclado de preço na linha e desfazer o item que acabou de entrar. D-005 e "Ajustar" não mudam.
 **Consequência:** R49 da spec-v2 deixa de valer. Spec da fatia em `_hermes/spec-v3.md` (R56–R60). `tests.unlock` cobre `restante.test.tsx` e `corredor.test.tsx` só para trocar "Adicionar e marcar" e o preço digitado na folha.
 
+## D-009 — Item e valor no mesmo gesto
+
+**Data:** 2026-11-30 · **Aprovação:** A-10, fala: "Mas quero poder cadastrar o item e o valor juntos".
+**Contexto:** D-008 gravava nome digitado com preço 0 e deixava o valor para depois. No corredor a linha aparecia "R$ 0,00".
+**Decisão:** o compositor pede nome e preço antes de "Entrou". Quantidade continua 1. Preço digitado ganha do catálogo. Preço vazio usa o último preço conhecido, ou 0. Chip do catálogo continua um toque. "Ajustar" e D-005 não mudam.
+**Consequência:** R56 deixa de proibir o campo de preço. Spec da fatia em `_hermes/spec-v4.md` (R61–R62).
+
 

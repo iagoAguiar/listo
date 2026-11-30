@@ -12,6 +12,7 @@
 | A-07 | Aprovar `_hermes/spec.md` do MVP (R1–R45 / CA-R1–CA-R45) | aprovar | alto | ✅ aprovado 2026-11-22 (fala "Aprovado"; gate `5867893f…`) |
 | A-08 | Protótipo alta `compra-corredor`: recibo primeiro, saldo grande, adicionar na folha do polegar, sem checkbox de catálogo, ajustar só sob demanda | aprovar como mostrado | médio | ✅ aprovado 2026-11-29, fala "Sim está aprovado" |
 | A-09 | Jornada de adicionar: compositor de um campo (chip ou Enter), preço fora do primeiro toque, só essa jornada | compositor, não a folha de 3 campos | médio | ✅ 2026-11-30, escolha no formulário |
+| A-10 | Cadastrar item e valor no mesmo gesto | preço no compositor, quantidade continua 1 | baixo | ✅ 2026-11-30, fala "Mas quero poder cadastrar o item e o valor juntos" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."
