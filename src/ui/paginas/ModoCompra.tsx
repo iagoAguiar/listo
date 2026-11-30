@@ -18,10 +18,9 @@ export default function ModoCompra() {
   const [itens, setItens] = useState<ItemRegistro[]>([]);
   const [erro, setErro] = useState("");
   const [sugestoes, setSugestoes] = useState<SugestaoProduto[]>([]);
+  const [chips, setChips] = useState<SugestaoProduto[]>([]);
 
   const [novoNome, setNovoNome] = useState("");
-  const [novoPreco, setNovoPreco] = useState("");
-  const [novaQuantidade, setNovaQuantidade] = useState("1");
   const [folhaAberta, setFolhaAberta] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
@@ -70,6 +69,27 @@ export default function ModoCompra() {
     if (folhaAberta) campoNome.current?.focus();
   }, [folhaAberta]);
 
+  useEffect(() => {
+    if (!folhaAberta) return undefined;
+    let ativo = true;
+    void repo.listarProdutos().then((produtos) => {
+      if (!ativo) return;
+      const naLista = new Set(itens.map((item) => item.nome.toLowerCase()));
+      setChips(
+        produtos
+          .filter((produto) => !naLista.has(produto.nome.toLowerCase()))
+          .slice(0, 4)
+          .map((produto) => ({
+            nome: produto.nome,
+            precoSugeridoCentavos: produto.ultimo_preco_centavos || produto.preco_padrao_centavos,
+          })),
+      );
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [folhaAberta, itens, repo]);
+
   if (!lista) return <main className="tela">Carregando…</main>;
 
   const ordenados = [...itens].sort(
@@ -114,35 +134,45 @@ export default function ModoCompra() {
     }
   }
 
-  function escolherSugestao(sugestao: SugestaoProduto) {
-    setNovoNome(sugestao.nome);
-    setNovoPreco(mascararDinheiro(String(sugestao.precoSugeridoCentavos)));
-    setSugestoes([]);
-    campoNome.current?.focus();
-  }
-
-  async function adicionarRapido(evento: FormEvent) {
-    evento.preventDefault();
+  async function gravar(nome: string, preco: number) {
+    const limpo = nome.trim();
+    if (!limpo) {
+      setErro("Diga o que entrou.");
+      campoNome.current?.focus();
+      return;
+    }
     setErro("");
     try {
       await repo.adicionarItem(
         id,
         {
-          nome: novoNome,
-          quantidadeMilesimos: paraMilesimos(novaQuantidade || "1"),
-          precoUnitarioCentavos: novoPreco ? paraCentavos(novoPreco) : 0,
+          nome: limpo,
+          quantidadeMilesimos: paraMilesimos("1"),
+          precoUnitarioCentavos: preco,
         },
         { adquirido: true },
       );
       setNovoNome("");
-      setNovoPreco("");
-      setNovaQuantidade("1");
       setSugestoes([]);
-      setFolhaAberta(false);
       await recarregar();
+      campoNome.current?.focus();
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^item inválido: /, ""));
     }
+  }
+
+  function precoConhecido(nome: string) {
+    const chave = nome.trim().toLowerCase();
+    return (
+      chips.find((chip) => chip.nome.toLowerCase() === chave)?.precoSugeridoCentavos ??
+      sugestoes.find((sugestao) => sugestao.nome.toLowerCase() === chave)?.precoSugeridoCentavos ??
+      0
+    );
+  }
+
+  async function adicionarRapido(evento: FormEvent) {
+    evento.preventDefault();
+    await gravar(novoNome, precoConhecido(novoNome));
   }
 
   async function remover(item: ItemRegistro) {
@@ -180,57 +210,39 @@ export default function ModoCompra() {
       </section>
 
       {folhaAberta ? (
-      <form className="formulario folha" onSubmit={adicionarRapido}>
-        <div className="compositor-campos">
-          <label>
-            Novo item
-            <input
-              ref={campoNome}
-              value={novoNome}
-              onChange={(e) => setNovoNome(e.target.value)}
-              maxLength={80}
-              autoComplete="off"
-            />
-          </label>
-          <label>
-            Qtd
-            <input
-              aria-label="Quantidade"
-              inputMode="decimal"
-              value={novaQuantidade}
-              onChange={(e) => setNovaQuantidade(e.target.value.replace(/[^\d.,]/g, ""))}
-            />
-          </label>
-          <label>
-            Preço
-            <input
-              inputMode="numeric"
-              value={novoPreco}
-              placeholder="0,00"
-              onChange={(e) => setNovoPreco(mascararDinheiro(e.target.value))}
-            />
-          </label>
+      <form className="formulario folha" onSubmit={adicionarRapido} data-testid="compra-compositor">
+        <div className="chips">
+          {(novoNome.trim().length >= 2 ? sugestoes : chips).map((opcao) => (
+            <button
+              key={opcao.nome}
+              type="button"
+              onClick={() => void gravar(opcao.nome, opcao.precoSugeridoCentavos)}
+            >
+              {opcao.nome} · {formatarBRL(opcao.precoSugeridoCentavos)}
+            </button>
+          ))}
         </div>
-        {sugestoes.length > 0 ? (
-          <ul className="sugestoes">
-            {sugestoes.map((sugestao) => (
-              <li key={sugestao.nome}>
-                <button type="button" onClick={() => escolherSugestao(sugestao)}>
-                  {sugestao.nome} · {formatarBRL(sugestao.precoSugeridoCentavos)}
-                </button>
-              </li>
-            ))}
-          </ul>
-        ) : null}
+        <div className="linha-entrou">
+          <input
+            ref={campoNome}
+            aria-label="O que entrou?"
+            placeholder="O que entrou?"
+            value={novoNome}
+            onChange={(e) => setNovoNome(e.target.value)}
+            maxLength={80}
+            autoComplete="off"
+            enterKeyHint="done"
+          />
+          <button type="submit">Entrou</button>
+        </div>
         {erro ? (
           <p role="alert" className="erro">
             {erro}
           </p>
         ) : null}
-        <button type="button" className="botao-secundario" onClick={() => setFolhaAberta(false)}>
-          Fechar
+        <button type="button" className="pronto" onClick={() => setFolhaAberta(false)}>
+          Pronto
         </button>
-        <button type="submit">Adicionar e marcar</button>
       </form>
       ) : null}
 
@@ -325,6 +337,7 @@ export default function ModoCompra() {
         </div>
       ) : null}
 
+      {folhaAberta ? null : (
       <footer className="rodape-acao">
         <button type="button" className="botao" onClick={() => setFolhaAberta(true)}>
           Adicionar
@@ -333,6 +346,7 @@ export default function ModoCompra() {
           Finalizar compra
         </Link>
       </footer>
+      )}
     </main>
   );
 }
