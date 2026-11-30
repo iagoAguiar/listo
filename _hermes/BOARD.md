@@ -1,8 +1,8 @@
 # BOARD — ListO
 
-**Fase:** Modal publicada (A-12).
+**Fase:** Spec do orçamento mensal (R66–R75). Sem código.
 **Quando:** 2026-11-30
-**Repo:** `github.com/iagoAguiar/listo` (público) · `main` `c8a349f` · `gh-pages` `5faf780`
+**Repo:** `github.com/iagoAguiar/listo` (público) · `main` `f531aed` · site ainda em `gh-pages` `5faf780`
 **Site:** https://iagoaguiar.github.io/listo/ — build conferido (`index-Cqyu04Bb.js`).
 **Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v5.md` (A-11, D-010).
 
@@ -17,4 +17,4 @@
 2. V1 fora.
 
 ## Próximo
-README no GitHub. Falta licença (não escolhi) e `_hermes/plan.md`.
+Design da tela inicial e do aviso na finalização. Sem código até o protótipo.

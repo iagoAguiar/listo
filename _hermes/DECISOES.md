@@ -103,4 +103,11 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** o compositor mostra Nome, Quantidade e Preço unitário, com rótulo visível. Quantidade nasce 1; − e + mudam de 1 em 1 e o campo aceita decimal. "Entrou" grava os três. Chip preenche nome e preço e não grava sozinho. "Ajustar" e D-005 não mudam.
 **Consequência:** R61 deixa de proibir quantidade. Spec da fatia em `_hermes/spec-v5.md` (R63–R65).
 
+## D-011 — O mês é um teto opcional, e o valor sai quando a lista fecha
+
+**Data:** 2026-11-30
+**Contexto:** cada lista tem orçamento próprio (R42). O início soma o valor final pela data de conclusão (R31). Não existe orçamento mensal. O pedido era deduzir do mês ao abrir a compra.
+**Decisão:** o mês da lista é o mês da `data`, não o da conclusão. O orçamento do mês é opcional; ausência é sem limite. O que sai do mês é o valor final, e só quando a lista fica concluída. Lista aberta não reserva. Estourar avisa e não bloqueia. O orçamento da lista e o "ainda cabe" não mudam.
+**Consequência:** R31 troca a data usada. R42 não se aplica ao mês. Spec da fatia em `_hermes/spec-v6.md` (R66–R75).
+
 

@@ -98,6 +98,12 @@ Append-only. Uma linha por evento relevante, com data.
 - Descrição e homepage do GitHub atualizadas. `graphify-out/` entrou no `.gitignore`.
 - `node --run build` saiu 0. `npm test` neste host continua sem achar o `vitest`.
 
+## 2026-11-30 — orçamento do mês
+
+- Grill fechado. O valor sai do mês quando a lista fica concluída, pelo mês da data dela. Mês sem número não tem limite. Estourar avisa e não bloqueia.
+- D-011. Spec em `_hermes/spec-v6.md` (R66–R75). Sem código. Sem push.
+
+
 
 
 
