@@ -18,4 +18,4 @@
 3. V1 (conta + sync) fora desta frente.
 
 ## Próximo
-Commit local da fatia feito. O site público continua na versão anterior até um push em `main`.
+Validação no celular: https://notebook-server.tail3cd1af.ts.net:8447 (app em 127.0.0.1:8914). Despublicar com `--off 8447` depois do veredito. Sem push.
