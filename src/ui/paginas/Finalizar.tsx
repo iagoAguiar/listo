@@ -12,11 +12,13 @@ export default function Finalizar() {
   const [lista, setLista] = useState<ListaRegistro | null>(null);
   const [itens, setItens] = useState<ItemRegistro[]>([]);
   const [ocupado, setOcupado] = useState(false);
+  const [saldoMes, setSaldoMes] = useState<number | null>(null);
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
     setLista(registro ?? null);
     setItens(listaDeItens);
+    if (registro) setSaldoMes(await repo.saldoDoMes(registro.data.slice(0, 7)));
   }
 
   useEffect(() => {
@@ -51,6 +53,8 @@ export default function Finalizar() {
     navegar("/");
   }
 
+  const projetado = saldoMes == null ? null : saldoMes - valorFinal;
+
   return (
     <main className="tela">
       <header className="cabecalho">
@@ -68,11 +72,23 @@ export default function Finalizar() {
         </span>
       </section>
 
+      {projetado != null && projetado < 0 ? (
+        <p className="aviso-mes" data-testid="finalizar-aviso-mes">
+          O mês vai ficar {formatarBRL(Math.abs(projetado))} negativo. Dá para confirmar mesmo assim.
+        </p>
+      ) : null}
+
       <div className="acoes-verticais">
         <button type="button" onClick={() => void excluirNaoMarcados()} disabled={ocupado}>
           Excluir não marcados
         </button>
-        <button type="button" className="primario" onClick={() => void confirmar()} disabled={ocupado}>
+        <button
+          type="button"
+          className="primario"
+          data-testid="finalizar-confirmar"
+          onClick={() => void confirmar()}
+          disabled={ocupado}
+        >
           Confirmar compra
         </button>
       </div>

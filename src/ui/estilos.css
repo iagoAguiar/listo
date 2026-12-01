@@ -468,3 +468,37 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
+
+.mes-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+.mes-nav button {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--linha);
+  background: var(--superficie);
+  border-radius: 12px;
+  font-size: 22px;
+}
+.mes-nav strong { font-size: 18px; text-transform: capitalize; }
+.trio-mes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+#inicio-orcamento {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  padding: 0;
+}
+.aviso-mes {
+  color: var(--perigo-texto);
+  background: var(--perigo-fundo);
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+strong.estourou { color: var(--perigo); }

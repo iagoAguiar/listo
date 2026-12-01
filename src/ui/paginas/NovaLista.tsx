@@ -1,9 +1,9 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { paraCentavos } from "../../dominio/dinheiro";
 import { FORMAS_PAGAMENTO, TIPOS_COMPRA, type FormaPagamento, type TipoCompra } from "../../dominio/lista";
 import { useRepositorio } from "../Provedor";
-import { mascararDinheiro, mensagemDeErro } from "../formato";
+import { formatarBRL, mascararDinheiro, mensagemDeErro } from "../formato";
 
 const rotuloTipo: Record<TipoCompra, string> = {
   mensal: "Mensal",
@@ -34,6 +34,20 @@ export default function NovaLista() {
   const [mercado, setMercado] = useState("");
   const [formaPagamento, setFormaPagamento] = useState<FormaPagamento>("pix");
   const [erro, setErro] = useState("");
+  const [saldoMes, setSaldoMes] = useState<number | null | undefined>(undefined);
+
+  useEffect(() => {
+    const mes = data.slice(0, 7);
+    if (!/^\d{4}-\d{2}$/.test(mes)) return;
+    let ativo = true;
+    setSaldoMes(undefined);
+    void repo.saldoDoMes(mes).then((valor) => {
+      if (ativo) setSaldoMes(valor);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [data, repo]);
 
   async function salvar(evento: FormEvent) {
     evento.preventDefault();
@@ -71,8 +85,16 @@ export default function NovaLista() {
 
         <label>
           Data
-          <input type="date" value={data} onChange={(e) => setData(e.target.value)} />
+          <input
+            type="date"
+            data-testid="nova-lista-data"
+            value={data}
+            onChange={(e) => setData(e.target.value)}
+          />
         </label>
+        <p data-testid="nova-lista-saldo-mes">
+          {saldoMes === undefined ? "…" : `Saldo do mês ${saldoMes == null ? "sem limite" : formatarBRL(saldoMes)}`}
+        </p>
 
         <label>
           Tipo
