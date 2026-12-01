@@ -118,4 +118,11 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Alternativas descartadas:** subir para versão 2 quebraria o oráculo de R43. Guardar o teto na lista misturaria o mês com a ida.
 **Consequência:** Dexie sobe para a versão 2 só para criar a tabela. Importar não apaga teto que o backup antigo não conhece.
 
+## D-013 — CA-R1 passa a contar a tabela do mês
+
+**Data:** 2026-11-30 · **Fala:** "Sim"
+**Contexto:** CA-R1 congelava o banco em `itens`, `listas` e `produtos`. D-012 acrescenta `orcamentos_mes`.
+**Decisão:** o oráculo lista as quatro tabelas. O `tests.unlock` cobriu só `persistencia.test.ts` e foi removido antes do commit.
+
+
 
