@@ -55,10 +55,10 @@ describe("CA-R1: persistência em IndexedDB", () => {
     reaberto.close();
   });
 
-  it("banco v1 tem as três tabelas da spec", async () => {
+  it("banco tem as tabelas da spec, incluindo o orçamento do mês", async () => {
     const { db } = await cenario();
     const tabelas = db.tables.map((t) => t.name).sort();
-    expect(tabelas).toEqual(["itens", "listas", "produtos"]);
+    expect(tabelas).toEqual(["itens", "listas", "orcamentos_mes", "produtos"]);
     db.close();
   });
 });
