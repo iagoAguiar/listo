@@ -124,5 +124,12 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Contexto:** CA-R1 congelava o banco em `itens`, `listas` e `produtos`. D-012 acrescenta `orcamentos_mes`.
 **Decisão:** o oráculo lista as quatro tabelas. O `tests.unlock` cobriu só `persistencia.test.ts` e foi removido antes do commit.
 
+## D-014 — O teto do mês é uma linha, o saldo é o número
+
+**Data:** 2026-12-01 · **Aprovação:** A-14, fala: "Aprovado, pode avançar".
+**Contexto:** o campo "Orçamento" ficava no mesmo cartão do saldo. No celular não dava para achar onde cadastrar.
+**Decisão:** na inicial, uma linha fixa "Teto do mês" com o campo sempre visível. O saldo é o número grande, e o gasto fica na frase abaixo. Mês sem teto mostra "Definir" no campo e "sem limite" no saldo.
+**Consequência:** R66–R75 não mudam. O oráculo não foi aberto: o campo `inicio-orcamento` continua na tela.
+
 
 

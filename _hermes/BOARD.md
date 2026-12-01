@@ -1,6 +1,6 @@
 # BOARD — ListO
 
-**Fase:** Orçamento mensal nas telas. Esperando a colocação do teto.
+**Fase:** Orçamento mensal nas telas. Linha do teto no ar para validar.
 **Quando:** 2026-12-01
 **Repo:** branch `feature/orcamento-mes` `f4432f9` · site ainda em `gh-pages` `5faf780`
 **Site:** https://iagoaguiar.github.io/listo/ — build conferido (`index-Cqyu04Bb.js`).
@@ -12,9 +12,9 @@
 - Sem push em `main`. Site público não mudou.
 
 ## Pendências
-1. Escolher a colocação do teto no protótipo (Hoje / Botão / Recibo / Linha).
-2. Teste no iPhone real. Quem já tinha o app aberto precisa recarregar.
+1. Validar a linha "Teto do mês" no link :8448.
+2. CA-R31 ainda cobra o total pela data de conclusão. A tela segue D-011, pela data da lista. Oráculo não foi aberto.
 3. V1 fora.
 
 ## Próximo
-A colocação escolhida entra na tela inicial. Sem publicar no site.
+Validação da linha. Sem publicar no site.

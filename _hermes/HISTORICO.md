@@ -107,6 +107,7 @@ Append-only. Uma linha por evento relevante, com data.
 ## 2026-12-01 — colocação do teto
 
 - O campo "Orçamento" na inicial não foi achado. Protótipo em `_hermes/prototipos/baixa/orcamento-mes/colocacao.html`: Hoje, Botão, Recibo, Linha. Superfície de consulta; o número grande continua sendo o saldo.
+- A-14, fala "Aprovado, pode avançar". D-014. A linha "Teto do mês" entrou na inicial. Oráculo do mês 6/6. CA-R31 continua no total pela conclusão; não foi aberto.
 
 
 
