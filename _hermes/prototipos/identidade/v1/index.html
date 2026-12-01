@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ListO — duas identidades</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      font-family: system-ui, "Segoe UI", sans-serif;
+      background: #111;
+      color: #f5f5f4;
+    }
+    .escolha {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #111;
+    }
+    .escolha button {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid #444;
+      background: transparent;
+      color: #f5f5f4;
+      font: inherit;
+      font-weight: 700;
+    }
+    .escolha button[aria-pressed="true"] { background: #f5f5f4; color: #111; }
+    .nota { margin: 0 16px 12px; color: #a8a29e; font-size: 14px; line-height: 1.4; }
+    .tela { display: none; min-height: 100dvh; }
+    .tela.ativa { display: block; }
+
+    /* 1 · Feira */
+    .feira {
+      --paper: #F3EDE3;
+      --ink: #1C1917;
+      --suave: #5C5346;
+      --stamp: #0E6B4A;
+      background: var(--paper);
+      color: var(--ink);
+      padding: 20px 18px 108px;
+    }
+    .feira .marca {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .carimbo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 92px;
+      height: 48px;
+      border: 2px solid var(--stamp);
+      border-radius: 8px;
+      color: var(--stamp);
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-weight: 700;
+      font-size: 26px;
+      letter-spacing: -0.03em;
+      transform: rotate(-2deg);
+      box-shadow: inset 0 0 0 1px var(--stamp);
+    }
+    .feira .mes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 22px 0 8px;
+    }
+    .feira .mes strong {
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+    }
+    .seta {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1px solid #d6cfc3;
+      background: transparent;
+      font-size: 22px;
+      color: inherit;
+    }
+    .corte {
+      border: 0;
+      border-top: 1px dashed #c4b8a8;
+      margin: 8px 0 16px;
+    }
+    .linha-teto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 56px;
+    }
+    .linha-teto span { font-weight: 650; }
+    .campo {
+      width: 132px;
+      min-height: 48px;
+      border: 1px solid #c4b8a8;
+      border-radius: 10px;
+      background: #fffdf8;
+      text-align: right;
+      padding: 0 12px;
+      font: inherit;
+      font-size: 18px;
+      color: #8a8175;
+    }
+    .rotulo {
+      display: block;
+      margin-top: 18px;
+      color: var(--suave);
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .dinheiro {
+      display: block;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+      font-size: 40px;
+      font-weight: 750;
+      letter-spacing: -0.03em;
+    }
+    .gasto { margin: 6px 0 0; color: var(--suave); }
+    .vazio {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px dashed #c4b8a8;
+      color: var(--suave);
+    }
+    .convite, .acao {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      margin-top: 12px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 750;
+    }
+    .feira .convite { border: 1px solid var(--stamp); color: var(--stamp); }
+    .feira .acao {
+      position: fixed;
+      left: 18px;
+      right: 18px;
+      bottom: 76px;
+      background: var(--stamp);
+      color: white;
+    }
+    .barra {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      border-top: 1px solid #e7e0d6;
+      background: #fffdf8;
+    }
+    .feira .barra { color: var(--suave); }
+    .barra a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 48px;
+      color: inherit;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 650;
+    }
+    .feira .barra a.ativo { color: var(--stamp); }
+
+    /* 2 · Etiqueta */
+    .etiqueta {
+      background: #E4D2B8;
+      color: #1C1917;
+      padding: 16px 14px 108px;
+    }
+    .selo {
+      background: #FFFCF7;
+      border: 2px solid #1C1917;
+      border-radius: 4px 18px 4px 4px;
+      padding: 18px 16px 20px;
+      box-shadow: 6px 6px 0 #1C1917;
+    }
+    .topo-selo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lacre {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #0E6B4A;
+      color: white;
+      display: grid;
+      place-items: center;
+      font-family: "Iowan Old Style", Palatino, Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .topo-selo strong {
+      display: block;
+      font-size: 22px;
+      letter-spacing: 0.18em;
+    }
+    .topo-selo small {
+      color: #5C5346;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-size: 11px;
+    }
+    .etiqueta .mes {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+    .etiqueta .mes strong { font-size: 18px; }
+    .etiqueta .seta { border-color: #1C1917; background: #FFFCF7; }
+    .faixa {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 2px solid #1C1917;
+      font-size: 14px;
+    }
+    .faixa b { font-variant-numeric: tabular-nums; font-size: 18px; }
+    .etiqueta .dinheiro { font-size: 44px; }
+    .etiqueta .vazio { border-top: 0; padding-top: 8px; }
+    .etiqueta .convite { border: 2px solid #1C1917; color: #1C1917; }
+    .etiqueta .acao {
+      position: fixed;
+      left: 14px;
+      right: 14px;
+      bottom: 76px;
+      background: #1C1917;
+      color: #FFFCF7;
+      border-radius: 4px;
+    }
+    .etiqueta .barra {
+      background: #E4D2B8;
+      border-top: 2px solid #1C1917;
+      color: #1C1917;
+    }
+    .etiqueta .barra a.ativo { font-weight: 800; }
+  </style>
+</head>
+<body>
+  <div class="escolha">
+    <button type="button" id="b1" aria-pressed="true">1 · Feira</button>
+    <button type="button" id="b2" aria-pressed="false">2 · Etiqueta</button>
+  </div>
+  <p class="nota">Mesma tela, duas identidades. O app de verdade não mudou.</p>
+
+  <main class="tela feira ativa" id="feira">
+    <div class="marca">
+      <span class="carimbo">ListO</span>
+    </div>
+    <div class="mes">
+      <button class="seta" type="button" aria-label="Mês anterior">‹</button>
+      <strong>Dezembro de 2026</strong>
+      <button class="seta" type="button" aria-label="Mês seguinte">›</button>
+    </div>
+    <hr class="corte" />
+    <div class="linha-teto">
+      <span>Teto do mês</span>
+      <input class="campo" value="" placeholder="Definir" aria-label="Teto do mês" />
+    </div>
+    <span class="rotulo">Saldo do mês</span>
+    <strong class="dinheiro">sem limite</strong>
+    <p class="gasto">Gasto R$ 0,00</p>
+    <div class="vazio">
+      Nenhuma compra concluída ainda.
+      <a class="convite" href="#feira">Criar primeira lista</a>
+    </div>
+    <a class="acao" href="#feira">Nova lista</a>
+    <nav class="barra" aria-label="Principal">
+      <a class="ativo" href="#feira">Início</a>
+      <a href="#feira">Listas</a>
+      <a href="#feira">Ajustes</a>
+    </nav>
+  </main>
+
+  <main class="tela etiqueta" id="etiqueta">
+    <article class="selo">
+      <div class="topo-selo">
+        <span class="lacre">L</span>
+        <div>
+          <strong>LISTO</strong>
+          <small>lista de mercado</small>
+        </div>
+      </div>
+      <div class="mes">
+        <button class="seta" type="button" aria-label="Mês anterior">‹</button>
+        <strong>Dezembro de 2026</strong>
+        <button class="seta" type="button" aria-label="Mês seguinte">›</button>
+      </div>
+      <div class="faixa">
+        <span>Teto do mês</span>
+        <b>Definir</b>
+      </div>
+      <span class="rotulo">Saldo do mês</span>
+      <strong class="dinheiro">sem limite</strong>
+      <p class="gasto">Gasto R$ 0,00</p>
+      <div class="vazio">
+        Nenhuma compra concluída ainda.
+        <a class="convite" href="#etiqueta">Criar primeira lista</a>
+      </div>
+    </article>
+    <a class="acao" href="#etiqueta">Nova lista</a>
+    <nav class="barra" aria-label="Principal">
+      <a class="ativo" href="#etiqueta">Início</a>
+      <a href="#etiqueta">Listas</a>
+      <a href="#etiqueta">Ajustes</a>
+    </nav>
+  </main>
+  <script>
+    const b1 = document.getElementById("b1");
+    const b2 = document.getElementById("b2");
+    const feira = document.getElementById("feira");
+    const etiqueta = document.getElementById("etiqueta");
+    function mostrar(qual) {
+      const um = qual === 1;
+      feira.classList.toggle("ativa", um);
+      etiqueta.classList.toggle("ativa", !um);
+      b1.setAttribute("aria-pressed", um ? "true" : "false");
+      b2.setAttribute("aria-pressed", um ? "false" : "true");
+    }
+    b1.addEventListener("click", () => mostrar(1));
+    b2.addEventListener("click", () => mostrar(2));
+  </script>
+</body>
+</html>
