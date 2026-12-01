@@ -104,6 +104,11 @@ Append-only. Uma linha por evento relevante, com data.
 - D-011. Spec em `_hermes/spec-v6.md` (R66–R75).
 - Build na branch `feature/orcamento-mes`. Fala "Sim" liberou o CA-R1 (D-013). Oráculo `114eaa8`. Telas `f4432f9`. Unlock removido. Sem push em `main`.
 
+## 2026-12-01 — colocação do teto
+
+- O campo "Orçamento" na inicial não foi achado. Protótipo em `_hermes/prototipos/baixa/orcamento-mes/colocacao.html`: Hoje, Botão, Recibo, Linha. Superfície de consulta; o número grande continua sendo o saldo.
+
+
 
 
 

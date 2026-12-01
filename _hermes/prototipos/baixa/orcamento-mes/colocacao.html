@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>ListO — onde fica o teto do mês</title>
+<style>
+  :root {
+    --fundo: #ecfdf5;
+    --superficie: #ffffff;
+    --texto: #0f172a;
+    --suave: #475569;
+    --linha: #d1e7e0;
+    --destaque: #047857;
+    --destaque-forte: #065f46;
+    --perigo: #dc2626;
+    --ok: #047857;
+    --raio: 14px;
+    --barra: 64px;
+    --seguro-baixo: env(safe-area-inset-bottom, 0px);
+    --seguro-cima: env(safe-area-inset-top, 0px);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  button, a, input { -webkit-tap-highlight-color: transparent; font: inherit; }
+  :focus-visible { outline: 3px solid var(--destaque); outline-offset: 2px; }
+  button { color: inherit; }
+
+  .juiz {
+    position: sticky;
+    top: 0;
+    z-index: 8;
+    background: #0f172a;
+    color: #fff;
+    padding: calc(8px + var(--seguro-cima)) 12px 10px;
+  }
+  .juiz p { margin: 0 0 8px; font-size: 13px; color: #cbd5e1; }
+  .juiz p strong { color: #fff; font-weight: 650; }
+  .opcoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .opcoes button {
+    min-height: 44px;
+    border: 1px solid #334155;
+    background: #1e293b;
+    color: #fff;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 650;
+  }
+  .opcoes button[aria-pressed="true"] { background: var(--destaque); border-color: var(--destaque); }
+
+  .tela {
+    width: 100%;
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 12px 16px calc(var(--barra) + var(--seguro-baixo) + 96px);
+  }
+  h1 { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; margin: 4px 0 0; }
+  h2 { font-size: 15px; margin: 20px 0 8px; font-weight: 650; }
+
+  .mes {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .mes > button {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--linha);
+    background: var(--superficie);
+    border-radius: 12px;
+    font-size: 22px;
+  }
+  .mes strong { font-size: 18px; text-transform: capitalize; }
+
+  .cartao {
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 14px;
+  }
+  .rotulo { display: block; font-size: 13px; color: var(--suave); margin-bottom: 2px; }
+  .dinheiro {
+    font-size: 34px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.1;
+  }
+  .dinheiro.negativo { color: var(--perigo); }
+  .trio { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .trio strong { font-size: 20px; font-variant-numeric: tabular-nums; }
+  input.campo, input.hero {
+    width: 100%;
+    border: 1px solid var(--linha);
+    background: var(--superficie);
+    border-radius: 12px;
+    min-height: 52px;
+    padding: 0 12px;
+    font-variant-numeric: tabular-nums;
+    font-weight: 700;
+  }
+  input.hero {
+    border: 0;
+    padding: 0;
+    min-height: 40px;
+    font-size: 28px;
+    background: transparent;
+  }
+  input.campo { font-size: 22px; margin: 8px 0 12px; }
+
+  .acao {
+    width: 100%;
+    min-height: 52px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--destaque);
+    color: #fff;
+    font-weight: 650;
+    font-size: 16px;
+  }
+  .acao:active { background: var(--destaque-forte); }
+  .texto-acao {
+    border: 0;
+    background: transparent;
+    color: var(--destaque);
+    font-weight: 650;
+    min-height: 44px;
+    padding: 0;
+    text-align: left;
+  }
+  .frase { margin: 10px 0 0; color: var(--suave); font-size: 15px; }
+  .frase button, button.frase {
+    color: var(--suave);
+    font-weight: 450;
+    border: 0;
+    background: transparent;
+    padding: 8px 0;
+    min-height: 48px;
+    text-align: left;
+    width: 100%;
+  }
+  .frase button { color: var(--destaque); font-weight: 650; display: inline; width: auto; min-height: 44px; padding: 8px 0; }
+
+  .linha-teto {
+    width: 100%;
+    min-height: 56px;
+    margin: 0 0 12px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    text-align: left;
+  }
+  .linha-teto .valor { font-variant-numeric: tabular-nums; font-weight: 700; }
+  .linha-teto .valor.vazio { color: var(--destaque); font-weight: 650; }
+  .vazio-frase { margin: 0 0 12px; color: var(--suave); }
+
+  .lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .compra {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: var(--superficie);
+    border: 1px solid var(--linha);
+    border-radius: var(--raio);
+    padding: 14px;
+  }
+  .compra span { color: var(--suave); font-size: 13px; }
+  .compra strong { font-variant-numeric: tabular-nums; }
+
+  .polegar {
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: calc(var(--barra) + var(--seguro-baixo) + 12px);
+    max-width: 488px;
+    margin-inline: auto;
+    min-height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--destaque);
+    color: #fff;
+    border-radius: 12px;
+    font-weight: 650;
+    text-decoration: none;
+  }
+  .nav {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    display: flex;
+    background: var(--superficie);
+    box-shadow: 0 -1px 0 var(--linha);
+    padding-bottom: var(--seguro-baixo);
+    z-index: 5;
+  }
+  .nav span {
+    flex: 1;
+    min-height: var(--barra);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--suave);
+    font-size: 13px;
+    font-weight: 650;
+  }
+  .nav span.ativo { color: var(--destaque); }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="juiz">
+    <p id="legenda"><strong>Hoje.</strong> O teto é um campo no meio do saldo.</p>
+    <div class="opcoes" role="group" aria-label="Colocação">
+      <button type="button" data-var="hoje" aria-pressed="true">Hoje</button>
+      <button type="button" data-var="botao">Botão</button>
+      <button type="button" data-var="recibo">Recibo</button>
+      <button type="button" data-var="linha">Linha</button>
+    </div>
+  </div>
+
+  <main class="tela">
+    <h1>ListO</h1>
+    <div class="mes">
+      <button type="button" id="anterior" aria-label="Mês anterior">‹</button>
+      <strong id="rotulo">novembro 2026</strong>
+      <button type="button" id="seguinte" aria-label="Mês seguinte">›</button>
+    </div>
+    <div id="bloco"></div>
+    <h2>Últimas compras</h2>
+    <ul class="lista" id="compras"></ul>
+  </main>
+
+  <a class="polegar" href="#nova">Nova lista</a>
+  <nav class="nav" aria-label="Principal">
+    <span class="ativo">Início</span>
+    <span>Listas</span>
+    <span>Ajustes</span>
+  </nav>
+
+<script>
+const meses = ["2026-11", "2026-12"];
+const rotulos = { "2026-11": "novembro 2026", "2026-12": "dezembro 2026" };
+const estado = {
+  variante: "hoje",
+  indice: 0,
+  editando: false,
+  teto: { "2026-11": 80000, "2026-12": null },
+  gasto: { "2026-11": 19000, "2026-12": 0 },
+};
+
+const legendas = {
+  hoje: "<strong>Hoje.</strong> O campo se chama Orçamento e compete com o saldo.",
+  botao: "<strong>Botão.</strong> Sem teto, um botão. Com teto, o saldo é o número e o teto fica em alterar.",
+  recibo: "<strong>Recibo.</strong> O número grande é o que sobra. O teto é a frase embaixo, e é ela que se edita.",
+  linha: "<strong>Linha.</strong> O lugar de cadastrar é uma linha fixa, separada do saldo.",
+};
+
+function brl(centavos) {
+  return (centavos / 100).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
+
+function saldoDe(mes) {
+  const teto = estado.teto[mes];
+  if (teto == null) return null;
+  return teto - estado.gasto[mes];
+}
+
+function mesAtual() { return meses[estado.indice]; }
+
+function desenhar() {
+  document.getElementById("legenda").innerHTML = legendas[estado.variante];
+  document.querySelectorAll(".opcoes button").forEach((botao) => {
+    botao.setAttribute("aria-pressed", String(botao.dataset.var === estado.variante));
+  });
+  document.getElementById("rotulo").textContent = rotulos[mesAtual()];
+  document.getElementById("bloco").innerHTML = cartao();
+  const compras = document.getElementById("compras");
+  compras.innerHTML = estado.indice === 0
+    ? '<li class="compra"><div>Feira<span style="display:block">10/11</span></div><strong>R$ 190,00</strong></li>'
+    : '<li class="compra"><div>Nenhuma compra neste mês.</div></li>';
+  const campo = document.querySelector("#bloco input");
+  if (campo && estado.editando) campo.focus();
+}
+
+function linhaSaldo(saldo) {
+  if (saldo == null) return '<strong class="dinheiro">sem limite</strong>';
+  const classe = saldo < 0 ? "dinheiro negativo" : "dinheiro";
+  return `<strong class="${classe}">${brl(saldo)}</strong>`;
+}
+
+function editor(rotulo) {
+  const atual = estado.teto[mesAtual()];
+  const valor = atual == null ? "" : (atual / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+  return `
+    <label class="rotulo" for="teto">${rotulo}</label>
+    <input class="campo" id="teto" inputmode="decimal" value="${valor}" placeholder="0,00" />
+    <button type="button" class="acao" id="guardar">Guardar teto</button>
+  `;
+}
+
+function cartao() {
+  const mes = mesAtual();
+  const teto = estado.teto[mes];
+  const gasto = estado.gasto[mes];
+  const saldo = saldoDe(mes);
+
+  if (estado.variante === "hoje") {
+    const valor = teto == null ? "" : (teto / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2 });
+    return `
+      <section class="cartao">
+        <label class="rotulo" for="orcamento">Orçamento</label>
+        <input class="hero" id="orcamento" inputmode="decimal" value="${valor}" />
+        <div class="trio">
+          <div><span class="rotulo">Gasto</span><strong>${brl(gasto)}</strong></div>
+          <div><span class="rotulo">Saldo</span>${saldo == null ? "<strong>sem limite</strong>" : `<strong class="${saldo < 0 ? "negativo" : ""}">${brl(saldo)}</strong>`}</div>
+        </div>
+      </section>`;
+  }
+
+  if (estado.editando && estado.variante !== "hoje") {
+    const titulo = estado.variante === "linha" ? "" : '<section class="cartao">';
+    const fecha = estado.variante === "linha" ? "" : "</section>";
+    return `${titulo}${editor("Teto do mês")}${fecha}`;
+  }
+
+  if (estado.variante === "botao") {
+    if (teto == null) {
+      return `
+        <section class="cartao">
+          <p class="vazio-frase">Este mês não tem teto. O saldo não trava a compra.</p>
+          <button type="button" class="acao" id="definir">Definir teto do mês</button>
+        </section>`;
+    }
+    return `
+      <section class="cartao">
+        <span class="rotulo">Saldo do mês</span>
+        ${linhaSaldo(saldo)}
+        <p class="frase">Gasto ${brl(gasto)}</p>
+        <button type="button" class="texto-acao" id="alterar">Teto ${brl(teto)} · alterar</button>
+      </section>`;
+  }
+
+  if (estado.variante === "recibo") {
+    if (teto == null) {
+      return `
+        <section class="cartao">
+          <span class="rotulo">Saldo do mês</span>
+          ${linhaSaldo(null)}
+          <p class="frase">Nada sai deste mês enquanto não houver teto.</p>
+          <button type="button" class="acao" id="definir" style="margin-top:12px">Definir teto do mês</button>
+        </section>`;
+    }
+    return `
+      <section class="cartao">
+        <span class="rotulo">Saldo do mês</span>
+        ${linhaSaldo(saldo)}
+        <button type="button" class="frase" id="alterar">${brl(gasto)} gastos de <span style="color:var(--destaque);font-weight:650">${brl(teto)}</span></button>
+      </section>`;
+  }
+
+  const valorLinha = teto == null
+    ? '<span class="valor vazio">Definir</span>'
+    : `<span class="valor">${brl(teto)}</span>`;
+  return `
+    <button type="button" class="linha-teto" id="definir">
+      <span>Teto do mês</span>
+      ${valorLinha}
+    </button>
+    <section class="cartao">
+      <span class="rotulo">Saldo do mês</span>
+      ${linhaSaldo(saldo)}
+      <p class="frase">Gasto ${brl(gasto)}</p>
+    </section>`;
+}
+
+function guardar() {
+  const campo = document.getElementById("teto") || document.getElementById("orcamento");
+  if (!campo) return;
+  const limpo = campo.value.replace(/\s/g, "").replace(/R\$/g, "").replace(/\./g, "").replace(",", ".");
+  const numero = Number(limpo);
+  estado.teto[mesAtual()] = Number.isFinite(numero) && numero > 0 ? Math.round(numero * 100) : null;
+  estado.editando = false;
+  desenhar();
+}
+
+document.querySelector(".opcoes").addEventListener("click", (evento) => {
+  const botao = evento.target.closest("button");
+  if (!botao) return;
+  estado.variante = botao.dataset.var;
+  estado.editando = false;
+  desenhar();
+});
+
+document.getElementById("anterior").addEventListener("click", () => {
+  estado.indice = (estado.indice + meses.length - 1) % meses.length;
+  estado.editando = false;
+  desenhar();
+});
+document.getElementById("seguinte").addEventListener("click", () => {
+  estado.indice = (estado.indice + 1) % meses.length;
+  estado.editando = false;
+  desenhar();
+});
+
+document.getElementById("bloco").addEventListener("click", (evento) => {
+  const id = evento.target.id;
+  if (id === "definir" || id === "alterar") {
+    estado.editando = true;
+    desenhar();
+  }
+  if (id === "guardar") guardar();
+});
+document.getElementById("bloco").addEventListener("focusout", (evento) => {
+  if (estado.variante === "hoje" && evento.target.id === "orcamento") guardar();
+});
+
+desenhar();
+</script>
+</body>
+</html>
