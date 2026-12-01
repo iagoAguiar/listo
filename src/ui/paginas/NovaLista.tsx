@@ -84,6 +84,16 @@ export default function NovaLista() {
         </label>
 
         <label>
+          Orçamento
+          <input
+            inputMode="numeric"
+            value={orcamento}
+            onChange={(e) => setOrcamento(mascararDinheiro(e.target.value))}
+            placeholder="quanto cabe"
+          />
+        </label>
+
+        <label>
           Data
           <input
             type="date"
@@ -92,8 +102,12 @@ export default function NovaLista() {
             onChange={(e) => setData(e.target.value)}
           />
         </label>
-        <p data-testid="nova-lista-saldo-mes">
-          {saldoMes === undefined ? "…" : `Saldo do mês ${saldoMes == null ? "sem limite" : formatarBRL(saldoMes)}`}
+        <p className="saldo-linha" data-testid="nova-lista-saldo-mes">
+          {saldoMes === undefined
+            ? "…"
+            : saldoMes == null
+              ? "Este mês está sem limite."
+              : `Ainda cabe ${formatarBRL(saldoMes)} neste mês.`}
         </p>
 
         <label>
@@ -105,16 +119,6 @@ export default function NovaLista() {
               </option>
             ))}
           </select>
-        </label>
-
-        <label>
-          Orçamento
-          <input
-            inputMode="numeric"
-            value={orcamento}
-            onChange={(e) => setOrcamento(mascararDinheiro(e.target.value))}
-            placeholder="0,00"
-          />
         </label>
 
         <label>

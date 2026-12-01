@@ -220,8 +220,9 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 
 .erro { color: var(--perigo-texto); background: var(--perigo-fundo); border-radius: var(--raio-controle); padding: 12px 14px; font-size: 14px; }
 .aviso { background: var(--aviso-fundo); color: var(--aviso-texto); border-radius: var(--raio-controle); padding: 12px 14px; margin-bottom: 12px; font-size: 14px; }
-.vazio { color: var(--suave); background: var(--superficie); border: 1px dashed var(--linha); border-radius: var(--raio); padding: 24px 16px; text-align: center; }
-.vazio a { display: inline-block; margin-top: 8px; }
+.vazio { color: var(--suave); background: var(--superficie); border: 1px dashed var(--linha); border-radius: var(--raio); padding: 16px; text-align: left; }
+.vazio a { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 12px; border: 1px solid var(--destaque); border-radius: 12px; color: var(--destaque); font-weight: 700; text-decoration: none; }
+.saldo-linha { margin: 0; padding: 12px 14px; background: var(--superficie); border-radius: 12px; font-weight: 650; }
 
 .acao-desfazer {
   position: fixed;
@@ -484,7 +485,7 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   border-radius: 12px;
   font-size: 22px;
 }
-.mes-nav strong { font-size: 18px; text-transform: capitalize; }
+.mes-nav strong { font-size: 18px; }
 .linha-teto {
   display: flex;
   align-items: center;
@@ -501,16 +502,19 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 #inicio-orcamento {
   flex: 1;
   min-width: 0;
+  max-width: 148px;
   min-height: 48px;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--linha);
+  background: var(--fundo);
+  border-radius: 10px;
+  padding: 0 12px;
   text-align: right;
   font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: var(--texto);
 }
-#inicio-orcamento::placeholder { color: var(--destaque); font-weight: 650; }
+#inicio-orcamento::placeholder { color: var(--suave); font-weight: 600; }
 .frase-gasto { margin: 8px 0 0; color: var(--suave); font-size: 15px; }
 .frase-gasto strong { color: var(--texto); font-variant-numeric: tabular-nums; }
 .aviso-mes {

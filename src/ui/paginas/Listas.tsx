@@ -45,7 +45,7 @@ export default function Listas() {
       {!carregado ? (
         <p>Carregando…</p>
       ) : listas.length === 0 ? (
-        <p className="vazio">Nenhuma lista criada ainda.</p>
+        <p className="vazio">Nenhuma lista criada ainda. A primeira começa em Nova lista.</p>
       ) : (
         <ul className="lista-limpa">
           {listas.map((lista) => {

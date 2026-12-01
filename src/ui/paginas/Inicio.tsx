@@ -18,10 +18,11 @@ function deslocarMes(mes: string, delta: number): string {
 
 function rotuloMes(mes: string): string {
   const [ano = 0, numero = 1] = mes.split("-").map(Number);
-  return new Date(ano, numero - 1, 1).toLocaleDateString("pt-BR", {
+  const texto = new Date(ano, numero - 1, 1).toLocaleDateString("pt-BR", {
     month: "long",
     year: "numeric",
   });
+  return texto.charAt(0).toLocaleUpperCase("pt-BR") + texto.slice(1);
 }
 
 export default function Inicio() {
