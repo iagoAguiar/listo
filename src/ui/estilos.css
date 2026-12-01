@@ -485,16 +485,34 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   font-size: 22px;
 }
 .mes-nav strong { font-size: 18px; text-transform: capitalize; }
-.trio-mes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+.linha-teto {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  margin: 0 0 12px;
+  padding: 4px 14px;
+  background: var(--superficie);
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+}
+.linha-teto label { font-weight: 650; }
 #inicio-orcamento {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
   border: 0;
   background: transparent;
-  font-size: 28px;
+  text-align: right;
+  font-size: 20px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  padding: 0;
+  color: var(--texto);
 }
+#inicio-orcamento::placeholder { color: var(--destaque); font-weight: 650; }
+.frase-gasto { margin: 8px 0 0; color: var(--suave); font-size: 15px; }
+.frase-gasto strong { color: var(--texto); font-variant-numeric: tabular-nums; }
 .aviso-mes {
   color: var(--perigo-texto);
   background: var(--perigo-fundo);

@@ -95,39 +95,39 @@ export default function Inicio() {
             </button>
           </div>
 
-          <section className="cartao destaque">
-            <label className="rotulo" htmlFor="inicio-orcamento">
-              Orçamento
-            </label>
+          <div className="linha-teto">
+            <label htmlFor="inicio-orcamento">Teto do mês</label>
             <input
               id="inicio-orcamento"
               data-testid="inicio-orcamento"
               inputMode="numeric"
+              placeholder="Definir"
               value={campo}
               onChange={(evento) => setCampo(mascararDinheiro(evento.target.value))}
               onBlur={() => void gravarOrcamento()}
             />
-            <div className="trio-mes">
-              <div>
-                <span className="rotulo">Gasto</span>
-                <strong className="dinheiro-grande" data-testid="total-do-mes">
-                  <span data-testid="inicio-gasto">{formatarBRL(gasto)}</span>
-                </strong>
-              </div>
-              <div>
-                <span className="rotulo">Saldo</span>
-                {saldo == null ? (
-                  <strong data-testid="inicio-sem-limite">sem limite</strong>
-                ) : (
-                  <strong
-                    className={saldo < 0 ? "dinheiro-grande estourou" : "dinheiro-grande"}
-                    data-testid="inicio-saldo"
-                  >
-                    {formatarBRL(saldo)}
-                  </strong>
-                )}
-              </div>
-            </div>
+          </div>
+
+          <section className="cartao destaque">
+            <span className="rotulo">Saldo do mês</span>
+            {saldo == null ? (
+              <strong className="dinheiro-grande" data-testid="inicio-sem-limite">
+                sem limite
+              </strong>
+            ) : (
+              <strong
+                className={saldo < 0 ? "dinheiro-grande estourou" : "dinheiro-grande"}
+                data-testid="inicio-saldo"
+              >
+                {formatarBRL(saldo)}
+              </strong>
+            )}
+            <p className="frase-gasto">
+              Gasto{" "}
+              <strong data-testid="total-do-mes">
+                <span data-testid="inicio-gasto">{formatarBRL(gasto)}</span>
+              </strong>
+            </p>
           </section>
 
           <section>
