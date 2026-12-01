@@ -131,5 +131,12 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** na inicial, uma linha fixa "Teto do mês" com o campo sempre visível. O saldo é o número grande, e o gasto fica na frase abaixo. Mês sem teto mostra "Definir" no campo e "sem limite" no saldo.
 **Consequência:** R66–R75 não mudam. O oráculo não foi aberto: o campo `inicio-orcamento` continua na tela.
 
+## D-015 — Criar lista não pergunta tipo, mercado nem pagamento
+
+**Data:** 2026-12-01 · **Fala:** "Remova os campos: Tipo, Mercado e Forma de pagamento".
+**Contexto:** a nova lista pedia seis dados antes do primeiro item. Tipo, mercado e forma de pagamento não entram na compra.
+**Decisão:** as telas de criar e editar ficam com nome, data e orçamento. Lista nova grava tipo `mensal`, mercado vazio e pagamento `pix`, sem mostrar. Editar não mexe nesses três. O que já estava gravado continua no aparelho.
+**Consequência:** R1–R45 do spec aprovado não foram reescritos. O oráculo não cita esses rótulos, então não foi aberto.
+
 
 

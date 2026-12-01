@@ -1,6 +1,6 @@
 # BOARD — ListO
 
-**Fase:** Orçamento mensal nas telas. Linha do teto no ar para validar.
+**Fase:** Orçamento mensal. Criar lista ficou com nome, data e orçamento.
 **Quando:** 2026-12-01
 **Repo:** branch `feature/orcamento-mes` `f4432f9` · site ainda em `gh-pages` `5faf780`
 **Site:** https://iagoaguiar.github.io/listo/ — build conferido (`index-Cqyu04Bb.js`).

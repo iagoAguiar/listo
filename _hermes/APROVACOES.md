@@ -17,6 +17,7 @@
 | A-12 | Modal de adicionar: saldo "ainda cabe" visível; botão de gravar é "Adicionar", verde, não "Entrou" | como no link :8447 | baixo | ✅ 2026-11-30, fala "Aprovado" |
 | A-13 | Fluxo do orçamento mensal, protótipo baixo :8447 | aprovar o fluxo | médio | ✅ 2026-11-30, fala "Aprovado" |
 | A-14 | Colocação do teto na inicial: linha fixa "Teto do mês", saldo grande embaixo | Linha | baixo | ✅ 2026-12-01, fala "Aprovado, pode avançar" |
+| A-15 | Tirar Tipo, Mercado e Forma de pagamento da criação e da edição | tirar | baixo | ✅ 2026-12-01, fala "Remova os campos" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."
