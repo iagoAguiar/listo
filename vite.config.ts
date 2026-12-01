@@ -80,6 +80,10 @@ export default defineConfig({
   base,
   plugins: [react(), prefixarDist(base)],
   // preview é servido pelo Tailscale (host .ts.net) para validar o MVP no celular
+  server: {
+    host: "127.0.0.1",
+    allowedHosts: true,
+  },
   preview: {
     host: true,
     port: 4173,
