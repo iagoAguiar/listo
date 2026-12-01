@@ -1,0 +1,546 @@
+/* Propostas de identidade. Não é a tela do app. */
+
+.propostas {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  background: #111;
+  color: #f5f5f4;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.propostas button,
+.propostas a {
+  font-family: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  min-height: 0;
+  width: auto;
+  padding: 0;
+  border-radius: 0;
+}
+
+.propostas :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.propostas ::selection {
+  background: #1c1917;
+  color: #f6f5f2;
+}
+
+.chrome {
+  flex: none;
+  padding: 8px 8px 6px;
+}
+
+.chrome-botoes {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 4px;
+}
+
+.chrome button {
+  position: relative;
+  min-height: 48px;
+  border-radius: 10px;
+  color: #a8a29e;
+  font-size: 12px;
+  letter-spacing: -0.02em;
+}
+
+.chrome button[aria-pressed="true"] {
+  color: #111;
+  background: #f5f5f4;
+}
+
+.marca-ativa {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  background: #f5f5f4;
+  z-index: 0;
+}
+
+.chrome button span {
+  position: relative;
+  z-index: 1;
+}
+
+.chrome p {
+  margin: 4px 8px 0;
+  color: #78716c;
+  font-size: 12px;
+  line-height: 1.3;
+}
+
+.mundo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  position: relative;
+}
+
+.seta {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.seta svg {
+  display: block;
+}
+
+.acao {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  font-size: 16px;
+}
+
+/* 1 · Talão */
+.talao {
+  min-height: 100%;
+  background: #e6e0d6;
+  color: #1c1917;
+  padding: 28px 18px 32px;
+}
+
+.talao-slip {
+  position: relative;
+  overflow: hidden;
+  max-width: 340px;
+  margin: 0 auto;
+  background: #fffefb;
+  color: #1c1917;
+  padding: 28px 20px 18px;
+  box-shadow: 0 10px 24px rgba(28, 25, 23, 0.12);
+  background-image: radial-gradient(circle at 12px 8px, #e6e0d6 7px, transparent 7.5px);
+  background-size: 24px 16px;
+  background-repeat: repeat-x;
+}
+
+.talao-cabeca {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 28px;
+  background: linear-gradient(to bottom, rgba(28, 25, 23, 0.16), transparent);
+  pointer-events: none;
+}
+
+.talao-marca {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.talao .mes,
+.caderno .mes,
+.lampada .mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.talao .mes strong {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.talao-linha,
+.talao-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 14px 0 0;
+  font-size: 15px;
+}
+
+.talao-linha b,
+.talao-total b {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.talao-corte {
+  border: 0;
+  border-top: 1px dashed #c9bfb2;
+  margin: 16px 0 4px;
+}
+
+.talao-total {
+  font-size: 18px;
+}
+
+.talao-total b {
+  font-size: 28px;
+  letter-spacing: -0.04em;
+}
+
+.talao .acao {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 22px;
+  background: #1c1917;
+  color: #fffefb;
+  border-radius: 4px;
+}
+
+.talao ::selection {
+  background: #1c1917;
+  color: #fffefb;
+}
+
+/* 2 · Gôndola */
+.gondola {
+  min-height: 100%;
+  background: #1a1408;
+  color: #1a1408;
+  display: flex;
+  flex-direction: column;
+}
+
+.gondola-trilho {
+  position: relative;
+  height: 72px;
+  flex: none;
+}
+
+.gondola-furo {
+  position: absolute;
+  left: 50%;
+  bottom: -16px;
+  width: 32px;
+  height: 32px;
+  margin-left: -16px;
+  border-radius: 50%;
+  background: #1a1408;
+  box-shadow: 0 0 0 6px #f6d44a;
+  z-index: 1;
+}
+
+.gondola-fio {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 2px;
+  height: 56px;
+  margin-left: -1px;
+  overflow: visible;
+}
+
+.gondola-miolo {
+  flex: 1;
+  background: #f6d44a;
+  color: #1a1408;
+  padding: 36px 22px 24px;
+  display: flex;
+  flex-direction: column;
+}
+
+.gondola .mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gondola .mes strong {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.gondola-preco {
+  margin-top: auto;
+  margin-bottom: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 4px;
+  font-family: "Bebas Neue", "Arial Narrow", sans-serif;
+  font-weight: 400;
+  line-height: 0.85;
+  letter-spacing: -0.02em;
+}
+
+.gondola-preco .valor {
+  font-size: 132px;
+}
+
+.gondola-preco .cent {
+  margin-top: 14px;
+  font-size: 42px;
+}
+
+.gondola-preco.longo .valor {
+  font-size: 64px;
+  line-height: 0.9;
+  text-align: center;
+}
+
+.gondola-frase {
+  margin: 0 0 18px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.gondola-fatos {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gondola .acao {
+  margin-top: 18px;
+  background: #1a1408;
+  color: #f6d44a;
+  border-radius: 2px;
+}
+
+/* 3 · Caderno */
+.caderno {
+  min-height: 100%;
+  position: relative;
+  background: #f7f1e4;
+  color: #1e2430;
+  padding: 22px 22px 28px 56px;
+}
+
+.caderno::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 36px;
+  width: 2px;
+  background: #b42318;
+}
+
+.caderno .mes strong,
+.caderno-fato,
+.caderno-soma,
+.caderno .acao {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.caderno .mes {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e4d5be;
+}
+
+.caderno .mes strong {
+  font-size: 28px;
+}
+
+.caderno-fato {
+  margin: 22px 0 0;
+  padding-bottom: 6px;
+  border-bottom: 1px solid #e4d5be;
+  font-size: 20px;
+}
+
+.caderno-soma {
+  position: relative;
+  display: inline-block;
+  margin: 36px 0 0;
+  font-size: 44px;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+
+.caderno-traco {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+}
+
+.caderno .acao {
+  margin-top: 36px;
+  justify-content: flex-start;
+  font-size: 22px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 4 · Lâmpada */
+.lampada {
+  min-height: 100%;
+  background: #14110e;
+  color: #f6e7c1;
+  padding: 20px 24px 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.lampada ::selection {
+  background: #f6e7c1;
+  color: #14110e;
+}
+
+.lampada .mes strong {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.lampada-palco {
+  position: relative;
+  margin-top: auto;
+  margin-bottom: auto;
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.lampada-glow {
+  position: absolute;
+  left: 10%;
+  right: 10%;
+  bottom: 8px;
+  height: 140px;
+  background: radial-gradient(ellipse at center, rgba(232, 168, 74, 0.55), transparent 68%);
+  filter: blur(18px);
+  pointer-events: none;
+}
+
+.lampada-numero {
+  position: relative;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 68px;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.lampada-frase {
+  position: relative;
+  margin: 12px 0 0;
+  max-width: 16em;
+  color: #cdb892;
+  font-size: 16px;
+}
+
+.lampada-fatos {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: #cdb892;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.lampada .acao {
+  margin-top: 22px;
+  border: 1px solid #f6e7c1;
+  border-radius: 999px;
+  color: #f6e7c1;
+}
+
+/* 5 · Corte */
+.corte {
+  min-height: 100%;
+  background: #f6f5f2;
+  color: #1c1917;
+  padding: 28px 24px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.corte-topo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.corte-topo h1 {
+  margin: 8px 0 0;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 56px;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+}
+
+.corte-topo h1 small {
+  display: block;
+  margin-top: 8px;
+  font-size: 22px;
+  letter-spacing: 0;
+}
+
+.corte-setas {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+}
+
+.corte-linha {
+  height: 1px;
+  margin: 28px 0;
+  background: #1c1917;
+  border: 0;
+  transform-origin: left center;
+}
+
+.corte-numero {
+  margin-left: auto;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 52px;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  font-variant-numeric: tabular-nums;
+}
+
+.corte-frase {
+  margin: 10px 0 0;
+  text-align: right;
+  color: #5e564c;
+  font-size: 16px;
+}
+
+.corte .acao {
+  margin-top: auto;
+  align-self: flex-start;
+  min-width: 148px;
+  padding: 0 18px;
+  background: #0c5c40;
+  color: #fff;
+  border-radius: 999px;
+}
+
+@media (max-width: 360px) {
+  .gondola-preco .valor { font-size: 108px; }
+  .corte-topo h1 { font-size: 46px; }
+  .lampada-numero { font-size: 56px; }
+}

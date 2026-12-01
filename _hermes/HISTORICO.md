@@ -110,6 +110,7 @@ Append-only. Uma linha por evento relevante, com data.
 - A-14, fala "Aprovado, pode avançar". D-014. A linha "Teto do mês" entrou na inicial. Oráculo do mês 6/6. CA-R31 continua no total pela conclusão; não foi aberto.
 - A-15, fala "Remova os campos". Tipo, Mercado e Forma de pagamento saíram de criar e editar. D-015. Testes das telas 13/13.
 - Identidade: o verde-menta atual é a paleta genérica de app de mercado. Duas direções em `_hermes/prototipos/identidade/v1/`. Sem pintar o app até a escolha.
+- 2026-12-01 — Cinco propostas em `/propostas`, Motion.dev (`motion` 14.14.0). O app de verdade não mudou. Esperando o número.
 
 
 
