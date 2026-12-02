@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fechar a lista — três fluxos</title>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("fontes/serif.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("fontes/sans.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("fontes/sans-600.woff2") format("woff2");
+      font-weight: 650;
+      font-display: swap;
+    }
+    :root {
+      --fundo: #f7f1e4;
+      --texto: #1e2430;
+      --suave: #3e4a5c;
+      --linha: #e4d5be;
+      --mudo: #efe6d4;
+      --margem: #b42318;
+      --aviso: #7a3e12;
+      --aviso-fundo: #f3e4d0;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      background: #e7dcc8;
+      color: var(--texto);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 16px;
+    }
+    .quadro {
+      max-width: 390px;
+      min-height: 100%;
+      margin: 0 auto;
+      background: var(--fundo);
+      display: flex;
+      flex-direction: column;
+    }
+    .ops {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-bottom: 1px solid var(--linha);
+      position: sticky;
+      top: 0;
+      background: var(--fundo);
+      z-index: 5;
+    }
+    .ops button {
+      min-height: 48px;
+      border: 0;
+      background: transparent;
+      color: var(--suave);
+      font: inherit;
+      font-size: 13px;
+      font-weight: 650;
+      padding: 0;
+    }
+    .ops button[aria-selected="true"] {
+      color: var(--texto);
+      box-shadow: inset 0 -2px 0 var(--margem);
+    }
+    .porque {
+      margin: 0;
+      padding: 10px 16px 0;
+      color: var(--suave);
+      font-size: 13px;
+      line-height: 1.35;
+      min-height: 52px;
+    }
+    .telefone { flex: 1; position: relative; min-height: 640px; }
+    .tela { min-height: 640px; padding: 8px 16px 128px; }
+    .cabeca {
+      position: relative;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .cabeca h1 {
+      margin: 0;
+      width: 100%;
+      padding: 0 88px;
+      text-align: center;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 28px;
+      letter-spacing: -0.03em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .canto {
+      position: absolute;
+      top: 0;
+      min-height: 48px;
+      min-width: 48px;
+      display: inline-flex;
+      align-items: center;
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      font: inherit;
+      font-size: 15px;
+      font-weight: 650;
+      padding: 0;
+      text-decoration: none;
+    }
+    .canto.esq { left: 0; }
+    .canto.dir { right: 0; justify-content: flex-end; }
+    .hero { margin: 12px 0 8px; }
+    .rotulo { display: block; font-size: 13px; color: var(--suave); font-weight: 650; }
+    .numero {
+      display: block;
+      margin: 4px 0 2px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-size: 52px;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .traco { display: block; width: 148px; height: 8px; color: var(--margem); }
+    .fechar-numero {
+      min-height: 48px;
+      margin: 8px 0 4px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      font: inherit;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .itens { list-style: none; margin: 12px 0 0; padding: 0; }
+    .itens li {
+      display: grid;
+      grid-template-columns: 22px minmax(0, 1fr) auto;
+      gap: 10px;
+      align-items: center;
+      min-height: 56px;
+      border-bottom: 1px solid var(--linha);
+    }
+    .marca {
+      width: 18px;
+      height: 18px;
+      border: 1.5px solid var(--texto);
+      border-radius: 2px;
+    }
+    .marca.sim { background: var(--texto); }
+    .itens .nome { font-weight: 650; }
+    .itens .preco {
+      font-variant-numeric: tabular-nums;
+      font-weight: 650;
+    }
+    .itens li.fora { color: var(--suave); }
+    .itens li.fora .nome { font-weight: 400; text-decoration: line-through; }
+    .itens li.sumiu { display: none; }
+    .nota {
+      margin: 16px 0 0;
+      color: var(--suave);
+      font-size: 14px;
+    }
+    .aviso {
+      margin: 12px 0 0;
+      padding: 10px 12px;
+      background: var(--aviso-fundo);
+      color: var(--aviso);
+      font-size: 14px;
+    }
+    .texto-acao {
+      min-height: 48px;
+      margin-top: 8px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--margem);
+      font: inherit;
+      font-weight: 650;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    .rodape {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 2;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: linear-gradient(to top, var(--fundo) 70%, transparent);
+    }
+    .primario, .contorno, .link-fim {
+      min-height: 52px;
+      width: 100%;
+      border-radius: 2px;
+      font: inherit;
+      font-weight: 650;
+      font-size: 16px;
+    }
+    .primario {
+      border: 0;
+      background: var(--texto);
+      color: var(--fundo);
+    }
+    .contorno {
+      border: 1.5px solid var(--texto);
+      background: transparent;
+      color: var(--texto);
+    }
+    .par { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .link-fim {
+      display: block;
+      margin-top: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--texto);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 650;
+    }
+    .veu {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      background: rgba(30, 36, 48, 0.28);
+    }
+    .folha {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 6;
+      background: var(--fundo);
+      border-radius: 2px 2px 0 0;
+      padding: 20px 16px calc(16px + env(safe-area-inset-bottom));
+      animation: sobe 420ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .folha h2 {
+      margin: 0 0 8px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 28px;
+      text-align: center;
+    }
+    @keyframes sobe { from { transform: translateY(100%); } to { transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      .folha { animation: none; }
+    }
+    .feita { padding-top: 72px; }
+    .feita p { color: var(--suave); }
+  </style>
+</head>
+<body>
+  <div class="quadro">
+    <nav class="ops" role="tablist" aria-label="Fluxos">
+      <button type="button" role="tab" data-op="hoje">Hoje</button>
+      <button type="button" role="tab" data-op="barra">Barra</button>
+      <button type="button" role="tab" data-op="numero" aria-selected="true">Número</button>
+      <button type="button" role="tab" data-op="toques">Toques</button>
+    </nav>
+    <p class="porque" id="porque"></p>
+    <div class="telefone" id="tela"></div>
+  </div>
+  <script>
+    const opcoes = {
+      hoje: "O link fica debaixo de Adicionar. O toque abre outra tela, e o confirmar é mais um botão no fim.",
+      barra: "Fechar sobe para o polegar, do lado de Adicionar. A conferência continua numa tela, com Confirmar fixo.",
+      numero: "Adicionar fica sozinho. Fechar mora debaixo do saldo, sempre à vista, e abre a folha sem trocar de tela.",
+      toques: "Fechar fica no cabeçalho. O primeiro toque arma a tela. O segundo, no mesmo polegar, confirma.",
+    };
+    const estado = { op: "numero", passo: "compra", fora: false };
+
+    const traco = `<svg class="traco" viewBox="0 0 148 8" aria-hidden="true"><path d="M2 5 C 28 2, 52 7, 78 4 S 120 2, 146 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>`;
+
+    function itens() {
+      const banana = estado.fora ? "sumiu" : "";
+      return `
+        <ul class="itens">
+          <li><i class="marca sim"></i><span class="nome">Arroz</span><span class="preco">R$ 62,80</span></li>
+          <li><i class="marca sim"></i><span class="nome">Leite</span><span class="preco">R$ 24,50</span></li>
+          <li class="${banana}"><i class="marca"></i><span class="nome">Banana</span><span class="preco">R$ 8,90</span></li>
+        </ul>`;
+    }
+
+    function cabeca(titulo, direita) {
+      return `
+        <header class="cabeca">
+          <button type="button" class="canto esq" data-acao="voltar">Voltar</button>
+          <h1>${titulo}</h1>
+          ${direita || ""}
+        </header>`;
+    }
+
+    function hero(rotulo, valor, extra) {
+      return `
+        <section class="hero">
+          <span class="rotulo">${rotulo}</span>
+          <strong class="numero">${valor}</strong>
+          ${traco}
+          ${extra || ""}
+        </section>`;
+    }
+
+    function compra() {
+      const armado = estado.op === "toques" && estado.passo === "fechar";
+      const direita = estado.op === "toques" && !armado
+        ? `<button type="button" class="canto dir" data-acao="abrir">Fechar</button>`
+        : "";
+      const titulo = armado ? "Fechar?" : "Feira";
+      const extra = estado.op === "numero"
+        ? `<button type="button" class="fechar-numero" data-acao="abrir">Fechar · R$ 87,30</button>`
+        : "";
+      const rodape = armado
+        ? `<button type="button" class="primario" data-acao="confirmar">Confirmar R$ 87,30</button>`
+        : estado.op === "barra"
+          ? `<div class="par"><button type="button" class="contorno" data-acao="adicionar">Adicionar</button><button type="button" class="primario" data-acao="abrir">Fechar</button></div>`
+          : estado.op === "hoje"
+            ? `<button type="button" class="primario" data-acao="adicionar">Adicionar</button><button type="button" class="link-fim" data-acao="abrir">Finalizar compra</button>`
+            : `<button type="button" class="primario" data-acao="adicionar">Adicionar</button>`;
+      const avisoFora = armado && !estado.fora
+        ? `<p class="nota">Banana ficou de fora. <button type="button" class="texto-acao" data-acao="tirar">Tirar</button></p>`
+        : "";
+      return `
+        <div class="tela">
+          ${cabeca(titulo, direita)}
+          ${hero(armado ? "valor final" : "ainda cabe", armado ? "R$ 87,30" : "R$ 262,70", extra)}
+          ${itens()}
+          ${avisoFora}
+        </div>
+        <footer class="rodape">${rodape}</footer>`;
+    }
+
+    function conferencia() {
+      const banana = estado.fora
+        ? `<p class="nota">2 marcados de 2.</p>`
+        : `<p class="nota">2 marcados de 3. Banana ficou de fora.</p>
+           <button type="button" class="texto-acao" data-acao="tirar">Tirar a banana</button>`;
+      return `
+        <div class="tela">
+          ${cabeca("Fechar")}
+          ${hero("valor final", "R$ 87,30")}
+          ${banana}
+          <p class="nota">O mês fica com R$ 262,70.</p>
+        </div>
+        <footer class="rodape">
+          <button type="button" class="primario" data-acao="confirmar">Confirmar</button>
+        </footer>`;
+    }
+
+    function hojePagina() {
+      const banana = estado.fora
+        ? `<p class="nota">2 marcados de 2.</p>`
+        : `<p class="nota">2 marcados de 3 itens.</p>
+           <button type="button" class="contorno" data-acao="tirar" style="margin-top:16px">Excluir não marcados</button>`;
+      return `
+        <div class="tela">
+          ${cabeca("Finalizar — Feira")}
+          ${hero("valor final", "R$ 87,30")}
+          ${banana}
+          <p class="aviso">O mês vai ficar com R$ 262,70. Dá para confirmar mesmo assim.</p>
+          <button type="button" class="primario" data-acao="confirmar" style="margin-top:16px">Confirmar compra</button>
+        </div>`;
+    }
+
+    function folha() {
+      const banana = estado.fora
+        ? `<p class="nota">Nada ficou de fora.</p>`
+        : `<p class="nota">Banana ficou de fora, R$ 8,90.</p>
+           <button type="button" class="texto-acao" data-acao="tirar">Tirar a banana</button>`;
+      return `
+        ${compra()}
+        <div class="veu" data-acao="voltar"></div>
+        <form class="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-folha">
+          <h2 id="titulo-folha">Fechar a lista</h2>
+          <span class="rotulo">Valor final</span>
+          <strong class="numero">R$ 87,30</strong>
+          ${banana}
+          <p class="nota">O mês fica com R$ 262,70.</p>
+          <button type="button" class="primario" data-acao="confirmar" style="margin-top:16px">Confirmar</button>
+        </form>`;
+    }
+
+    function feita() {
+      return `
+        <div class="tela feita">
+          ${cabeca("Feira")}
+          ${hero("fechada", "R$ 87,30")}
+          <p>Voltou ao início.</p>
+          <button type="button" class="texto-acao" data-acao="de-novo">Ver de novo</button>
+        </div>`;
+    }
+
+    function desenhar() {
+      document.querySelectorAll(".ops button").forEach((botao) => {
+        botao.setAttribute("aria-selected", botao.dataset.op === estado.op ? "true" : "false");
+      });
+      document.getElementById("porque").textContent = opcoes[estado.op];
+      const tela = document.getElementById("tela");
+      if (estado.passo === "feita") tela.innerHTML = feita();
+      else if (estado.passo === "fechar" && estado.op === "numero") tela.innerHTML = folha();
+      else if (estado.passo === "fechar" && estado.op === "hoje") tela.innerHTML = hojePagina();
+      else if (estado.passo === "fechar" && estado.op === "barra") tela.innerHTML = conferencia();
+      else tela.innerHTML = compra();
+    }
+
+    document.querySelector(".ops").addEventListener("click", (evento) => {
+      const botao = evento.target.closest("button");
+      if (!botao) return;
+      estado.op = botao.dataset.op;
+      estado.passo = "compra";
+      estado.fora = false;
+      desenhar();
+    });
+
+    document.getElementById("tela").addEventListener("click", (evento) => {
+      const alvo = evento.target.closest("[data-acao]");
+      if (!alvo) return;
+      const acao = alvo.dataset.acao;
+      if (acao === "abrir") estado.passo = "fechar";
+      if (acao === "voltar") estado.passo = "compra";
+      if (acao === "confirmar") estado.passo = "feita";
+      if (acao === "tirar") estado.fora = true;
+      if (acao === "de-novo") {
+        estado.passo = "compra";
+        estado.fora = false;
+      }
+      if (acao === "adicionar") return;
+      desenhar();
+    });
+
+    desenhar();
+  </script>
+</body>
+</html>

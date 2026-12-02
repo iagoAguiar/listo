@@ -122,6 +122,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — A-19, fala do toggle. Spec v9 (R81–R85). Lista zerada usa o teto do mês da data, não o saldo. Mês sem teto: "sem limite". Unlock só em `lista.test.ts` e `persistencia.test.ts`, saiu antes do commit de código. Suíte 118/119; CA-R31 continua. `main` não.
 - 2026-12-02 — A-20, fala da sobra e do voltar. Spec v10 (R86–R87). Zero usa a sobra atual, não o teto. Voltar à esquerda nas tarefas. `main` não.
 - 2026-12-02 — Fala do título e das últimas compras. Título no centro da tela (medido: centro 195 em 390). Nome com peso, valor em serif à direita. `main` não.
+- 2026-12-02 — Fala "veja com o Claude design o fluxo de finalizar". Três opções no protótipo `_hermes/prototipos/baixa/fechar-lista/`. Sem código de produção.
 
 
 
