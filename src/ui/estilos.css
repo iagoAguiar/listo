@@ -73,15 +73,41 @@ input, textarea { caret-color: var(--margem); }
 .cabecalho {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  justify-content: flex-start;
+  gap: 8px;
   margin-bottom: 16px;
-  min-height: 44px;
+  min-height: 48px;
 }
 
-.cabecalho h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; font-size: 32px; line-height: 1.05; letter-spacing: -0.03em; margin: 0; }
+.cabecalho h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 
-.voltar { font-size: 15px; min-height: 44px; display: inline-flex; align-items: center; }
+.cabecalho .acoes { margin-left: auto; flex: 0 0 auto; }
+
+.voltar {
+  flex: 0 0 auto;
+  min-height: 48px;
+  min-width: 48px;
+  padding: 0 8px 0 0;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  background: none;
+  border: 0;
+  width: auto;
+}
 
 h2 { font-size: 15px; margin: 20px 0 8px; }
 

@@ -68,10 +68,15 @@ export function saldoCentavos(orcamentoCentavos: Centavos, totalCentavos: Centav
   return orcamentoCentavos - totalCentavos;
 }
 
-/** R83: zero na lista significa o teto do mês. null = mês sem teto. */
-export function tetoEfetivo(orcamentoLista: Centavos, tetoMes: Centavos | null): Centavos | null {
+/** R83 / R86: zero na lista significa a sobra do mês. null = mês sem teto. */
+export function tetoEfetivo(
+  orcamentoLista: Centavos,
+  sobraMes: Centavos | null,
+  valorFinalProprio = 0,
+): Centavos | null {
   if (orcamentoLista > 0) return orcamentoLista;
-  return tetoMes;
+  if (sobraMes == null) return null;
+  return sobraMes + valorFinalProprio;
 }
 
 /** R18: soma dos parciais apenas dos itens marcados. Informativo (D-005). */

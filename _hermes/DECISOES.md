@@ -166,6 +166,14 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** zero na lista significa o teto do mês da data dela. Não copia o valor ao salvar. Mês sem teto deixa a lista sem limite. "Para a lista" continua exigindo número maior que zero. Nome e data são sempre obrigatórios, com a palavra na tela.
 **Consequência:** spec em `_hermes/spec-v9.md` (R81–R85). A fala reabre só `lista.test.ts` e `persistencia.test.ts`, nas afirmações que recusam zero. O unlock sai antes do commit de código.
 
+## D-020 — Lista zerada usa a sobra do mês, e toda tarefa tem Voltar
+
+**Data:** 2026-12-02 · **Fala:** "Ele deve pegar o valor atual disponível no mes, não o valor setado do mes, exemplo: o orçamento do mes é 500, mas já gastei 150, então na nova lista, quando selecionar valor do mes, deve usar os 350." E "Está faltando botões de voltar."
+**Contexto:** D-019 usava o teto setado. A fala corrige: é a sobra. O detalhe da lista não tem saída.
+**Decisão:** zero na lista usa a sobra atual do mês da data (teto menos o gasto das concluídas). Não copia o número. Mês sem teto continua sem limite. Sobra zero é R$ 0,00. Cada tela de tarefa tem Voltar à esquerda, 48px, de volta à tela anterior; aberto direto, cai no pai.
+**Consequência:** spec em `_hermes/spec-v10.md` (R86–R87). Supera o R83 só no número. O R84 fica. Site público não muda.
+
+
 
 
 

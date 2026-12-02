@@ -6,6 +6,7 @@ import { formatarBRL, paraCentavos, paraMilesimos, parcialCentavos } from "../..
 import { tetoEfetivo, totalCarrinhoCentavos, totalEstimadoCentavos } from "../../dominio/lista";
 import { useRepositorio } from "../Provedor";
 import { formatarQuantidade, mascararDinheiro, mensagemDeErro, slug } from "../formato";
+import Voltar from "../Voltar";
 
 export default function ModoCompra() {
   const { id = "" } = useParams();
@@ -33,10 +34,10 @@ export default function ModoCompra() {
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
-    const teto = registro && registro.orcamento_centavos <= 0
-      ? await repo.obterOrcamentoDoMes(registro.data.slice(0, 7))
+    const sobra = registro && registro.orcamento_centavos <= 0
+      ? await repo.saldoDoMes(registro.data.slice(0, 7))
       : null;
-    setTetoMes(teto);
+    setTetoMes(sobra);
     setLista(registro ?? null);
     setItens(listaDeItens);
   }
@@ -204,7 +205,8 @@ export default function ModoCompra() {
     await recarregar();
   }
 
-  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes);
+  const proprio = lista.status === "concluida" ? (lista.valor_final_centavos ?? 0) : 0;
+  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes, proprio);
   const aindaCabe = teto == null ? null : teto - noCarrinho;
 
   function fecharFolha() {
@@ -219,7 +221,7 @@ export default function ModoCompra() {
   return (
     <main className="tela tarefa compra">
       <header className="cabecalho">
-        <Link to={`/listas/${id}`}>Voltar</Link>
+        <Voltar fallback="/listas" />
         <h1>{lista.nome}</h1>
       </header>
 

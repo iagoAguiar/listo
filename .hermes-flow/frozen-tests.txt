@@ -15,3 +15,4 @@ tests/aceite/compositor.test.tsx
 tests/aceite/orcamento-mes.test.ts
 tests/aceite/orcamento-mes-tela.test.tsx
 tests/aceite/origem-teto.test.tsx
+tests/aceite/sobra-voltar.test.tsx

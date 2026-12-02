@@ -58,7 +58,7 @@ export default function Finalizar() {
   return (
     <main className="tela">
       <header className="cabecalho">
-        <Link to={`/listas/${id}/compra`}>Voltar</Link>
+        <Link className="voltar" to={`/listas/${id}/compra`}>Voltar</Link>
         <h1>Finalizar — {lista.nome}</h1>
       </header>
 

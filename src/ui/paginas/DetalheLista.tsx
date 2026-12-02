@@ -6,6 +6,7 @@ import { formatarBRL, paraCentavos, paraMilesimos, parcialCentavos } from "../..
 import { saldoCentavos, tetoEfetivo, totalEstimadoCentavos } from "../../dominio/lista";
 import { useRepositorio } from "../Provedor";
 import { formatarQuantidade, mascararDinheiro, mensagemDeErro } from "../formato";
+import Voltar from "../Voltar";
 
 export default function DetalheLista() {
   const { id = "" } = useParams();
@@ -27,10 +28,10 @@ export default function DetalheLista() {
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
-    const teto = registro && registro.orcamento_centavos <= 0
-      ? await repo.obterOrcamentoDoMes(registro.data.slice(0, 7))
+    const sobra = registro && registro.orcamento_centavos <= 0
+      ? await repo.saldoDoMes(registro.data.slice(0, 7))
       : null;
-    setTetoMes(teto);
+    setTetoMes(sobra);
     setLista(registro ?? null);
     setItens(listaDeItens);
   }
@@ -72,7 +73,8 @@ export default function DetalheLista() {
     adquirido: item.adquirido,
   }));
   const total = totalEstimadoCentavos(dominio);
-  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes);
+  const proprio = lista.status === "concluida" ? (lista.valor_final_centavos ?? 0) : 0;
+  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes, proprio);
   const saldo = teto == null ? null : saldoCentavos(teto, total);
 
   async function adicionar(evento: FormEvent) {
@@ -122,6 +124,7 @@ export default function DetalheLista() {
   return (
     <main className="tela tarefa">
       <header className="cabecalho">
+        <Voltar fallback="/listas" />
         <h1>{lista.nome}</h1>
         <nav className="acoes">
           {somenteLeitura ? null : <Link to={`/listas/${id}/editar`}>Editar</Link>}

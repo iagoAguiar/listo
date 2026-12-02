@@ -1,9 +1,10 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { paraCentavos } from "../../dominio/dinheiro";
 import { useRepositorio } from "../Provedor";
 import { formatarBRL, mascararDinheiro, mensagemDeErro } from "../formato";
 import OrigemTetoCampo, { type OrigemTeto } from "../OrigemTeto";
+import Voltar from "../Voltar";
 
 function hoje(): string {
   return new Date().toLocaleDateString("sv-SE");
@@ -19,18 +20,14 @@ export default function NovaLista() {
   const [orcamento, setOrcamento] = useState("");
   const [erro, setErro] = useState("");
   const [saldoMes, setSaldoMes] = useState<number | null | undefined>(undefined);
-  const [tetoMes, setTetoMes] = useState<number | null | undefined>(undefined);
 
   useEffect(() => {
     const mes = data.slice(0, 7);
     if (!/^\d{4}-\d{2}$/.test(mes)) return;
     let ativo = true;
     setSaldoMes(undefined);
-    setTetoMes(undefined);
-    void Promise.all([repo.saldoDoMes(mes), repo.obterOrcamentoDoMes(mes)]).then(([saldo, teto]) => {
-      if (!ativo) return;
-      setSaldoMes(saldo);
-      setTetoMes(teto);
+    void repo.saldoDoMes(mes).then((saldo) => {
+      if (ativo) setSaldoMes(saldo);
     });
     return () => {
       ativo = false;
@@ -65,10 +62,8 @@ export default function NovaLista() {
   return (
     <main className="tela tarefa">
       <header className="cabecalho">
+        <Voltar fallback="/" />
         <h1>Nova lista</h1>
-        <nav className="acoes">
-          <Link to="/">Cancelar</Link>
-        </nav>
       </header>
 
       <form className="formulario" onSubmit={salvar}>
@@ -105,9 +100,11 @@ export default function NovaLista() {
           </div>
         ) : (
           <p className="saldo-linha">
-            {tetoMes == null
-              ? "Este mês não tem teto. A lista fica sem limite."
-              : `Esta lista usa o teto do mês, ${formatarBRL(tetoMes)}.`}
+            {saldoMes === undefined
+              ? "…"
+              : saldoMes == null
+                ? "Este mês não tem teto. A lista fica sem limite."
+                : `Esta lista usa a sobra do mês, ${formatarBRL(saldoMes)}.`}
           </p>
         )}
 

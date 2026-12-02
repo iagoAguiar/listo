@@ -1,22 +1,22 @@
 # BOARD — ListO
 
-**Fase:** build da spec v9, na branch. Preview para julgar.
+**Fase:** build da spec v10, na branch. Preview para julgar.
 **Quando:** 2026-12-02
 **Repo:** `feature/teto-da-lista`
-**Gate:** spec do MVP intacto. Fatia em `_hermes/spec-v9.md` (R81–R85, D-019, A-19).
+**Gate:** spec do MVP intacto. Fatia em `_hermes/spec-v10.md` (R86–R87, D-020, A-20). Supera o R83 só no número.
 
 ## Estado
-- Toggle "Para a lista" / "Do mês" em criar e editar. Zero grava sem copiar o número.
-- Teto, saldo e "ainda cabe" usam o teto do mês da data quando a lista está zerada. Mês sem teto: "sem limite".
-- Nome e data com a palavra "obrigatório". "Para a lista" também.
-- Suíte 118/119. A falha é CA-R31, fora da fatia. `main` não.
+- "Do mês" usa a sobra atual (teto menos o já gasto), não o teto setado. Exemplo: 500 − 150 = 350. O zero continua gravado, sem copiar.
+- Voltar à esquerda, 48px, em nova lista, editar, detalhe e compra. Volta à tela de onde veio. Aberto direto, cai no pai.
+- Suíte da fatia verde. A falha conhecida continua CA-R31, fora da fatia. `main` não.
 
 ## Pendências
-1. Iago julgar o toggle no link.
-2. Título à direita, ajuste no detalhe, data e alvos.
+1. Iago julgar a sobra e o Voltar no link.
+2. Título à direita nas telas de consulta, ajuste no detalhe, data e alvos.
 3. A galeria `/propostas` foi junto no site público. Não pediu para tirar.
 
 ## Próximo
 Sem novo push em `main` sem fala.
+
 
 
