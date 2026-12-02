@@ -23,7 +23,7 @@
 | A-18 | A folha de adicionar sobe de baixo | de baixo, papel, raio 2, sem sombra | baixo | ✅ 2026-12-02, fala "Quero de baixo" |
 | A-19 | Lista sem orçamento próprio usa o teto do mês | toggle; zero = teto do mês, não o saldo | médio | ✅ 2026-12-02, fala "Permitir criar lista sem orçamento…" |
 | A-20 | Lista zerada usa a sobra do mês, e as tarefas têm Voltar | sobra atual, não o teto; Voltar à esquerda | médio | ✅ 2026-12-02, fala "deve usar os 350" e "faltando botões de voltar" |
-| A-21 | Fechar no cabeçalho, com o total da lista | cabeçalho, dois toques, soma de todos os itens | baixo | ✅ 2026-12-02, fala "o melhor é o fechar ficar no cabeçalho" |
+| A-21 | Fechar no cabeçalho, com o total da lista | cabeçalho, dois toques, soma de todos os itens | baixo | ✅ 2026-12-02, fala "o melhor é o fechar ficar no cabeçalho"; tela na fala "Aprovado" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."

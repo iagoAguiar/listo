@@ -124,6 +124,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — Fala do título e das últimas compras. Título no centro da tela (medido: centro 195 em 390). Nome com peso, valor em serif à direita. `main` não.
 - 2026-12-02 — Fala "veja com o Claude design o fluxo de finalizar". Três opções no protótipo `_hermes/prototipos/baixa/fechar-lista/`. Sem código de produção.
 - 2026-12-02 — Fala "o melhor é o fechar ficar no cabeçalho" e "faltando o total da lista". Spec v11 (R88–R90). Fechar no cabeçalho, 48px medido. Total da lista R$ 71,70 na compra. Primeiro toque não conclui. `main` não.
+- 2026-12-02 — Fala "Aprovado" sobre o fechar no cabeçalho e o total da lista. Preview `:8448` despublicado. `main` não.
 
 
 
