@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import type { ItemRegistro, ListaRegistro } from "../../dados/db";
 import type { SugestaoProduto } from "../../dados/repositorio";
 import { formatarBRL, paraCentavos, paraMilesimos, parcialCentavos } from "../../dominio/dinheiro";
@@ -11,6 +11,7 @@ import Voltar from "../Voltar";
 export default function ModoCompra() {
   const { id = "" } = useParams();
   const repo = useRepositorio();
+  const navigate = useNavigate();
 
   const campoNome = useRef<HTMLInputElement>(null);
   const campoQtd = useRef<HTMLInputElement>(null);
@@ -28,6 +29,8 @@ export default function ModoCompra() {
   const [novoPreco, setNovoPreco] = useState("");
   const [novaQuantidade, setNovaQuantidade] = useState("1");
   const [folhaAberta, setFolhaAberta] = useState(false);
+  const [fechando, setFechando] = useState(false);
+  const [saldoMes, setSaldoMes] = useState<number | null>(null);
   const [saindo, setSaindo] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
@@ -205,9 +208,28 @@ export default function ModoCompra() {
     await recarregar();
   }
 
+  async function armarFechar() {
+    if (!lista) return;
+    setSaldoMes(await repo.saldoDoMes(lista.data.slice(0, 7)));
+    setFechando(true);
+  }
+
+  async function confirmarFechar() {
+    await repo.concluirLista(id);
+    navigate("/");
+  }
+
+  async function excluirNaoMarcados() {
+    for (const item of itens.filter((registro) => !registro.adquirido)) {
+      await repo.removerItem(item.id);
+    }
+    await recarregar();
+  }
+
   const proprio = lista.status === "concluida" ? (lista.valor_final_centavos ?? 0) : 0;
   const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes, proprio);
   const aindaCabe = teto == null ? null : teto - noCarrinho;
+  const projetado = saldoMes == null ? null : saldoMes - totalEstimado;
 
   function fecharFolha() {
     if (import.meta.env.MODE === "test" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -221,21 +243,52 @@ export default function ModoCompra() {
   return (
     <main className="tela tarefa compra">
       <header className="cabecalho">
-        <Voltar fallback="/listas" />
-        <h1>{lista.nome}</h1>
+        {fechando ? (
+          <button type="button" className="voltar" onClick={() => setFechando(false)}>
+            Voltar
+          </button>
+        ) : (
+          <Voltar fallback="/listas" />
+        )}
+        <h1>{fechando ? "Fechar?" : lista.nome}</h1>
+        {fechando || folhaAberta ? null : (
+          <button type="button" className="fechar-lista" onClick={() => void armarFechar()}>
+            Fechar
+          </button>
+        )}
       </header>
 
-      <section className="hero-saldo" data-testid="ainda-cabe">
-        <span className="rotulo">
-          {aindaCabe == null ? "sem limite" : aindaCabe < 0 ? "estourou" : "ainda cabe"}
-        </span>
-        <strong
-          className={aindaCabe != null && aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}
-          data-testid="orcamento"
-        >
-          {aindaCabe == null ? "sem limite" : formatarBRL(aindaCabe)}
-        </strong>
-      </section>
+      {fechando ? (
+        <section className="hero-saldo" data-testid="total-da-lista">
+          <span className="rotulo">Total da lista</span>
+          <strong className="dinheiro-grande" data-testid="valor-final">
+            {formatarBRL(totalEstimado)}
+          </strong>
+          {projetado != null && projetado < 0 ? (
+            <p className="aviso-mes">
+              O mês vai ficar {formatarBRL(Math.abs(projetado))} negativo. Dá para confirmar mesmo assim.
+            </p>
+          ) : null}
+        </section>
+      ) : (
+        <>
+          <section className="hero-saldo" data-testid="ainda-cabe">
+            <span className="rotulo">
+              {aindaCabe == null ? "sem limite" : aindaCabe < 0 ? "estourou" : "ainda cabe"}
+            </span>
+            <strong
+              className={aindaCabe != null && aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}
+              data-testid="orcamento"
+            >
+              {aindaCabe == null ? "sem limite" : formatarBRL(aindaCabe)}
+            </strong>
+          </section>
+          <p className="total-lista" data-testid="total-da-lista">
+            <span className="rotulo">Total da lista</span>
+            <strong data-testid="valor-final">{formatarBRL(totalEstimado)}</strong>
+          </p>
+        </>
+      )}
 
       {folhaAberta ? (
       <div className={saindo ? "pano saindo" : "pano"} onClick={fecharFolha}>
@@ -354,12 +407,6 @@ export default function ModoCompra() {
 
       <section className="cartao totais duplo">
         <div>
-          <span className="rotulo">Total estimado</span>
-          <strong className="valor" data-testid="valor-final">
-            {formatarBRL(totalEstimado)}
-          </strong>
-        </div>
-        <div>
           <span className="rotulo">Total no carrinho</span>
           <strong className="valor" data-testid="no-carrinho">
             {formatarBRL(noCarrinho)}
@@ -459,12 +506,22 @@ export default function ModoCompra() {
 
       {folhaAberta ? null : (
       <footer className="rodape-acao">
-        <button type="button" className="botao" onClick={() => setFolhaAberta(true)}>
-          Adicionar
-        </button>
-        <Link className="link-finalizar" to={`/listas/${id}/finalizar`}>
-          Finalizar compra
-        </Link>
+        {fechando ? (
+          <>
+            {itens.some((item) => !item.adquirido) ? (
+              <button type="button" className="discreto" onClick={() => void excluirNaoMarcados()}>
+                Excluir não marcados
+              </button>
+            ) : null}
+            <button type="button" className="botao" onClick={() => void confirmarFechar()}>
+              Confirmar
+            </button>
+          </>
+        ) : (
+          <button type="button" className="botao" onClick={() => setFolhaAberta(true)}>
+            Adicionar
+          </button>
+        )}
       </footer>
       )}
     </main>

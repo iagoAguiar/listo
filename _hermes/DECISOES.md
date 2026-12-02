@@ -173,6 +173,13 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** zero na lista usa a sobra atual do mês da data (teto menos o gasto das concluídas). Não copia o número. Mês sem teto continua sem limite. Sobra zero é R$ 0,00. Cada tela de tarefa tem Voltar à esquerda, 48px, de volta à tela anterior; aberto direto, cai no pai.
 **Consequência:** spec em `_hermes/spec-v10.md` (R86–R87). Supera o R83 só no número. O R84 fica. Site público não muda.
 
+## D-021 — Fechar fica no cabeçalho, e a compra mostra o total da lista
+
+**Data:** 2026-12-02 · **Fala:** "Está faltando o total da lista, mas o melhor é o fechar ficar no cabeçalho."
+**Contexto:** finalizar era um link no fim da compra, e o fluxo de fechar não mostrava a soma da lista.
+**Decisão:** o total da lista (soma de todos os itens) fica visível na compra. Fechar fica no cabeçalho. O primeiro toque não conclui. Confirmar grava essa soma e volta ao início. Voltar desfaz o passo.
+**Consequência:** spec em `_hermes/spec-v11.md` (R88–R90). A tela antiga de finalizar continua no endereço, para o oráculo congelado. Site público não muda.
+
 
 
 
