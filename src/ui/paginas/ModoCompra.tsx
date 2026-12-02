@@ -407,6 +407,10 @@ export default function ModoCompra() {
 
       <section className="cartao totais duplo">
         <div>
+          <span className="rotulo">Total estimado</span>
+          <strong className="valor">{formatarBRL(totalEstimado)}</strong>
+        </div>
+        <div>
           <span className="rotulo">Total no carrinho</span>
           <strong className="valor" data-testid="no-carrinho">
             {formatarBRL(noCarrinho)}
