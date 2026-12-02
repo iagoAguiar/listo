@@ -17,3 +17,4 @@ tests/aceite/orcamento-mes-tela.test.tsx
 tests/aceite/origem-teto.test.tsx
 tests/aceite/sobra-voltar.test.tsx
 tests/aceite/fechar-cabecalho.test.tsx
+tests/aceite/movimento-compra.test.tsx

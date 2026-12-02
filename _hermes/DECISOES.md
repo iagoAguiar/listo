@@ -180,6 +180,14 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** o total da lista (soma de todos os itens) fica visível na compra. Fechar fica no cabeçalho. O primeiro toque não conclui. Confirmar grava essa soma e volta ao início. Voltar desfaz o passo.
 **Consequência:** spec em `_hermes/spec-v11.md` (R88–R90). A tela antiga de finalizar continua no endereço, para o oráculo congelado. Site público não muda.
 
+## D-022 — Os três movimentos entram, sem GSAP
+
+**Data:** 2026-12-02 · **Fala:** "Gostei deles, aprovados."
+**Contexto:** o estudo mostrou Traço, Flip e Fecha. O Traço já está no início. GSAP pesa 28,3 KB gzip no núcleo, a licença é da Webflow, e o Motion.dev já está no app.
+**Decisão:** Flip e Fecha entram na compra. O item marcado desce. Ao fechar, cada linha ganha um risco e o Confirmar espera 500 ms, salvo movimento reduzido. Sem GSAP.
+**Consequência:** spec em `_hermes/spec-v12.md` (R91–R93). O oráculo de R90 não espera. Site público não muda.
+
+
 
 
 
