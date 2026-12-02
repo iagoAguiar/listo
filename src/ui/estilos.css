@@ -386,26 +386,39 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   inset: 0;
   z-index: 30;
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: max(16px, env(safe-area-inset-top)) 16px 16px;
-  background: color-mix(in srgb, var(--texto) 46%, transparent);
+  align-items: flex-end;
+  padding: 0;
+  background: color-mix(in srgb, var(--texto) 28%, transparent);
+  animation: veu-entra 220ms ease-out;
 }
 .folha {
   position: relative;
-  width: min(100%, 420px);
-  max-height: calc(100dvh - 32px);
+  width: 100%;
+  max-height: 92dvh;
   overflow: auto;
   margin: 0;
   background: var(--superficie);
-  border-radius: 16px;
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+  border-radius: 2px 2px 0 0;
+  border-top: 1px solid var(--linha);
+  box-shadow: none;
   padding: 16px 16px calc(16px + var(--seguro-baixo));
+  animation: folha-sobe 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.folha.saindo { animation: folha-desce 280ms cubic-bezier(0.4, 0, 1, 1) forwards; }
+.pano.saindo { animation: veu-sai 280ms ease-in forwards; }
+@keyframes folha-sobe { from { transform: translateY(100%); } to { transform: translateY(0); } }
+@keyframes folha-desce { from { transform: translateY(0); } to { transform: translateY(100%); } }
+@keyframes veu-entra { from { opacity: 0; } to { opacity: 1; } }
+@keyframes veu-sai { from { opacity: 1; } to { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .folha, .folha.saindo, .pano, .pano.saindo { animation: none; }
 }
 .folha h2 {
   margin: 0 0 12px;
-  font-size: 1.15rem;
-  letter-spacing: -0.02em;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: 28px;
+  letter-spacing: -0.03em;
 }
 .folha .saldo-modal {
   display: flex;
@@ -414,7 +427,7 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   gap: 8px;
   margin: 0 0 12px;
   padding: 10px 12px;
-  border-radius: 12px;
+  border-radius: 2px;
   background: var(--ok-fundo);
 }
 .folha .saldo-modal span { font-size: 13px; font-weight: 650; color: var(--ok-texto); }
@@ -464,6 +477,7 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
   background: var(--fundo);
   font-weight: 650;
 }
+.folha .chips button { border-radius: 2px; min-height: 48px; }
 .folha .pronto {
   min-height: 44px;
   width: 100%;

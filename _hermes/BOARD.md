@@ -1,21 +1,20 @@
 # BOARD — ListO
 
-**Fase:** R76–R79 aprovada. Visual da folha em julgamento.
+**Fase:** folha sobe de baixo. No app.
 **Quando:** 2026-12-02
-**Repo:** `feature/orcamento-mes` `2d4d37a`
-**Gate:** spec do MVP intacto.
+**Repo:** `feature/orcamento-mes`
+**Gate:** spec do MVP intacto. Fatia em `_hermes/spec-v8.md` (R80, D-018, A-18).
 
 ## Estado
-- Pronto grava e fecha. Folha some ao adicionar. Iago aprovou.
-- Protótipo do movimento: sobe de baixo, papel, raio 2, sem sombra.
-- Suíte 112/113. A falha é CA-R31, anterior.
-- `main` não.
+- A folha sobe do polegar. Raio 2, sem sombra, véu leve. Fecha descendo.
+- Medido: raio `2px 2px 0 0`, sombra `none`, véu 28%, base em y=418 de 844.
+- Testes da compra: 25/25. `main` não.
 
 ## Pendências
-1. Iago julga o movimento da folha no link.
+1. Iago vê no app.
 2. Título à direita, ajuste no detalhe, data e alvos.
 3. Site público não muda.
 
 ## Próximo
-Veredito do movimento. Sem publicar em `main`.
+Olho dele na compra. Sem publicar em `main`.
 

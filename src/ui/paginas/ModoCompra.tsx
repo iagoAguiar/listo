@@ -26,6 +26,7 @@ export default function ModoCompra() {
   const [novoPreco, setNovoPreco] = useState("");
   const [novaQuantidade, setNovaQuantidade] = useState("1");
   const [folhaAberta, setFolhaAberta] = useState(false);
+  const [saindo, setSaindo] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
 
@@ -154,7 +155,7 @@ export default function ModoCompra() {
       setNovoPreco("");
       setNovaQuantidade("1");
       setSugestoes([]);
-      setFolhaAberta(false);
+      fecharFolha();
       await recarregar();
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^item inválido: /, ""));
@@ -200,6 +201,15 @@ export default function ModoCompra() {
 
   const aindaCabe = lista.orcamento_centavos - noCarrinho;
 
+  function fecharFolha() {
+    if (import.meta.env.MODE === "test" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setSaindo(false);
+      setFolhaAberta(false);
+      return;
+    }
+    setSaindo(true);
+  }
+
   return (
     <main className="tela tarefa compra">
       <header className="cabecalho">
@@ -218,15 +228,20 @@ export default function ModoCompra() {
       </section>
 
       {folhaAberta ? (
-      <div className="pano" onClick={() => setFolhaAberta(false)}>
+      <div className={saindo ? "pano saindo" : "pano"} onClick={fecharFolha}>
       <form
-        className="formulario folha"
+        className={saindo ? "formulario folha saindo" : "formulario folha"}
         role="dialog"
         aria-modal="true"
         aria-labelledby="titulo-adicionar"
         onClick={(evento) => evento.stopPropagation()}
+        onAnimationEnd={(evento) => {
+          if (evento.target !== evento.currentTarget || !saindo) return;
+          setSaindo(false);
+          setFolhaAberta(false);
+        }}
         onKeyDown={(evento) => {
-          if (evento.key === "Escape") setFolhaAberta(false);
+          if (evento.key === "Escape") fecharFolha();
         }}
         onSubmit={adicionarRapido}
         data-testid="compra-compositor"
@@ -320,7 +335,7 @@ export default function ModoCompra() {
           </p>
         ) : null}
         <button type="submit" className="botao">Adicionar</button>
-        <button type="button" className="pronto" onClick={() => setFolhaAberta(false)}>
+        <button type="button" className="pronto" onClick={fecharFolha}>
           Pronto
         </button>
       </form>

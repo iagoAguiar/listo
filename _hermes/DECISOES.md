@@ -152,6 +152,13 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** Ajustar abre quantidade e preço e não grava no blur, no Tab, ao tocar fora ou ao abrir outro item. "Pronto" grava os dois juntos e fecha a edição. Não há diálogo perguntando se quer editar. "Adicionar" com nome grava e a folha some. Nome vazio mantém a folha e o erro. Chip não grava e não fecha.
 **Consequência:** R64 deixa de limpar a folha aberta. R12 e R23 deixam de gravar no Tab. Spec da fatia em `_hermes/spec-v7.md` (R76–R79). A fala autoriza `tests.unlock` só para `restante.test.tsx` e `compositor.test.tsx`. O arquivo sai antes do commit de código.
 
+## D-018 — A folha sobe de baixo
+
+**Data:** 2026-12-02 · **Fala:** "Quero de baixo"
+**Contexto:** a folha abria no topo, com raio 16, sombra e véu escuro. O protótipo mostrou a de baixo ao lado da de hoje.
+**Decisão:** a folha de adicionar sobe do polegar. Papel, raio 2, sem sombra, véu leve. Fecha descendo. Movimento reduzido não desloca.
+**Consequência:** spec da fatia em `_hermes/spec-v8.md` (R80). O app muda. O site público não.
+
 
 
 

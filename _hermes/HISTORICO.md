@@ -117,6 +117,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — R76–R79 no modo compra. Tab não grava. Pronto grava e fecha. Folha some ao adicionar. `restante` + `compositor` + `corredor`: 25/25. Unlock removido.
 - 2026-12-02 — Iago validou a tela, fala "estão aprovadas as mudanças". REVIEW: passou em `6525b03`. Suíte 112/113; a falha é CA-R31, fora da fatia. `main` não.
 - 2026-12-02 — Protótipo do movimento da folha em `_hermes/prototipos/baixa/folha-abrir/`. Sobe de baixo, papel, raio 2, sem sombra. Link :8448. App não mudou.
+- 2026-12-02 — A-18, fala "Quero de baixo". R80 no app. Folha medida: raio 2, sombra none, base em y=418. Compra 25/25. `main` não.
 
 
 
