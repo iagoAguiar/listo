@@ -113,6 +113,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-01 — Cinco propostas em `/propostas`, Motion.dev (`motion` 14.14.0). O app de verdade não mudou. Esperando o número.
 - 2026-12-01 — A-16, fala "Quero a 3". Caderno entrou no app. Testes de tela 20/20. Site público intacto.
 - 2026-12-02 — Ajustar na compra não empilha mais o nome. A linha mede 358px; "Tomate" ficou 242×23.
+- 2026-12-02 — A-17, fala "edite primeiro a spec e dps o sistema". Spec v7 (R76–R79): Pronto fecha a edição; a folha some ao adicionar.
 
 
 

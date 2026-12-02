@@ -19,6 +19,7 @@
 | A-14 | Colocação do teto na inicial: linha fixa "Teto do mês", saldo grande embaixo | Linha | baixo | ✅ 2026-12-01, fala "Aprovado, pode avançar" |
 | A-15 | Tirar Tipo, Mercado e Forma de pagamento da criação e da edição | tirar | baixo | ✅ 2026-12-01, fala "Remova os campos" |
 | A-16 | Identidade visual: caderno, não o verde de app de mercado | a 3 | médio | ✅ 2026-12-01, fala "Quero a 3" |
+| A-17 | Edição do item fecha num botão; a folha some ao adicionar | Pronto grava e fecha; sem diálogo | baixo | ✅ 2026-12-02, fala "edite primeiro a spec e dps o sistema" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."

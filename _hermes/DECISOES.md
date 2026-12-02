@@ -145,5 +145,13 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** o app usa papel `#F7F1E4`, tinta `#1E2430`, margem `#B42318` e Instrument Serif no título e no saldo. O traço sob o saldo é Motion.dev. O verde sai. A galeria `/propostas` continua só para comparar.
 **Consequência:** contraste medido nos pares novos, o menor é 5.84:1. O site público não muda até uma fala de publicar.
 
+## D-017 — A edição fecha no Pronto, e a folha some ao gravar
+
+**Data:** 2026-12-02 · **Fala:** "edite primeiro a spec e dps o sistema"
+**Contexto:** no modo compra, Ajustar grava no blur e a linha fica aberta. A folha de adicionar continua aberta depois de gravar.
+**Decisão:** Ajustar abre quantidade e preço e não grava no blur, no Tab, ao tocar fora ou ao abrir outro item. "Pronto" grava os dois juntos e fecha a edição. Não há diálogo perguntando se quer editar. "Adicionar" com nome grava e a folha some. Nome vazio mantém a folha e o erro. Chip não grava e não fecha.
+**Consequência:** R64 deixa de limpar a folha aberta. R12 e R23 deixam de gravar no Tab. Spec da fatia em `_hermes/spec-v7.md` (R76–R79). A fala autoriza `tests.unlock` só para `restante.test.tsx` e `compositor.test.tsx`. O arquivo sai antes do commit de código.
+
+
 
 

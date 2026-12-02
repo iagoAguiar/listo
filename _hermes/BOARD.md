@@ -1,20 +1,20 @@
 # BOARD — ListO
 
-**Fase:** Orçamento mensal. Criar lista ficou com nome, data e orçamento.
-**Quando:** 2026-12-01
-**Repo:** branch `feature/orcamento-mes` `f4432f9` · site ainda em `gh-pages` `5faf780`
-**Site:** https://iagoaguiar.github.io/listo/ — build conferido (`index-Cqyu04Bb.js`).
-**Gate:** aberto. `spec.approved` segue o spec do MVP. Fatia nova em `_hermes/spec-v6.md` (R66–R75, D-011).
+**Fase:** spec v7, indo para o build.
+**Quando:** 2026-12-02
+**Repo:** branch `feature/orcamento-mes`
+**Gate:** `spec.approved` segue o MVP. Fatia em `_hermes/spec-v7.md` (R76–R79, D-017, A-17).
 
 ## Estado
-- CA-R1 atualizado com fala "Sim" (D-013). Unlock removido. Commit `114eaa8`.
-- Telas em `f4432f9`. Testes do mês: 10/10. Typecheck limpo.
-- Sem push em `main`. Site público não mudou.
+- Edição do item não grava no blur. "Pronto" grava e fecha.
+- Folha de adicionar some depois de gravar.
+- Oráculo de `restante.test.tsx` e `compositor.test.tsx` reabre só nesta fatia.
 
 ## Pendências
-1. Validar a linha "Teto do mês" no link :8448.
-2. CA-R31 ainda cobra o total pela data de conclusão. A tela segue D-011, pela data da lista. Oráculo não foi aberto.
-3. V1 fora.
+1. Implementar R76–R79 e tirar o `tests.unlock` antes do commit.
+2. Site público não muda.
+3. CA-R31 ainda cobra o total pela data de conclusão. A tela segue D-011. Oráculo não foi aberto.
 
 ## Próximo
-Validação da linha. Sem publicar no site.
+Build da fatia. Sem publicar em `main`.
+
