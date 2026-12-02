@@ -1,21 +1,18 @@
 # BOARD — ListO
 
-**Fase:** spec v11 aprovada na branch. Preview despublicado.
+**Fase:** no ar. `main` `099c90a`. `gh-pages` `d2ab250`.
 **Quando:** 2026-12-02
-**Repo:** `feature/teto-da-lista`
-**Gate:** spec do MVP intacto. Fatia em `_hermes/spec-v11.md` (R88–R90, D-021, A-21). Tela aprovada na fala "Aprovado".
+**Repo:** `main`
+**Gate:** spec do MVP intacto. Fala "Sim pode subir tudo".
 
 ## Estado
-- Fechar fica no cabeçalho da compra. O primeiro toque não conclui. Confirmar grava o total da lista.
-- O total da lista aparece debaixo do saldo.
-- Iago aprovou no link. Preview `:8448` despublicado. `main` não.
+- Site público: https://iagoaguiar.github.io/listo/
+- HTML aponta `index-D33MR0X9.js` e `index-CKV0C5Gl.css`, ambos 200. O JS tem "Total da lista". O CSS tem `fechar-lista`. Pages `built`.
+- CA-R31 continua fora da fatia. O rótulo "Total estimado" voltou para o oráculo congelado.
 
 ## Pendências
 1. Título à direita nas telas de consulta, ajuste no detalhe, data e alvos.
 2. A galeria `/propostas` foi junto no site público. Não pediu para tirar.
-
-## Próximo
-Sem push em `main` sem fala.
 
 
 
