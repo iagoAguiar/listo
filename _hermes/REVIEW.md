@@ -1,3 +1,24 @@
+# Review: fechar a edição e a folha (R76–R79) · 6525b03
+REVIEW: passou
+Data: 2026-12-02 · Fase: qa
+Validador: Iago, fala "estão aprovadas as mudanças"
+
+## Evidência
+- SHA `6525b033aad10e5aeab840a5f36e7a2419837cdc`. Working tree limpa, salvo `.github/` untracked.
+- `node --run typecheck` saiu 0. A suíte só rodou porque esse comando passou.
+- Fatia: `node --run test -- tests/aceite/restante.test.tsx tests/aceite/compositor.test.tsx tests/aceite/corredor.test.tsx` → 25 passed.
+- Completa: `node --run test -- --maxWorkers=1 --fileParallelism=false` → 112 passed, 1 failed, 199s.
+- A falha é CA-R31 (`compra.test.tsx:128`): esperado `R$ 44,99`, recebido `R$ 0,00`. A tela segue D-011, pela data da lista. O oráculo cobra a data de conclusão. Não está no diff de `6525b03`. Oráculo não foi aberto.
+- Aceite na tela: o Iago julgou o link e aprovou. Não reabri o navegador nesta rodada; o daemon tinha estourado o tempo antes do commit.
+
+## Achados
+1. [menor, fora desta fatia] CA-R31 continua divergente. Não bloqueia R76–R79.
+
+## Veredito
+R76–R79 passaram. Sem `develop` (D-006: entra com segundo colaborador). `main` não.
+
+---
+
 # Review: MVP do ListO (M-01..M-09) · 6fdb566
 REVIEW: passou
 Data: 2026-11-22 · Fase: qa
