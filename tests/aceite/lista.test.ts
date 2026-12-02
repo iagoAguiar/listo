@@ -34,10 +34,9 @@ describe("CA-R4 / CA-R42: validação de lista", () => {
     expect(r.erros.join(" ")).toContain("nome");
   });
 
-  it("rejeita orçamento zero (R42)", () => {
+  it("aceita orçamento zero: a lista usa o teto do mês (R81)", () => {
     const r = validarLista({ ...listaValida, orcamentoCentavos: 0 });
-    expect(r.ok).toBe(false);
-    expect(r.erros.join(" ")).toContain("orçamento");
+    expect(r.ok).toBe(true);
   });
 
   it("rejeita nome com mais de 60 caracteres", () => {

@@ -64,10 +64,11 @@ describe("CA-R1: persistência em IndexedDB", () => {
 });
 
 describe("R4 / R42: criação de lista pelo repositório", () => {
-  it("recusa orçamento zero sem gravar nada", async () => {
+  it("grava orçamento zero: a lista usa o teto do mês (R82)", async () => {
     const { db, repo } = await cenario();
-    await expect(repo.criarLista({ ...listaBase, orcamentoCentavos: 0 })).rejects.toThrow(/orçamento/);
-    expect(await repo.listarListas()).toHaveLength(0);
+    const lista = await repo.criarLista({ ...listaBase, orcamentoCentavos: 0 });
+    expect(lista.orcamento_centavos).toBe(0);
+    expect(await repo.listarListas()).toHaveLength(1);
     db.close();
   });
 

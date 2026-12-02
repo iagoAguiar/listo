@@ -21,6 +21,7 @@
 | A-16 | Identidade visual: caderno, não o verde de app de mercado | a 3 | médio | ✅ 2026-12-01, fala "Quero a 3" |
 | A-17 | Edição do item fecha num botão; a folha some ao adicionar | Pronto grava e fecha; sem diálogo | baixo | ✅ 2026-12-02, spec na fala "edite primeiro a spec e dps o sistema"; tela na fala "estão aprovadas as mudanças" |
 | A-18 | A folha de adicionar sobe de baixo | de baixo, papel, raio 2, sem sombra | baixo | ✅ 2026-12-02, fala "Quero de baixo" |
+| A-19 | Lista sem orçamento próprio usa o teto do mês | toggle; zero = teto do mês, não o saldo | médio | ✅ 2026-12-02, fala "Permitir criar lista sem orçamento…" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."

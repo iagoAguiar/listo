@@ -159,6 +159,13 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** a folha de adicionar sobe do polegar. Papel, raio 2, sem sombra, véu leve. Fecha descendo. Movimento reduzido não desloca.
 **Consequência:** spec da fatia em `_hermes/spec-v8.md` (R80). O app muda. O site público não.
 
+## D-019 — Lista zerada usa o teto do mês
+
+**Data:** 2026-12-02 · **Fala:** "Permitir criar lista sem orçamento e utilizar o valor do orçamento mensal quando estiver zerado, colocar um toggle de criar orçamento para a lista ou usar o orçamento mensal. Deixar explicito os campos obrigatórios."
+**Contexto:** R42 recusa orçamento zero. A fala pede lista sem número próprio, usando o teto do mês.
+**Decisão:** zero na lista significa o teto do mês da data dela. Não copia o valor ao salvar. Mês sem teto deixa a lista sem limite. "Para a lista" continua exigindo número maior que zero. Nome e data são sempre obrigatórios, com a palavra na tela.
+**Consequência:** spec em `_hermes/spec-v9.md` (R81–R85). A fala reabre só `lista.test.ts` e `persistencia.test.ts`, nas afirmações que recusam zero. O unlock sai antes do commit de código.
+
 
 
 
