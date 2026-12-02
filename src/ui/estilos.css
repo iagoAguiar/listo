@@ -309,6 +309,7 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 .linha-edicao { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .linha-edicao input { min-height: 48px; font-variant-numeric: tabular-nums; padding: 8px 12px; font-size: 15px; }
 .item-compra .linha-edicao button { grid-area: auto; justify-self: start; min-height: 48px; }
+.item-compra .linha-edicao button.botao { grid-column: 1 / -1; justify-self: stretch; }
 
 .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .totais.duplo { grid-template-columns: 1fr 1fr; position: sticky; top: 0; z-index: 2; }

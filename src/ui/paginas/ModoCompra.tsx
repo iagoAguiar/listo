@@ -114,24 +114,18 @@ export default function ModoCompra() {
     await recarregar();
   }
 
-  /** Campos de preço e quantidade são não-controlados: a máscara escreve no próprio DOM
-   *  e o commit acontece no blur, lendo o valor final do campo. */
-  async function salvarEdicao(item: ItemRegistro, campo: "preco" | "quantidade", texto: string) {
+  async function finalizarEdicao(item: ItemRegistro, quantidade: string, preco: string) {
     try {
-      const patch: { precoUnitarioCentavos?: number; quantidadeMilesimos?: number } = {};
-
-      if (campo === "preco") {
-        const centavos = texto ? paraCentavos(texto) : 0;
-        if (centavos === item.preco_unitario_centavos) return;
-        patch.precoUnitarioCentavos = centavos;
-      } else {
-        const milesimos = paraMilesimos(texto || "1");
-        if (milesimos === item.quantidade_milesimos) return;
-        patch.quantidadeMilesimos = milesimos;
+      const quantidadeMilesimos = paraMilesimos(quantidade || "1");
+      const precoUnitarioCentavos = preco ? paraCentavos(preco) : 0;
+      if (
+        quantidadeMilesimos !== item.quantidade_milesimos ||
+        precoUnitarioCentavos !== item.preco_unitario_centavos
+      ) {
+        await repo.editarItem(item.id, { quantidadeMilesimos, precoUnitarioCentavos });
       }
-
-      await repo.editarItem(item.id, patch);
       setErro("");
+      setAjustandoId(null);
       await recarregar();
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^item inválido: /, ""));
@@ -160,8 +154,8 @@ export default function ModoCompra() {
       setNovoPreco("");
       setNovaQuantidade("1");
       setSugestoes([]);
+      setFolhaAberta(false);
       await recarregar();
-      campoNome.current?.focus();
     } catch (problema) {
       setErro(mensagemDeErro(problema).replace(/^item inválido: /, ""));
     }
@@ -384,8 +378,20 @@ export default function ModoCompra() {
                 Ajustar
               </button>
               {ajustandoId === item.id ? (
-                <div className="linha-edicao">
+                <form
+                  className="linha-edicao"
+                  onSubmit={(evento) => {
+                    evento.preventDefault();
+                    const dados = new FormData(evento.currentTarget);
+                    void finalizarEdicao(
+                      item,
+                      String(dados.get("quantidade") ?? ""),
+                      String(dados.get("preco") ?? ""),
+                    );
+                  }}
+                >
                   <input
+                    name="quantidade"
                     key={`qtd-${item.id}-${item.quantidade_milesimos}`}
                     aria-label={`Quantidade de ${item.nome}`}
                     inputMode="decimal"
@@ -393,9 +399,9 @@ export default function ModoCompra() {
                     onChange={(e) => {
                       e.target.value = e.target.value.replace(/[^\d.,]/g, "");
                     }}
-                    onBlur={(e) => void salvarEdicao(item, "quantidade", e.target.value)}
                   />
                   <input
+                    name="preco"
                     key={`preco-${item.id}-${item.preco_unitario_centavos}`}
                     aria-label={`Preço de ${item.nome}`}
                     inputMode="numeric"
@@ -403,12 +409,14 @@ export default function ModoCompra() {
                     onChange={(e) => {
                       e.target.value = mascararDinheiro(e.target.value);
                     }}
-                    onBlur={(e) => void salvarEdicao(item, "preco", e.target.value)}
                   />
+                  <button type="submit" className="botao">
+                    Pronto
+                  </button>
                   <button type="button" className="discreto" onClick={() => void remover(item)}>
                     Remover
                   </button>
-                </div>
+                </form>
               ) : null}
             </li>
           );

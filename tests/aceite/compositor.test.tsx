@@ -72,9 +72,9 @@ describe("CA-R64: Adicionar grava quantidade e preço unitário", () => {
     expect(item?.adquirido).toBe(true);
     expect(item?.quantidade_milesimos).toBe(2000);
     expect(item?.preco_unitario_centavos).toBe(999);
-    expect(screen.getByLabelText(/^nome$/i)).toHaveValue("");
-    expect(screen.getByLabelText(/^quantidade$/i)).toHaveValue("1");
-    expect(screen.getByLabelText(/^preço unitário$/i)).toHaveValue("");
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    expect(screen.queryByLabelText(/^nome$/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Adicionar" })).toBeInTheDocument();
   });
 });
 
@@ -101,7 +101,8 @@ describe("CA-R58: chip do catálogo adiciona na hora", () => {
     expect(item?.nome).toBe("Leite");
     expect(item?.adquirido).toBe(true);
     expect(item?.preco_unitario_centavos).toBe(549);
-    expect(screen.getByLabelText(/^nome$/i)).toBeInTheDocument();
+    expect(screen.queryByLabelText(/^nome$/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Adicionar" })).toBeInTheDocument();
   });
 });
 

@@ -118,8 +118,8 @@ describe("R21 / R22: cabeçalho duplo e item marcado no fim", () => {
   });
 });
 
-describe("R23: preço e quantidade editáveis no modo compra", () => {
-  it("esconde o preço até Ajustar e recalcula o total ao mudar", async () => {
+describe("R23 / R76 / R77: edição só grava no Pronto", () => {
+  it("não grava no Tab e fecha ao tocar Pronto", async () => {
     const { repo, user } = await novoAmbiente();
     const lista = await repo.criarLista(listaBase);
     await repo.adicionarItem(lista.id, { nome: "Arroz", quantidadeMilesimos: 2000, precoUnitarioCentavos: 1250 });
@@ -134,9 +134,16 @@ describe("R23: preço e quantidade editáveis no modo compra", () => {
     await user.type(preco, "20,00");
     await user.tab();
 
+    expect(screen.getByTestId("valor-final")).toHaveTextContent("R$ 25,00");
+    expect((await repo.listarItens(lista.id))[0]?.preco_unitario_centavos).toBe(1250);
+    expect(screen.getByLabelText(/preço de arroz/i)).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Pronto" }));
+
     await waitFor(() => expect(screen.getByTestId("valor-final")).toHaveTextContent("R$ 40,00"));
     const itens = await repo.listarItens(lista.id);
     expect(itens[0]?.preco_unitario_centavos).toBe(2000);
+    expect(screen.queryByLabelText(/preço de arroz/i)).not.toBeInTheDocument();
   });
 });
 
@@ -164,7 +171,8 @@ describe("R24 / R25: item rápido no modo compra", () => {
     expect(itens[1]?.adquirido).toBe(true);
     expect(itens[1]?.quantidade_milesimos).toBe(2000);
     expect(itens[1]?.preco_unitario_centavos).toBe(999);
-    expect(screen.getByLabelText(/^nome$/i)).toHaveValue("");
+    expect(screen.queryByLabelText(/^nome$/i)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Adicionar" })).toBeInTheDocument();
   });
 });
 
