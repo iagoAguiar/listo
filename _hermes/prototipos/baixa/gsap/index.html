@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>ListO — estudo GSAP</title>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("fontes/serif.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("fontes/sans.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("fontes/sans-600.woff2") format("woff2");
+      font-weight: 650;
+      font-display: swap;
+    }
+
+    :root {
+      --fundo: #f7f1e4;
+      --texto: #1e2430;
+      --suave: #3e4a5c;
+      --linha: #e4d5be;
+      --papel: #efe6d4;
+      --margem: #b42318;
+      --aviso: #7a3e12;
+      color-scheme: light;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Instrument Sans", sans-serif;
+      font-size: 16px;
+    }
+    button, a { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    :focus-visible { outline: 2px solid var(--texto); outline-offset: 2px; }
+
+    .seletor {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+      padding: 12px 16px 0;
+    }
+    .seletor button {
+      min-height: 48px;
+      border: 1px solid var(--linha);
+      background: transparent;
+      font-weight: 650;
+      font-size: 15px;
+    }
+    .seletor button[aria-pressed="true"] {
+      background: var(--texto);
+      color: var(--fundo);
+      border-color: var(--texto);
+    }
+
+    .tese {
+      margin: 12px 16px 0;
+      min-height: 44px;
+      color: var(--suave);
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    main { flex: 1; display: flex; flex-direction: column; padding: 4px 0 12px; }
+    .estudo { display: flex; flex: 1; flex-direction: column; }
+    .estudo[hidden] { display: none; }
+
+    .cabecalho {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      margin: 0 16px 8px;
+    }
+    .cabecalho h1 {
+      margin: 0;
+      padding: 0 88px;
+      width: 100%;
+      text-align: center;
+      font-family: "Instrument Serif", serif;
+      font-size: 28px;
+      font-weight: 400;
+    }
+    .cabecalho button {
+      position: absolute;
+      top: 0;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 4px;
+      border: 0;
+      background: transparent;
+      font-size: 15px;
+      font-weight: 650;
+    }
+    .cabecalho .voltar { left: 0; text-align: left; }
+    .cabecalho .fechar { right: 0; text-align: right; }
+    .cabecalho button:disabled { opacity: 0.35; }
+
+    .saldo {
+      margin: 24px 16px 0;
+    }
+    .saldo .rotulo {
+      display: block;
+      color: var(--suave);
+      font-size: 13px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .dinheiro {
+      font-family: "Instrument Serif", serif;
+      font-variant-numeric: tabular-nums;
+      font-weight: 400;
+      line-height: 1;
+    }
+    .saldo .dinheiro { font-size: 48px; }
+    .traco { display: block; width: 220px; height: 10px; margin-top: 6px; color: var(--margem); }
+    .de-novo {
+      align-self: flex-start;
+      margin: 28px 16px 0;
+      min-height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--linha);
+      background: transparent;
+      font-weight: 650;
+    }
+
+    .linhas {
+      display: flex;
+      flex-direction: column;
+      min-height: 280px;
+      margin: 0 16px;
+      border-left: 2px solid var(--margem);
+      padding-left: 12px;
+    }
+    .linha {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 56px;
+      padding: 0 4px 0 0;
+      border: 0;
+      background: transparent;
+      text-align: left;
+    }
+    .caixa {
+      flex: 0 0 22px;
+      width: 22px;
+      height: 22px;
+      border: 1.5px solid var(--texto);
+    }
+    .linha.marcado .caixa { background: var(--texto); }
+    .linha.marcado .nome { color: var(--suave); }
+    .nome { font-weight: 650; }
+    .nome small { display: block; font-weight: 400; color: var(--suave); font-size: 13px; }
+    .preco {
+      margin-left: auto;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .risco {
+      position: absolute;
+      left: 32px;
+      right: 76px;
+      top: 50%;
+      height: 1.5px;
+      background: var(--margem);
+      transform: scaleX(0);
+      transform-origin: left center;
+      pointer-events: none;
+    }
+
+    .total-compra {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 16px 16px 0;
+      padding-top: 12px;
+      border-top: 1px solid var(--linha);
+    }
+    .total-compra .rotulo { color: var(--suave); font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .total-compra .dinheiro { font-size: 28px; }
+
+    .confirmar {
+      margin: 16px 16px 0;
+      min-height: 52px;
+      border: 0;
+      background: var(--texto);
+      color: var(--fundo);
+      font-weight: 650;
+      font-size: 16px;
+    }
+    .confirmar[disabled] { opacity: 0.35; }
+
+    .base {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--linha);
+    }
+    #medida {
+      flex: 1;
+      margin: 0;
+      color: var(--suave);
+      font-size: 14px;
+      line-height: 1.35;
+    }
+    #devagar {
+      flex: 0 0 auto;
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0 12px;
+      border: 1px solid var(--linha);
+      background: transparent;
+      font-weight: 650;
+      font-size: 14px;
+    }
+    #devagar[aria-pressed="true"] { background: var(--aviso); color: var(--fundo); border-color: var(--aviso); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .traco path { stroke-dashoffset: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="seletor" role="group" aria-label="Estudos">
+    <button type="button" data-estudo="traco" aria-pressed="true">Traço</button>
+    <button type="button" data-estudo="flip" aria-pressed="false">Flip</button>
+    <button type="button" data-estudo="fecha" aria-pressed="false">Fecha</button>
+  </div>
+  <p class="tese" id="tese">O traço do saldo. Sem biblioteca nova.</p>
+
+  <main>
+    <section class="estudo" id="estudo-traco">
+      <div class="saldo">
+        <span class="rotulo">Saldo</span>
+        <strong class="dinheiro">R$&nbsp;128,30</strong>
+        <svg class="traco" viewBox="0 0 220 8" aria-hidden="true">
+          <path id="traco-path" d="M2 5 C 40 2, 80 7, 120 4 S 180 2, 218 5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <button type="button" class="de-novo" id="traco-de-novo">De novo</button>
+    </section>
+
+    <section class="estudo" id="estudo-flip" hidden>
+      <header class="cabecalho">
+        <button type="button" class="voltar" id="flip-reset">Voltar</button>
+        <h1>Compra</h1>
+      </header>
+      <div class="linhas" id="linhas-flip">
+        <button type="button" class="linha" data-ordem="1" data-centavos="6280"><span class="caixa" aria-hidden="true"></span><span class="nome">Arroz<small>1 kg</small></span><span class="preco">R$ 62,80</span></button>
+        <button type="button" class="linha" data-ordem="2" data-centavos="890"><span class="caixa" aria-hidden="true"></span><span class="nome">Banana<small>prata</small></span><span class="preco">R$ 8,90</span></button>
+        <button type="button" class="linha" data-ordem="3" data-centavos="590"><span class="caixa" aria-hidden="true"></span><span class="nome">Leite<small>1 L</small></span><span class="preco">R$ 5,90</span></button>
+        <button type="button" class="linha" data-ordem="4" data-centavos="1820"><span class="caixa" aria-hidden="true"></span><span class="nome">Café<small>500 g</small></span><span class="preco">R$ 18,20</span></button>
+        <button type="button" class="linha" data-ordem="5" data-centavos="1240"><span class="caixa" aria-hidden="true"></span><span class="nome">Ovos<small>12</small></span><span class="preco">R$ 12,40</span></button>
+      </div>
+      <div class="total-compra">
+        <span class="rotulo">No carrinho</span>
+        <strong class="dinheiro" id="carrinho">R$&nbsp;0,00</strong>
+      </div>
+    </section>
+
+    <section class="estudo" id="estudo-fecha" hidden>
+      <header class="cabecalho">
+        <button type="button" class="voltar" id="fecha-reset">Voltar</button>
+        <h1 id="titulo-fecha">Compra</h1>
+        <button type="button" class="fechar" id="fechar-estudo">Fechar</button>
+      </header>
+      <div class="linhas" id="linhas-fecha">
+        <div class="linha"><span class="nome">Arroz<small>1 kg</small></span><span class="preco">R$ 62,80</span><span class="risco" aria-hidden="true"></span></div>
+        <div class="linha"><span class="nome">Banana<small>prata</small></span><span class="preco">R$ 8,90</span><span class="risco" aria-hidden="true"></span></div>
+        <div class="linha"><span class="nome">Leite<small>1 L</small></span><span class="preco">R$ 5,90</span><span class="risco" aria-hidden="true"></span></div>
+        <div class="linha"><span class="nome">Café<small>500 g</small></span><span class="preco">R$ 18,20</span><span class="risco" aria-hidden="true"></span></div>
+      </div>
+      <div class="total-compra">
+        <span class="rotulo">Total da lista</span>
+        <strong class="dinheiro">R$&nbsp;95,80</strong>
+      </div>
+      <button type="button" class="confirmar" id="confirmar-fecha" hidden disabled>Confirmar</button>
+    </section>
+  </main>
+
+  <div class="base">
+    <p id="medida">GSAP 3.13.0 local: núcleo 28,3 KB gzip, Flip 9,6 KB gzip. Não está no app.</p>
+    <button type="button" id="devagar" aria-pressed="false">Devagar</button>
+  </div>
+
+  <script src="gsap.min.js"></script>
+  <script src="Flip.min.js"></script>
+  <script>
+    gsap.registerPlugin(Flip);
+
+    const tese = document.getElementById("tese");
+    const medida = document.getElementById("medida");
+    const devagarBtn = document.getElementById("devagar");
+    const brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+    let estudo = "traco";
+    let centavosVisiveis = 0;
+    let tlFecha = null;
+
+    const teses = {
+      traco: "O traço do saldo. Sem biblioteca nova.",
+      flip: "Marque um item. Ele desce, o total conta.",
+      fecha: "Feche. O Confirmar espera a sequência."
+    };
+
+    function reduzido() {
+      return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    }
+    function dur(ms) {
+      if (reduzido()) return 0;
+      return (devagarBtn.getAttribute("aria-pressed") === "true" ? ms * 2.4 : ms) / 1000;
+    }
+    function formatar(centavos) {
+      return brl.format(centavos / 100).replace(" ", "\u00a0");
+    }
+    function matar() {
+      if (tlFecha) { tlFecha.kill(); tlFecha = null; }
+      gsap.killTweensOf("*");
+      Flip.killFlipsOf("*");
+    }
+
+    function desenharTraco() {
+      const path = document.getElementById("traco-path");
+      const comprimento = path.getTotalLength();
+      path.style.strokeDasharray = String(comprimento);
+      const t0 = performance.now();
+      if (dur(700) === 0) {
+        path.style.strokeDashoffset = "0";
+        medida.textContent = "Traço instantâneo. Sem GSAP.";
+        return;
+      }
+      path.style.strokeDashoffset = String(comprimento);
+      const anim = path.animate(
+        [{ strokeDashoffset: comprimento }, { strokeDashoffset: 0 }],
+        { duration: dur(700) * 1000, easing: "ease-out", fill: "forwards" }
+      );
+      anim.onfinish = () => {
+        medida.textContent = "Traço em " + Math.round(anim.currentTime) + " ms. Sem GSAP.";
+      };
+    }
+
+    function reordenar(lista) {
+      const linhas = [...lista.querySelectorAll(".linha")];
+      linhas.sort((a, b) => {
+        const am = a.classList.contains("marcado") ? 1 : 0;
+        const bm = b.classList.contains("marcado") ? 1 : 0;
+        if (am !== bm) return am - bm;
+        return Number(a.dataset.ordem) - Number(b.dataset.ordem);
+      });
+      linhas.forEach((el) => lista.appendChild(el));
+    }
+
+    function somarMarcados() {
+      return [...document.querySelectorAll("#linhas-flip .linha.marcado")]
+        .reduce((s, el) => s + Number(el.dataset.centavos), 0);
+    }
+
+    function contarCarrinho() {
+      const destino = somarMarcados();
+      const el = document.getElementById("carrinho");
+      const de = centavosVisiveis;
+      gsap.killTweensOf(el);
+      if (dur(320) === 0) {
+        centavosVisiveis = destino;
+        el.textContent = formatar(destino);
+        return;
+      }
+      const o = { v: de };
+      gsap.to(o, {
+        v: destino,
+        duration: dur(320),
+        ease: "power2.out",
+        snap: { v: 1 },
+        overwrite: true,
+        onUpdate: () => { el.textContent = formatar(o.v); },
+        onComplete: () => { centavosVisiveis = destino; el.textContent = formatar(destino); }
+      });
+    }
+
+    function marcar(botao) {
+      const lista = document.getElementById("linhas-flip");
+      const linhas = lista.querySelectorAll(".linha");
+      Flip.killFlipsOf(linhas);
+      const state = Flip.getState(linhas);
+      const ligado = !botao.classList.contains("marcado");
+      botao.classList.toggle("marcado", ligado);
+      botao.setAttribute("aria-pressed", ligado ? "true" : "false");
+      reordenar(lista);
+      const t0 = performance.now();
+      contarCarrinho();
+      if (dur(380) === 0) {
+        medida.textContent = "Item foi sem animação.";
+        return;
+      }
+      Flip.from(state, {
+        duration: dur(380),
+        ease: "power2.inOut",
+        absolute: true,
+        onComplete: function () {
+          medida.textContent = "A linha chegou em " + Math.round(this.time() * 1000) + " ms. O Motion também anima layout.";
+        }
+      });
+    }
+
+    function resetFlip() {
+      matar();
+      document.querySelectorAll("#linhas-flip .linha").forEach((el) => {
+        el.classList.remove("marcado");
+        el.setAttribute("aria-pressed", "false");
+      });
+      reordenar(document.getElementById("linhas-flip"));
+      centavosVisiveis = 0;
+      document.getElementById("carrinho").textContent = formatar(0);
+      medida.textContent = "Toque numa linha. O marcado desce.";
+    }
+
+    function resetFecha() {
+      matar();
+      const titulo = document.getElementById("titulo-fecha");
+      titulo.textContent = "Compra";
+      gsap.set(titulo, { opacity: 1 });
+      gsap.set("#estudo-fecha .risco", { scaleX: 0 });
+      const confirmar = document.getElementById("confirmar-fecha");
+      confirmar.hidden = true;
+      confirmar.disabled = true;
+      gsap.set(confirmar, { clearProps: "all" });
+      document.getElementById("fechar-estudo").disabled = false;
+      medida.textContent = "O total já está na tela. A sequência só atrasa o Confirmar.";
+    }
+
+    function fechar() {
+      const titulo = document.getElementById("titulo-fecha");
+      const confirmar = document.getElementById("confirmar-fecha");
+      const riscos = document.querySelectorAll("#estudo-fecha .risco");
+      document.getElementById("fechar-estudo").disabled = true;
+      confirmar.hidden = false;
+      confirmar.disabled = true;
+      gsap.set(confirmar, { opacity: 0, y: 12 });
+      const t0 = performance.now();
+      if (dur(600) === 0) {
+        titulo.textContent = "Fechar?";
+        gsap.set(riscos, { scaleX: 1 });
+        gsap.set(confirmar, { opacity: 1, y: 0 });
+        confirmar.disabled = false;
+        medida.textContent = "Confirmar liberou em 0 ms.";
+        return;
+      }
+      tlFecha = gsap.timeline({
+        onComplete: function () {
+          confirmar.disabled = false;
+          medida.textContent = "Confirmar liberou em " + Math.round(this.time() * 1000) + " ms de movimento.";
+        }
+      });
+      tlFecha
+        .to(titulo, { opacity: 0, duration: dur(120), ease: "power1.out" })
+        .call(() => { titulo.textContent = "Fechar?"; })
+        .to(titulo, { opacity: 1, duration: dur(140), ease: "power1.out" })
+        .to(riscos, { scaleX: 1, duration: dur(200), stagger: dur(45), ease: "power2.out" }, 0.06)
+        .to(confirmar, { opacity: 1, y: 0, duration: dur(220), ease: "power2.out" }, 0.28);
+    }
+
+    function mostrar(nome) {
+      matar();
+      estudo = nome;
+      document.querySelectorAll(".seletor button").forEach((b) => {
+        b.setAttribute("aria-pressed", b.dataset.estudo === nome ? "true" : "false");
+      });
+      document.querySelectorAll(".estudo").forEach((s) => {
+        s.hidden = s.id !== "estudo-" + nome;
+      });
+      tese.textContent = teses[nome];
+      if (nome === "traco") desenharTraco();
+      if (nome === "flip") resetFlip();
+      if (nome === "fecha") resetFecha();
+    }
+
+    document.querySelector(".seletor").addEventListener("click", (ev) => {
+      const botao = ev.target.closest("button");
+      if (!botao) return;
+      mostrar(botao.dataset.estudo);
+    });
+    document.getElementById("traco-de-novo").addEventListener("click", desenharTraco);
+    document.getElementById("linhas-flip").addEventListener("click", (ev) => {
+      const linha = ev.target.closest(".linha");
+      if (linha) marcar(linha);
+    });
+    document.getElementById("flip-reset").addEventListener("click", resetFlip);
+    document.getElementById("fecha-reset").addEventListener("click", resetFecha);
+    document.getElementById("fechar-estudo").addEventListener("click", fechar);
+    document.getElementById("confirmar-fecha").addEventListener("click", () => {
+      medida.textContent = "Confirmar gravaria e voltaria ao início. Nada foi gravado.";
+    });
+    devagarBtn.addEventListener("click", () => {
+      const ligado = devagarBtn.getAttribute("aria-pressed") !== "true";
+      devagarBtn.setAttribute("aria-pressed", ligado ? "true" : "false");
+    });
+
+    desenharTraco();
+  </script>
+</body>
+</html>
