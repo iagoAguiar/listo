@@ -14,8 +14,8 @@
 ## Pendências
 1. Iago julgar a sobra e o Voltar no link.
 2. Escolher o fluxo de fechar a lista: Hoje, Barra, Número ou Toques. Protótipo no ar.
-2. Título à direita nas telas de consulta, ajuste no detalhe, data e alvos.
-3. A galeria `/propostas` foi junto no site público. Não pediu para tirar.
+3. Título à direita nas telas de consulta, ajuste no detalhe, data e alvos.
+4. A galeria `/propostas` foi junto no site público. Não pediu para tirar.
 
 ## Próximo
 Sem novo push em `main` sem fala.
