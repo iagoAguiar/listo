@@ -433,6 +433,7 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 .item-corpo .nome { display: block; overflow-wrap: break-word; }
 
 .item.item-compra {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   grid-template-areas: none;
@@ -459,6 +460,34 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 }
 
 .item-compra.marcado { background: var(--ok-fundo); border-color: var(--linha); }
+.risco {
+  position: absolute;
+  left: 44px;
+  right: 16px;
+  top: 24px;
+  height: 1.5px;
+  background: var(--margem);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+.fecha-sequencia .risco { animation: risco-fecha 200ms ease-out forwards; }
+.fecha-sequencia .linha-flip:nth-child(2) .risco { animation-delay: 45ms; }
+.fecha-sequencia .linha-flip:nth-child(3) .risco { animation-delay: 90ms; }
+.fecha-sequencia .linha-flip:nth-child(4) .risco { animation-delay: 135ms; }
+.fecha-sequencia .linha-flip:nth-child(5) .risco { animation-delay: 180ms; }
+.fecha-sequencia .linha-flip:nth-child(6) .risco { animation-delay: 225ms; }
+@keyframes risco-fecha { to { transform: scaleX(1); } }
+.confirma-sobe:disabled { opacity: 0.35; }
+.confirma-sobe:not(:disabled) { animation: confirma-sobe 220ms ease-out; }
+@keyframes confirma-sobe {
+  from { transform: translateY(12px); }
+  to { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fecha-sequencia .risco { animation: none; transform: scaleX(1); }
+  .confirma-sobe:not(:disabled) { animation: none; }
+}
 .riscado { text-decoration: line-through; color: var(--suave); }
 
 .linha-edicao { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

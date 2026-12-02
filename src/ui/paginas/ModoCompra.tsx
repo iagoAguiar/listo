@@ -66,8 +66,11 @@ export default function ModoCompra() {
   const [saindo, setSaindo] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
+  const [podeConfirmar, setPodeConfirmar] = useState(false);
   const reduz = useReducedMotion();
   const anima = !reduz && import.meta.env.MODE !== "test";
+  if (!fechando && podeConfirmar) setPodeConfirmar(false);
+  if (!anima && fechando && !podeConfirmar) setPodeConfirmar(true);
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
@@ -116,6 +119,19 @@ export default function ModoCompra() {
   useEffect(() => {
     if (folhaAberta) campoNome.current?.focus();
   }, [folhaAberta]);
+
+  useEffect(() => {
+    if (!fechando) {
+      setPodeConfirmar(false);
+      return;
+    }
+    if (!anima) {
+      setPodeConfirmar(true);
+      return;
+    }
+    const espera = window.setTimeout(() => setPodeConfirmar(true), 500);
+    return () => window.clearTimeout(espera);
+  }, [anima, fechando]);
 
   useEffect(() => {
     if (!folhaAberta) return undefined;
@@ -452,7 +468,7 @@ export default function ModoCompra() {
         </div>
       </section>
 
-      <ul className="lista-limpa">
+      <ul className={fechando ? "lista-limpa fecha-sequencia" : "lista-limpa"}>
         {ordenados.map((item) => {
           return (
             <motion.li
@@ -481,6 +497,7 @@ export default function ModoCompra() {
                   )}
                 </strong>
               </label>
+              {fechando ? <span className="risco" aria-hidden="true" /> : null}
 
               <button
                 type="button"
@@ -553,7 +570,7 @@ export default function ModoCompra() {
                 Excluir não marcados
               </button>
             ) : null}
-            <button type="button" className="botao" onClick={() => void confirmarFechar()}>
+            <button type="button" className="botao confirma-sobe" disabled={!podeConfirmar} onClick={() => void confirmarFechar()}>
               Confirmar
             </button>
           </>
