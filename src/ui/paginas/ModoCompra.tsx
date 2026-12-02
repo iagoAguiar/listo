@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { motion, useReducedMotion } from "motion/react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { ItemRegistro, ListaRegistro } from "../../dados/db";
 import type { SugestaoProduto } from "../../dados/repositorio";
@@ -7,6 +8,37 @@ import { tetoEfetivo, totalCarrinhoCentavos, totalEstimadoCentavos } from "../..
 import { useRepositorio } from "../Provedor";
 import { formatarQuantidade, mascararDinheiro, mensagemDeErro, slug } from "../formato";
 import Voltar from "../Voltar";
+
+function ValorContado({ centavos, anima }: { centavos: number; anima: boolean }) {
+  const mostrado = useRef(centavos);
+  const [texto, setTexto] = useState(formatarBRL(centavos));
+  const [visto, setVisto] = useState(centavos);
+
+  if (!anima && visto !== centavos) {
+    mostrado.current = centavos;
+    setVisto(centavos);
+    setTexto(formatarBRL(centavos));
+  }
+
+  useEffect(() => {
+    if (!anima) return;
+    const de = mostrado.current;
+    if (de === centavos) return;
+    const inicio = performance.now();
+    let quadro = 0;
+    const passo = (agora: number) => {
+      const t = Math.min(1, (agora - inicio) / 320);
+      const valor = Math.round(de + (centavos - de) * (1 - (1 - t) ** 2));
+      mostrado.current = valor;
+      setTexto(formatarBRL(valor));
+      if (t < 1) quadro = requestAnimationFrame(passo);
+    };
+    quadro = requestAnimationFrame(passo);
+    return () => cancelAnimationFrame(quadro);
+  }, [anima, centavos]);
+
+  return texto;
+}
 
 export default function ModoCompra() {
   const { id = "" } = useParams();
@@ -34,6 +66,8 @@ export default function ModoCompra() {
   const [saindo, setSaindo] = useState(false);
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
+  const reduz = useReducedMotion();
+  const anima = !reduz && import.meta.env.MODE !== "test";
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
@@ -413,7 +447,7 @@ export default function ModoCompra() {
         <div>
           <span className="rotulo">Total no carrinho</span>
           <strong className="valor" data-testid="no-carrinho">
-            {formatarBRL(noCarrinho)}
+            <ValorContado centavos={noCarrinho} anima={anima} />
           </strong>
         </div>
       </section>
@@ -421,9 +455,11 @@ export default function ModoCompra() {
       <ul className="lista-limpa">
         {ordenados.map((item) => {
           return (
-            <li
+            <motion.li
               key={item.id}
-              className={item.adquirido ? "item item-compra marcado" : "item item-compra"}
+              layout={anima}
+              transition={{ layout: { duration: 0.38, ease: [0.42, 0, 0.58, 1] } }}
+              className={item.adquirido ? "item item-compra marcado linha-flip" : "item item-compra linha-flip"}
               data-testid={`linha-item-${slug(item.nome)}`}
             >
               <label className="linha-principal">
@@ -494,7 +530,7 @@ export default function ModoCompra() {
                   </button>
                 </form>
               ) : null}
-            </li>
+            </motion.li>
           );
         })}
       </ul>
