@@ -5,6 +5,9 @@ import { repositorio } from "./dados/instancia";
 import App from "./ui/App";
 import { ProvedorRepositorio } from "./ui/Provedor";
 import "./ui/estilos.css";
+import "@fontsource/instrument-sans/400.css";
+import "@fontsource/instrument-sans/600.css";
+import "@fontsource/instrument-serif/400.css";
 
 const raiz = document.getElementById("root");
 if (!raiz) throw new Error("elemento #root não encontrado");

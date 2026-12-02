@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { motion, useReducedMotion } from "motion/react";
 import type { ListaRegistro } from "../../dados/db";
 import { paraCentavos } from "../../dominio/dinheiro";
 import { useRepositorio } from "../Provedor";
@@ -23,6 +24,24 @@ function rotuloMes(mes: string): string {
     year: "numeric",
   });
   return texto.charAt(0).toLocaleUpperCase("pt-BR") + texto.slice(1);
+}
+
+function Traco() {
+  const reduz = useReducedMotion();
+  return (
+    <svg className="soma-traco" viewBox="0 0 220 8" aria-hidden="true">
+      <motion.path
+        d="M2 5 C 40 2, 80 7, 120 4 S 180 2, 218 5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        initial={reduz ? false : { pathLength: 0 }}
+        animate={{ pathLength: 1 }}
+        transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+      />
+    </svg>
+  );
 }
 
 export default function Inicio() {
@@ -109,8 +128,7 @@ export default function Inicio() {
             />
           </div>
 
-          <section className="cartao destaque">
-            <span className="rotulo">Saldo do mês</span>
+          <div className="soma">
             {saldo == null ? (
               <strong className="dinheiro-grande" data-testid="inicio-sem-limite">
                 sem limite
@@ -123,13 +141,14 @@ export default function Inicio() {
                 {formatarBRL(saldo)}
               </strong>
             )}
+            <Traco />
+          </div>
             <p className="frase-gasto">
               Gasto{" "}
               <strong data-testid="total-do-mes">
                 <span data-testid="inicio-gasto">{formatarBRL(gasto)}</span>
               </strong>
             </p>
-          </section>
 
           <section>
             <h2>Últimas compras</h2>

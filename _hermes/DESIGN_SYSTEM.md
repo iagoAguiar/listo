@@ -19,11 +19,8 @@ recua. Uso com uma mão, no corredor, com luz ruim e dedão.
 
 ## Duas direções
 
-1. **Recibo** (adotada): fundo verde-menta bem claro, cartões brancos sem sombra, dinheiro em
-   tamanho grande com números tabulares, verde só para "dentro do orçamento" e vermelho só para
-   "estourou". Sem gradiente, sem sombra, sem ícone decorativo.
-2. **Planilha escura** (descartada): fundo quase preto, números em âmbar, densidade alta. Leria
-   melhor à noite no mercado, mas piora a leitura sob luz forte e foge do que o Iago já validou.
+1. **Recibo** (substituída em 2026-12-01): fundo verde-menta. Era a paleta genérica de app de mercado.
+2. **Caderno** (adotada, D-016, fala "Quero a 3"): papel `#F7F1E4`, tinta `#1E2430`, margem `#B42318`, Instrument Serif no título e no saldo, Instrument Sans no resto. Traço sob o saldo com Motion.dev. Sem verde.
 
 ## Tokens
 

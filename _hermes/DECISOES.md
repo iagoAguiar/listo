@@ -138,5 +138,12 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** as telas de criar e editar ficam com nome, data e orçamento. Lista nova grava tipo `mensal`, mercado vazio e pagamento `pix`, sem mostrar. Editar não mexe nesses três. O que já estava gravado continua no aparelho.
 **Consequência:** R1–R45 do spec aprovado não foram reescritos. O oráculo não cita esses rótulos, então não foi aberto.
 
+## D-016 — A identidade é o caderno
+
+**Data:** 2026-12-01 · **Fala:** "Quero a 3"
+**Contexto:** o verde-menta era a paleta genérica de app de mercado. Cinco propostas em `/propostas`. A 3 é papel, margem vermelha e letra de livro.
+**Decisão:** o app usa papel `#F7F1E4`, tinta `#1E2430`, margem `#B42318` e Instrument Serif no título e no saldo. O traço sob o saldo é Motion.dev. O verde sai. A galeria `/propostas` continua só para comparar.
+**Consequência:** contraste medido nos pares novos, o menor é 5.84:1. O site público não muda até uma fala de publicar.
+
 
 
