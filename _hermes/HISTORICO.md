@@ -112,6 +112,7 @@ Append-only. Uma linha por evento relevante, com data.
 - Identidade: o verde-menta atual é a paleta genérica de app de mercado. Duas direções em `_hermes/prototipos/identidade/v1/`. Sem pintar o app até a escolha.
 - 2026-12-01 — Cinco propostas em `/propostas`, Motion.dev (`motion` 14.14.0). O app de verdade não mudou. Esperando o número.
 - 2026-12-01 — A-16, fala "Quero a 3". Caderno entrou no app. Testes de tela 20/20. Site público intacto.
+- 2026-12-02 — Ajustar na compra não empilha mais o nome. A linha mede 358px; "Tomate" ficou 242×23.
 
 
 

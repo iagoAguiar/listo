@@ -277,10 +277,24 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 .item-corpo { min-width: 0; }
 .item-corpo .nome { display: block; overflow-wrap: break-word; }
 
-.item.item-compra { display: grid; grid-template-columns: 1fr; grid-template-areas: none; gap: 8px; }
-.item-compra .ajustar { justify-self: start; min-height: 36px; padding: 4px 0; font-size: 13px; color: var(--suave); }
+.item.item-compra {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: none;
+  gap: 8px;
+}
+.item.item-compra > * {
+  grid-area: auto;
+  grid-column: 1;
+  min-width: 0;
+  justify-self: stretch;
+}
+.item-compra .acao-linha { justify-self: start; min-height: 48px; }
+.item-compra .linha-principal,
+.item-compra .linha-edicao,
+.item-compra .item-corpo { width: 100%; min-width: 0; }
 
-.linha-principal { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 4px 12px; min-height: 48px; cursor: pointer; }
+.linha-principal { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 4px 12px; min-height: 48px; cursor: pointer; }
 .linha-principal .valor { grid-column: 3; grid-row: 1; }
 
 .linha-principal input[type="checkbox"] {
@@ -293,7 +307,8 @@ button.discreto { border: none; background: transparent; color: var(--perigo); m
 .riscado { text-decoration: line-through; color: var(--suave); }
 
 .linha-edicao { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.linha-edicao input { min-height: 44px; font-variant-numeric: tabular-nums; padding: 8px 12px; font-size: 15px; }
+.linha-edicao input { min-height: 48px; font-variant-numeric: tabular-nums; padding: 8px 12px; font-size: 15px; }
+.item-compra .linha-edicao button { grid-area: auto; justify-self: start; min-height: 48px; }
 
 .totais { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
 .totais.duplo { grid-template-columns: 1fr 1fr; position: sticky; top: 0; z-index: 2; }
