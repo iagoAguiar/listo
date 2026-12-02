@@ -8,8 +8,8 @@
   "scope": "/listo/",
   "display": "standalone",
   "orientation": "portrait",
-  "theme_color": "#0f766e",
-  "background_color": "#f0fdfa",
+  "theme_color": "#f7f1e4",
+  "background_color": "#f7f1e4",
   "categories": [
     "shopping",
     "productivity"
