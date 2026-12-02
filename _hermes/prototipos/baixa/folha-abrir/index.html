@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Folha — como abre</title>
+  <style>
+    @font-face {
+      font-family: "Instrument Serif";
+      src: url("/node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-400-normal.woff2") format("woff2");
+      font-weight: 400;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "Instrument Sans";
+      src: url("/node_modules/@fontsource/instrument-sans/files/instrument-sans-latin-600-normal.woff2") format("woff2");
+      font-weight: 600;
+      font-display: swap;
+    }
+    :root {
+      --fundo: #f7f1e4;
+      --texto: #1e2430;
+      --suave: #3e4a5c;
+      --linha: #e4d5be;
+      --margem: #b42318;
+      --perigo: #9f1239;
+      color-scheme: light;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 16px;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 3px;
+      background: var(--margem);
+      z-index: 8;
+      pointer-events: none;
+    }
+    button, input { font: inherit; color: inherit; }
+    button { cursor: pointer; }
+    .tela {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100%;
+      padding: calc(12px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom));
+    }
+    .comparar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .comparar button {
+      min-height: 48px;
+      border: 1px solid var(--linha);
+      background: transparent;
+      border-radius: 2px;
+    }
+    .comparar button[aria-pressed="true"] {
+      background: var(--texto);
+      color: var(--fundo);
+      border-color: var(--texto);
+    }
+    .nota { margin: 0 0 20px; color: var(--suave); font-size: 14px; }
+    header.topo { display: flex; align-items: baseline; gap: 12px; margin-bottom: 8px; }
+    header.topo a { color: var(--suave); text-decoration: none; min-height: 48px; display: flex; align-items: center; }
+    h1 {
+      margin: 0;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 32px;
+      letter-spacing: -0.03em;
+    }
+    .hero { padding: 4px 0 16px; }
+    .rotulo { display: block; font-size: 13px; font-weight: 600; color: var(--suave); }
+    .hero strong {
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 48px;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+    .totais { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 0; border-top: 1px solid var(--linha); }
+    .totais strong { font-variant-numeric: tabular-nums; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 12px;
+      align-items: center;
+      min-height: 56px;
+      border-top: 1px solid var(--linha);
+    }
+    .nome { display: block; }
+    .detalhe { display: block; color: var(--suave); font-size: 14px; }
+    .rodape {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: calc(12px + env(safe-area-inset-bottom));
+      max-width: 488px;
+      margin: 0 auto;
+      z-index: 6;
+    }
+    .rodape button, .folha .botao {
+      width: 100%;
+      min-height: 52px;
+      border: 1px solid var(--texto);
+      background: var(--texto);
+      color: var(--fundo);
+      border-radius: 2px;
+      font-weight: 600;
+    }
+    .pano {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      display: flex;
+      background: color-mix(in srgb, var(--texto) 28%, transparent);
+    }
+    .pano[hidden] { display: none; }
+    .pano.atual { align-items: flex-start; justify-content: center; padding: max(16px, env(safe-area-inset-top)) 16px 16px; background: color-mix(in srgb, var(--texto) 46%, transparent); }
+    .pano.baixo { align-items: flex-end; padding: 0; }
+    .folha {
+      width: 100%;
+      max-height: 92dvh;
+      overflow: auto;
+      background: var(--fundo);
+      padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--linha);
+      border-radius: 2px 2px 0 0;
+    }
+    .pano.atual .folha {
+      width: min(100%, 420px);
+      border-radius: 16px;
+      border-top: 0;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+    .folha h2 {
+      margin: 0 0 12px;
+      font-family: "Instrument Serif", Georgia, serif;
+      font-weight: 400;
+      font-size: 28px;
+    }
+    .saldo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background: #efe6d4;
+      border-radius: 2px;
+    }
+    .pano.atual .saldo { border-radius: 12px; }
+    .saldo strong { font-family: "Instrument Serif", Georgia, serif; font-size: 28px; font-weight: 400; }
+    .chips { display: flex; gap: 8px; overflow-x: auto; margin: 0 0 8px; }
+    .chips button {
+      flex: none;
+      min-height: 48px;
+      padding: 0 14px;
+      border: 1px solid var(--linha);
+      background: var(--fundo);
+      border-radius: 2px;
+    }
+    .pano.atual .chips button { border-radius: 999px; }
+    label { display: block; margin: 8px 0 4px; font-size: 13px; font-weight: 600; }
+    input {
+      width: 100%;
+      min-height: 48px;
+      padding: 12px 14px;
+      border: 1px solid var(--linha);
+      border-radius: 2px;
+      background: var(--fundo);
+      font-size: 16px;
+    }
+    .grade { display: grid; grid-template-columns: 1.2fr 1fr; gap: 8px; }
+    .passo { display: grid; grid-template-columns: 48px 1fr 48px; gap: 8px; }
+    .passo button { min-height: 48px; border: 1px solid var(--linha); background: var(--fundo); border-radius: 2px; }
+    .erro { color: var(--perigo); min-height: 24px; margin: 8px 0 0; }
+    .folha .botao { margin-top: 12px; }
+    .pronto {
+      width: 100%;
+      min-height: 48px;
+      margin-top: 4px;
+      border: 0;
+      background: transparent;
+      color: var(--suave);
+      font-weight: 600;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .folha, .pano { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="tela">
+    <div class="comparar" role="group" aria-label="Jeito de abrir">
+      <button type="button" id="modo-atual" aria-pressed="false">Como está</button>
+      <button type="button" id="modo-baixo" aria-pressed="true">De baixo</button>
+    </div>
+    <p class="nota">Toque em Adicionar. A diferença é só o movimento da folha.</p>
+    <header class="topo">
+      <a href="#voltar">Voltar</a>
+      <h1>Feira</h1>
+    </header>
+    <section class="hero">
+      <span class="rotulo">ainda cabe</span>
+      <strong>R$ 75,50</strong>
+    </section>
+    <section class="totais">
+      <div><span class="rotulo">Total estimado</span><strong>R$ 4,50</strong></div>
+      <div><span class="rotulo">Total no carrinho</span><strong>R$ 4,50</strong></div>
+    </section>
+    <ul>
+      <li><span>☑</span><span><span class="nome">Tomate</span><span class="detalhe">1 × R$ 4,50</span></span><strong>R$ 4,50</strong></li>
+    </ul>
+  </main>
+  <div class="rodape">
+    <button type="button" id="abrir">Adicionar</button>
+  </div>
+  <div class="pano baixo" id="pano" hidden>
+    <form class="folha" id="folha" role="dialog" aria-modal="true" aria-labelledby="titulo-folha">
+      <h2 id="titulo-folha">Adicionar item</h2>
+      <p class="saldo"><span>ainda cabe</span><strong>R$ 75,50</strong></p>
+      <div class="chips">
+        <button type="button" data-nome="Arroz" data-preco="12,50">Arroz · R$ 12,50</button>
+        <button type="button" data-nome="Feijão" data-preco="8,90">Feijão · R$ 8,90</button>
+      </div>
+      <label for="nome">Nome</label>
+      <input id="nome" autocomplete="off" enterkeyhint="next">
+      <div class="grade">
+        <div>
+          <label for="qtd">Quantidade</label>
+          <div class="passo">
+            <button type="button" id="menos" aria-label="Diminuir quantidade">−</button>
+            <input id="qtd" inputmode="decimal" value="1">
+            <button type="button" id="mais" aria-label="Aumentar quantidade">+</button>
+          </div>
+        </div>
+        <div>
+          <label for="preco">Preço unitário</label>
+          <input id="preco" inputmode="numeric" placeholder="0,00">
+        </div>
+      </div>
+      <p class="erro" id="erro" role="alert"></p>
+      <button class="botao" type="submit">Adicionar</button>
+      <button class="pronto" type="button" id="fechar">Pronto</button>
+    </form>
+  </div>
+  <script>
+    const pano = document.getElementById("pano");
+    const folha = document.getElementById("folha");
+    const nome = document.getElementById("nome");
+    const erro = document.getElementById("erro");
+    const reduz = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let modo = "baixo";
+
+    function aplicarModo() {
+      pano.classList.toggle("atual", modo === "atual");
+      pano.classList.toggle("baixo", modo === "baixo");
+      document.getElementById("modo-atual").setAttribute("aria-pressed", String(modo === "atual"));
+      document.getElementById("modo-baixo").setAttribute("aria-pressed", String(modo === "baixo"));
+    }
+
+    function abrir() {
+      erro.textContent = "";
+      pano.hidden = false;
+      aplicarModo();
+      if (reduz || modo === "atual") {
+        folha.style.transform = "none";
+        pano.style.opacity = "1";
+        return;
+      }
+      folha.animate(
+        [{ transform: "translateY(100%)" }, { transform: "translateY(0)" }],
+        { duration: 420, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "both" },
+      );
+      pano.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: 220, easing: "ease-out", fill: "forwards" },
+      );
+    }
+
+    function fechar() {
+      if (pano.hidden) return;
+      const acabar = () => { pano.hidden = true; folha.style.transform = ""; };
+      if (reduz || modo === "atual") {
+        acabar();
+        return;
+      }
+      const anim = folha.animate(
+        [{ transform: "translateY(0)" }, { transform: "translateY(100%)" }],
+        { duration: 280, easing: "cubic-bezier(0.4, 0, 1, 1)", fill: "forwards" },
+      );
+      anim.onfinish = acabar;
+    }
+
+    document.getElementById("abrir").addEventListener("click", abrir);
+    document.getElementById("fechar").addEventListener("click", fechar);
+    pano.addEventListener("click", (evento) => { if (evento.target === pano) fechar(); });
+    folha.addEventListener("click", (evento) => evento.stopPropagation());
+    document.getElementById("modo-atual").addEventListener("click", () => { modo = "atual"; if (!pano.hidden) fechar(); aplicarModo(); });
+    document.getElementById("modo-baixo").addEventListener("click", () => { modo = "baixo"; if (!pano.hidden) fechar(); aplicarModo(); });
+    document.querySelectorAll(".chips button").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        nome.value = chip.dataset.nome;
+        document.getElementById("preco").value = chip.dataset.preco;
+        erro.textContent = "";
+      });
+    });
+    document.getElementById("menos").addEventListener("click", () => {
+      const n = Math.max(1, (parseInt(document.getElementById("qtd").value, 10) || 1) - 1);
+      document.getElementById("qtd").value = String(n);
+    });
+    document.getElementById("mais").addEventListener("click", () => {
+      const n = (parseInt(document.getElementById("qtd").value, 10) || 1) + 1;
+      document.getElementById("qtd").value = String(n);
+    });
+    folha.addEventListener("submit", (evento) => {
+      evento.preventDefault();
+      if (!nome.value.trim()) {
+        erro.textContent = "Diga o nome.";
+        nome.focus();
+        return;
+      }
+      fechar();
+      nome.value = "";
+      document.getElementById("preco").value = "";
+    });
+  </script>
+</body>
+</html>
