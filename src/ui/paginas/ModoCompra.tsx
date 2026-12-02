@@ -3,7 +3,7 @@ import { Link, useParams } from "react-router-dom";
 import type { ItemRegistro, ListaRegistro } from "../../dados/db";
 import type { SugestaoProduto } from "../../dados/repositorio";
 import { formatarBRL, paraCentavos, paraMilesimos, parcialCentavos } from "../../dominio/dinheiro";
-import { totalCarrinhoCentavos, totalEstimadoCentavos } from "../../dominio/lista";
+import { tetoEfetivo, totalCarrinhoCentavos, totalEstimadoCentavos } from "../../dominio/lista";
 import { useRepositorio } from "../Provedor";
 import { formatarQuantidade, mascararDinheiro, mensagemDeErro, slug } from "../formato";
 
@@ -17,6 +17,7 @@ export default function ModoCompra() {
   const iniciou = useRef(false);
 
   const [lista, setLista] = useState<ListaRegistro | null>(null);
+  const [tetoMes, setTetoMes] = useState<number | null>(null);
   const [itens, setItens] = useState<ItemRegistro[]>([]);
   const [erro, setErro] = useState("");
   const [sugestoes, setSugestoes] = useState<SugestaoProduto[]>([]);
@@ -32,6 +33,10 @@ export default function ModoCompra() {
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
+    const teto = registro && registro.orcamento_centavos <= 0
+      ? await repo.obterOrcamentoDoMes(registro.data.slice(0, 7))
+      : null;
+    setTetoMes(teto);
     setLista(registro ?? null);
     setItens(listaDeItens);
   }
@@ -199,7 +204,8 @@ export default function ModoCompra() {
     await recarregar();
   }
 
-  const aindaCabe = lista.orcamento_centavos - noCarrinho;
+  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes);
+  const aindaCabe = teto == null ? null : teto - noCarrinho;
 
   function fecharFolha() {
     if (import.meta.env.MODE === "test" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -218,12 +224,14 @@ export default function ModoCompra() {
       </header>
 
       <section className="hero-saldo" data-testid="ainda-cabe">
-        <span className="rotulo">{aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
+        <span className="rotulo">
+          {aindaCabe == null ? "sem limite" : aindaCabe < 0 ? "estourou" : "ainda cabe"}
+        </span>
         <strong
-          className={aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}
+          className={aindaCabe != null && aindaCabe < 0 ? "dinheiro-grande negativo" : "dinheiro-grande"}
           data-testid="orcamento"
         >
-          {formatarBRL(aindaCabe)}
+          {aindaCabe == null ? "sem limite" : formatarBRL(aindaCabe)}
         </strong>
       </section>
 
@@ -247,9 +255,9 @@ export default function ModoCompra() {
         data-testid="compra-compositor"
       >
         <h2 id="titulo-adicionar">Adicionar item</h2>
-        <p className={aindaCabe < 0 ? "saldo-modal estourou" : "saldo-modal"}>
-          <span>{aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
-          <strong>{formatarBRL(aindaCabe)}</strong>
+        <p className={aindaCabe != null && aindaCabe < 0 ? "saldo-modal estourou" : "saldo-modal"}>
+          <span>{aindaCabe == null ? "sem limite" : aindaCabe < 0 ? "estourou" : "ainda cabe"}</span>
+          <strong>{aindaCabe == null ? "sem limite" : formatarBRL(aindaCabe)}</strong>
         </p>
         <div className="chips">
           {(novoNome.trim().length >= 2 ? sugestoes : chips).map((opcao) => (

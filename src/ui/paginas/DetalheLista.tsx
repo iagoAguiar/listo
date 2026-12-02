@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import type { ItemRegistro, ListaRegistro } from "../../dados/db";
 import type { SugestaoProduto } from "../../dados/repositorio";
 import { formatarBRL, paraCentavos, paraMilesimos, parcialCentavos } from "../../dominio/dinheiro";
-import { saldoCentavos, totalEstimadoCentavos } from "../../dominio/lista";
+import { saldoCentavos, tetoEfetivo, totalEstimadoCentavos } from "../../dominio/lista";
 import { useRepositorio } from "../Provedor";
 import { formatarQuantidade, mascararDinheiro, mensagemDeErro } from "../formato";
 
@@ -13,6 +13,7 @@ export default function DetalheLista() {
   const navegar = useNavigate();
 
   const [lista, setLista] = useState<ListaRegistro | null>(null);
+  const [tetoMes, setTetoMes] = useState<number | null>(null);
   const [itens, setItens] = useState<ItemRegistro[]>([]);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
   const [erro, setErro] = useState("");
@@ -26,6 +27,10 @@ export default function DetalheLista() {
 
   async function recarregar() {
     const [registro, listaDeItens] = await Promise.all([repo.obterLista(id), repo.listarItens(id)]);
+    const teto = registro && registro.orcamento_centavos <= 0
+      ? await repo.obterOrcamentoDoMes(registro.data.slice(0, 7))
+      : null;
+    setTetoMes(teto);
     setLista(registro ?? null);
     setItens(listaDeItens);
   }
@@ -67,7 +72,8 @@ export default function DetalheLista() {
     adquirido: item.adquirido,
   }));
   const total = totalEstimadoCentavos(dominio);
-  const saldo = saldoCentavos(lista.orcamento_centavos, total);
+  const teto = tetoEfetivo(lista.orcamento_centavos, tetoMes);
+  const saldo = teto == null ? null : saldoCentavos(teto, total);
 
   async function adicionar(evento: FormEvent) {
     evento.preventDefault();
@@ -184,22 +190,25 @@ export default function DetalheLista() {
           </strong>
         </div>
         <div>
-          <span className="rotulo">Orçamento</span>
+          <span className="rotulo">
+            {lista.orcamento_centavos > 0 || teto == null ? "Orçamento" : "Orçamento do mês"}
+          </span>
           <strong className="valor" data-testid="orcamento">
-            {formatarBRL(lista.orcamento_centavos)}
+            {teto == null ? "sem limite" : formatarBRL(teto)}
           </strong>
         </div>
         <div>
           <span className="rotulo">Saldo</span>
-          <strong className={saldo < 0 ? "valor negativo" : "valor"} data-testid="saldo">
-            {formatarBRL(saldo)}
+          <strong className={saldo != null && saldo < 0 ? "valor negativo" : "valor"} data-testid="saldo">
+            {saldo == null ? "sem limite" : formatarBRL(saldo)}
           </strong>
         </div>
       </section>
 
       <p className="detalhe">
-        {formatarBRL(Math.abs(saldo))} {saldo < 0 ? "acima do orçamento" : "abaixo do orçamento"} ·{" "}
-        {lista.data}
+        {saldo == null
+          ? `Sem limite · ${lista.data}`
+          : `${formatarBRL(Math.abs(saldo))} ${saldo < 0 ? "acima do orçamento" : "abaixo do orçamento"} · ${lista.data}`}
       </p>
 
       {erro ? (

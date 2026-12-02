@@ -35,7 +35,7 @@ export const FORMAS_PAGAMENTO: readonly FormaPagamento[] = [
   "vale",
 ];
 
-/** R4 + R42: nome de 1 a 60 caracteres e orçamento inteiro maior que zero. */
+/** R4 + R81: nome de 1 a 60. Orçamento zero usa o teto do mês. Negativo não. */
 export function validarLista(dados: DadosNovaLista): ResultadoValidacao {
   const erros: string[] = [];
   const nome = (dados.nome ?? "").trim();
@@ -43,7 +43,7 @@ export function validarLista(dados: DadosNovaLista): ResultadoValidacao {
   if (!nome) erros.push("nome é obrigatório");
   else if (nome.length > 60) erros.push("nome deve ter no máximo 60 caracteres");
 
-  if (!Number.isInteger(dados.orcamentoCentavos) || dados.orcamentoCentavos <= 0) {
+  if (!Number.isInteger(dados.orcamentoCentavos) || dados.orcamentoCentavos < 0) {
     erros.push("orçamento deve ser maior que zero");
   }
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dados.data ?? "")) erros.push("data inválida");
@@ -66,6 +66,12 @@ export function totalEstimadoCentavos(itens: ItemDaLista[]): Centavos {
 /** R17: orçamento - total. Positivo = abaixo do orçamento, negativo = acima. */
 export function saldoCentavos(orcamentoCentavos: Centavos, totalCentavos: Centavos): Centavos {
   return orcamentoCentavos - totalCentavos;
+}
+
+/** R83: zero na lista significa o teto do mês. null = mês sem teto. */
+export function tetoEfetivo(orcamentoLista: Centavos, tetoMes: Centavos | null): Centavos | null {
+  if (orcamentoLista > 0) return orcamentoLista;
+  return tetoMes;
 }
 
 /** R18: soma dos parciais apenas dos itens marcados. Informativo (D-005). */

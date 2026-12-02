@@ -119,6 +119,8 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — Protótipo do movimento da folha em `_hermes/prototipos/baixa/folha-abrir/`. Sobe de baixo, papel, raio 2, sem sombra. Link :8448. App não mudou.
 - 2026-12-02 — A-18, fala "Quero de baixo". R80 no app. Folha medida: raio 2, sombra none, base em y=418. Compra 25/25. `main` não.
 - 2026-12-02 — Fala "Aprovado, pode subir". `main` `b514fb8` no remoto. `gh-pages` `7305796`. Pages `built`. HTML público aponta `index-Dnpk8sXX.js` e `index-B2SaShN9.css`, ambos HTTP 200. O CSS público tem `folha-sobe` e raio `2px 2px 0 0`.
+- 2026-12-02 — A-19, fala do toggle. Spec v9 (R81–R85). Lista zerada usa o teto do mês da data, não o saldo. Mês sem teto: "sem limite". Unlock só em `lista.test.ts` e `persistencia.test.ts`, saiu antes do commit de código. Suíte 118/119; CA-R31 continua. `main` não.
+
 
 
 

@@ -180,6 +180,58 @@ a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px;
   color: var(--suave);
 }
 
+.rotulo-campo {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.obrigatorio {
+  color: var(--margem);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.origem-teto {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.origem-teto legend {
+  grid-column: 1 / -1;
+  padding: 0;
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--suave);
+}
+
+.origem-teto label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 8px;
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  background: var(--superficie);
+  color: var(--texto);
+  font-weight: 700;
+  text-align: center;
+}
+
+.origem-teto label:has(input:checked) {
+  background: var(--texto);
+  color: var(--fundo);
+  border-color: var(--texto);
+}
+
 input, select, button { font: inherit; color: var(--texto); }
 
 input, select {
@@ -190,6 +242,14 @@ input, select {
   min-height: 48px;
   width: 100%;
   font-size: 16px;
+}
+
+.origem-teto input {
+  width: 18px;
+  height: 18px;
+  min-height: 18px;
+  padding: 0;
+  accent-color: var(--fundo);
 }
 
 input::placeholder { color: var(--suave); }
