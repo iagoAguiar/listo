@@ -159,8 +159,8 @@ export default function Inicio() {
             ) : (
               <ul className="lista-limpa">
                 {recentes.map((lista) => (
-                  <li key={lista.id} data-testid="compra-recente" className="cartao">
-                    <span>{lista.nome}</span>
+                  <li key={lista.id} data-testid="compra-recente" className="cartao compra-recente">
+                    <span className="nome">{lista.nome}</span>
                     <span className="data">{lista.data_conclusao}</span>
                     <strong className="valor">{formatarBRL(lista.valor_final_centavos ?? 0)}</strong>
                   </li>

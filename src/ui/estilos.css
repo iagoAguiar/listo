@@ -71,12 +71,12 @@ input, textarea { caret-color: var(--margem); }
 .tela.tarefa { padding-bottom: calc(104px + var(--seguro-baixo)); }
 
 .cabecalho {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: flex-start;
-  gap: 8px;
-  margin-bottom: 16px;
+  justify-content: center;
   min-height: 48px;
+  margin-bottom: 16px;
 }
 
 .cabecalho h1 {
@@ -86,16 +86,28 @@ input, textarea { caret-color: var(--margem); }
   line-height: 1.05;
   letter-spacing: -0.03em;
   margin: 0;
+  width: 100%;
+  padding: 0 88px;
+  box-sizing: border-box;
+  text-align: center;
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
-.cabecalho .acoes { margin-left: auto; flex: 0 0 auto; }
+.cabecalho .acoes {
+  position: absolute;
+  right: 0;
+  top: 0;
+  min-height: 48px;
+  margin: 0;
+}
 
 .voltar {
-  flex: 0 0 auto;
+  position: absolute;
+  left: 0;
+  top: 0;
   min-height: 48px;
   min-width: 48px;
   padding: 0 8px 0 0;
@@ -164,6 +176,31 @@ a { color: var(--texto); text-decoration: underline; text-underline-offset: 3px;
 .cartao-link:active { background: var(--mudo); }
 .cartao-link .nome { font-weight: 650; color: var(--texto); display: block; }
 .bloco-direita { text-align: right; display: grid; gap: 4px; justify-items: end; }
+.compra-recente {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 16px;
+  row-gap: 6px;
+  align-items: center;
+  padding: 18px 0;
+}
+.compra-recente .nome {
+  font-weight: 650;
+  font-size: 16px;
+  color: var(--texto);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.compra-recente .data { grid-column: 1; }
+.compra-recente .valor {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
 .cartao.destaque { margin-bottom: 16px; }
 
 .rotulo { display: block; font-size: 13px; color: var(--suave); }
