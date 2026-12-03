@@ -59,18 +59,18 @@ describe("CA-R88 / CA-R89 / CA-R90: fechar no cabeçalho com o total da lista", 
 
     expect(await screen.findByTestId("total-da-lista")).toHaveTextContent("R$ 71,70");
     expect(screen.queryByRole("link", { name: /finalizar/i })).not.toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fechar" })).toHaveClass("fechar-lista");
+    expect(screen.getByRole("button", { name: "Finalizar" })).toHaveClass("fechar-lista");
 
-    await user.click(screen.getByRole("button", { name: "Fechar" }));
+    await user.click(screen.getByRole("button", { name: "Finalizar" }));
     expect((await repo.obterLista(lista.id))?.status).toBe("comprando");
-    expect(screen.getByRole("heading", { name: "Fechar?" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Finalizar?" })).toBeInTheDocument();
     expect(screen.getByTestId("total-da-lista")).toHaveTextContent("R$ 71,70");
 
     await user.click(screen.getByRole("button", { name: "Voltar" }));
     expect((await repo.obterLista(lista.id))?.status).toBe("comprando");
     expect(screen.getByRole("heading", { name: "Feira" })).toBeInTheDocument();
 
-    await user.click(screen.getByRole("button", { name: "Fechar" }));
+    await user.click(screen.getByRole("button", { name: "Finalizar" }));
     await user.click(screen.getByRole("button", { name: "Confirmar" }));
     await waitFor(async () => expect((await repo.obterLista(lista.id))?.status).toBe("concluida"));
     expect((await repo.obterLista(lista.id))?.valor_final_centavos).toBe(7170);

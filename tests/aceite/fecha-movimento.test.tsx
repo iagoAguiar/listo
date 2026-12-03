@@ -55,7 +55,7 @@ describe("CA-R92 / CA-R93: risco ao fechar", () => {
     await repo.iniciarCompra(lista.id);
 
     renderizar(`/listas/${lista.id}/compra`, repo);
-    await user.click(await screen.findByRole("button", { name: "Fechar" }));
+    await user.click(await screen.findByRole("button", { name: "Finalizar" }));
 
     expect(screen.getByTestId("total-da-lista")).toHaveTextContent("R$ 71,70");
     expect(document.querySelectorAll(".risco")).toHaveLength(2);
