@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { useReducedMotion } from "motion/react";
 import { useNavigate, useParams } from "react-router-dom";
 import type { ItemRegistro, ListaRegistro } from "../../dados/db";
 import type { SugestaoProduto } from "../../dados/repositorio";
@@ -67,6 +67,7 @@ export default function ModoCompra() {
   const [ajustandoId, setAjustandoId] = useState<string | null>(null);
   const [removido, setRemovido] = useState<ItemRegistro | null>(null);
   const [podeConfirmar, setPodeConfirmar] = useState(false);
+  const antesDoFlip = useRef<Map<string, number> | null>(null);
   const reduz = useReducedMotion();
   const anima = !reduz && import.meta.env.MODE !== "test";
   if (!fechando && podeConfirmar) setPodeConfirmar(false);
@@ -121,10 +122,27 @@ export default function ModoCompra() {
   }, [folhaAberta]);
 
   useEffect(() => {
-    if (!fechando) {
-      setPodeConfirmar(false);
-      return;
-    }
+    const antes = antesDoFlip.current;
+    if (!antes) return;
+    const quadro = requestAnimationFrame(() => {
+      if (antesDoFlip.current !== antes) return;
+      antesDoFlip.current = null;
+      for (const el of document.querySelectorAll<HTMLElement>(".linha-flip")) {
+        const topo = antes.get(el.dataset.testid ?? "");
+        if (topo === undefined) continue;
+        const dy = topo - el.getBoundingClientRect().top;
+        if (Math.abs(dy) < 1) continue;
+        el.animate(
+          [{ transform: `translateY(${dy}px)` }, { transform: "translateY(0)" }],
+          { duration: 380, easing: "cubic-bezier(0.42, 0, 0.58, 1)" },
+        );
+      }
+    });
+    return () => cancelAnimationFrame(quadro);
+  }, [itens]);
+
+  useEffect(() => {
+    if (!fechando) return;
     if (!anima) {
       setPodeConfirmar(true);
       return;
@@ -170,6 +188,14 @@ export default function ModoCompra() {
   const noCarrinho = totalCarrinhoCentavos(dominio);
 
   async function alternar(item: ItemRegistro) {
+    if (anima) {
+      antesDoFlip.current = new Map(
+        [...document.querySelectorAll<HTMLElement>(".linha-flip")].map((el) => [
+          el.dataset.testid ?? "",
+          el.getBoundingClientRect().top,
+        ]),
+      );
+    }
     await repo.marcarAdquirido(item.id, !item.adquirido);
     await recarregar();
   }
@@ -471,10 +497,8 @@ export default function ModoCompra() {
       <ul className={fechando ? "lista-limpa fecha-sequencia" : "lista-limpa"}>
         {ordenados.map((item) => {
           return (
-            <motion.li
+            <li
               key={item.id}
-              layout={anima}
-              transition={{ layout: { duration: 0.38, ease: [0.42, 0, 0.58, 1] } }}
               className={item.adquirido ? "item item-compra marcado linha-flip" : "item item-compra linha-flip"}
               data-testid={`linha-item-${slug(item.nome)}`}
             >
@@ -547,7 +571,7 @@ export default function ModoCompra() {
                   </button>
                 </form>
               ) : null}
-            </motion.li>
+            </li>
           );
         })}
       </ul>
