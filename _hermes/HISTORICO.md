@@ -129,6 +129,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — Fala "planejar com o claude design" o GSAP. Estudo em `_hermes/prototipos/baixa/gsap/`, preview `:8448`. Sem código de produção. `main` não.
 - 2026-12-02 — Fala "Gostei deles, aprovados". Lido como os três movimentos, não a biblioteca. D-022 / A-22. Spec v12 (R91–R93). GSAP fora. Preview do app em `:8448`. `main` não.
 - 2026-12-02 — Fala "Sim, finalizar". D-023 / A-23. Spec v13 (R94). O botão do cabeçalho e o título do passo passam a Finalizar. Unlock só no nome dos oráculos de R89 e R92, saiu antes do commit de código. `fechar-cabecalho` e `fecha-movimento` verdes. `main` não.
+- 2026-12-03 — Fala "Aprovado" sobre Finalizar. REVIEW: passou, código `f3b42f7`. Preview `:8448` despublicado. `main` não.
 
 
 

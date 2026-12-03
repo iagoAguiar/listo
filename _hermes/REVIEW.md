@@ -1,3 +1,22 @@
+# Review: cabeçalho diz Finalizar (R94) · f3b42f7
+REVIEW: passou
+Data: 2026-12-03 · Fase: qa
+Validador: Iago, fala "Aprovado"
+
+## Evidência
+- Código em `f3b42f7`. Registro em `d3a5e66`. Working tree limpa, salvo `.github/` untracked.
+- `node --run test -- tests/aceite/fechar-cabecalho.test.tsx tests/aceite/fecha-movimento.test.tsx --maxWorkers=1 --fileParallelism=false` → 2 passed, 32,7 s, em `d3a5e66`.
+- Aceite na tela: o Iago abriu o preview `:8448` e aprovou. Botão medido em 69 px; o cabeçalho reserva 88 px.
+- CA-R31 continua fora desta fatia. Oráculo não foi aberto.
+
+## Achados
+1. [menor, fora desta fatia] CA-R31 continua divergente. Não bloqueia R94.
+
+## Veredito
+R94 passou. Sem `develop` (D-006). `main` não: "Aprovado" não publica o site.
+
+---
+
 # Review: fechar a edição e a folha (R76–R79) · 6525b03
 REVIEW: passou
 Data: 2026-12-02 · Fase: qa

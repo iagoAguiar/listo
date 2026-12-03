@@ -25,7 +25,7 @@
 | A-20 | Lista zerada usa a sobra do mês, e as tarefas têm Voltar | sobra atual, não o teto; Voltar à esquerda | médio | ✅ 2026-12-02, fala "deve usar os 350" e "faltando botões de voltar" |
 | A-21 | Fechar no cabeçalho, com o total da lista | cabeçalho, dois toques, soma de todos os itens | baixo | ✅ 2026-12-02, fala "o melhor é o fechar ficar no cabeçalho"; tela na fala "Aprovado" |
 | A-22 | Movimentos Traço, Flip e Fecha, sem GSAP | Motion já no app; Confirmar espera 500 ms | baixo | ✅ 2026-12-02, fala "Gostei deles, aprovados" |
-| A-23 | Cabeçalho da compra diz Finalizar | Finalizar, não Fechar | baixo | ✅ 2026-12-02, fala "Sim, finalizar" |
+| A-23 | Cabeçalho da compra diz Finalizar | Finalizar, não Fechar | baixo | ✅ 2026-12-03, fala "Sim, finalizar"; tela na fala "Aprovado" |
 
 Respostas do Iago aos 5 pontos da spec (2026-11-22): "1- Sim, mas aumente para 8s / 2- Sim. /
 3- Não, ele deve sempre contabilizar, só não contabiliza se for excluido. / 4- Sim. / 5- Sim."
