@@ -130,6 +130,7 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — Fala "Gostei deles, aprovados". Lido como os três movimentos, não a biblioteca. D-022 / A-22. Spec v12 (R91–R93). GSAP fora. Preview do app em `:8448`. `main` não.
 - 2026-12-02 — Fala "Sim, finalizar". D-023 / A-23. Spec v13 (R94). O botão do cabeçalho e o título do passo passam a Finalizar. Unlock só no nome dos oráculos de R89 e R92, saiu antes do commit de código. `fechar-cabecalho` e `fecha-movimento` verdes. `main` não.
 - 2026-12-03 — Fala "Aprovado" sobre Finalizar. REVIEW: passou, código `f3b42f7`. Preview `:8448` despublicado. `main` não.
+- 2026-12-03 — Fala "Publique a alteração no site publico". `main` `f7b909e` no remoto. `gh-pages` `683f864`. Pages `built`. HTML público aponta `index-Dt1AMScP.js` e `index-h2z3eMJS.css`, ambos HTTP 200. O JS público tem "Finalizar" e não tem "Fechar?". O CSS público tem `fechar-lista` e `linha-flip`.
 
 
 
