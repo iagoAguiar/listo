@@ -187,6 +187,14 @@ registro. Merge em `main` de release publicada continua exigindo fala do Iago.
 **Decisão:** Flip e Fecha entram na compra. O item marcado desce. Ao fechar, cada linha ganha um risco e o Confirmar espera 500 ms, salvo movimento reduzido. Sem GSAP.
 **Consequência:** spec em `_hermes/spec-v12.md` (R91–R93). O oráculo de R90 não espera. Site público não muda.
 
+## D-023 — O cabeçalho diz Finalizar
+
+**Data:** 2026-12-02 · **Fala:** "Sim, finalizar."
+**Contexto:** "Fechar" no cabeçalho parece fechar janela, não acabar a compra.
+**Decisão:** o botão visível passa a "Finalizar". O passo seguinte se chama "Finalizar?". Confirmar não muda.
+**Consequência:** spec em `_hermes/spec-v13.md` (R94). A fala reabre o nome nos oráculos de R89 e R92. Site público não muda.
+
+
 
 
 
