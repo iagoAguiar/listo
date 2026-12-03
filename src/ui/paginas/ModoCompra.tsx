@@ -326,10 +326,10 @@ export default function ModoCompra() {
         ) : (
           <Voltar fallback="/listas" />
         )}
-        <h1>{fechando ? "Fechar?" : lista.nome}</h1>
+        <h1>{fechando ? "Finalizar?" : lista.nome}</h1>
         {fechando || folhaAberta ? null : (
           <button type="button" className="fechar-lista" onClick={() => void armarFechar()}>
-            Fechar
+            Finalizar
           </button>
         )}
       </header>
