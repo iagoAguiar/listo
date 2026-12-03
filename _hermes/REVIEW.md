@@ -1,4 +1,23 @@
-# Review: cabeçalho diz Finalizar (R94) · f3b42f7
+# Review: chip do Finalizar (R95) · 2b4e570
+REVIEW: passou
+Data: 2026-12-03 · Fase: qa
+Validador: Iago, fala "1. Aprovado."
+
+## Evidência
+- Código em `2b4e570`. Teste em `85c4fff`. `src/ui/estilos.css` sem diff depois do commit.
+- `node --run test -- tests/aceite/chip-finalizar.test.tsx tests/aceite/fechar-cabecalho.test.tsx tests/aceite/fecha-movimento.test.tsx --maxWorkers=1 --fileParallelism=false` → 3 passed, 24s.
+- Aceite na tela publicada, 390px: fundo `rgb(30, 36, 48)`, texto `rgb(247, 241, 228)`, 44px, raio 2px. "Feira de sábado" inteiro, chip de 83px.
+- Mutação: não se aplica. A regra é visual. O oráculo lê a folha; a versão que lia cor de botão sem a folha ficou vermelha antes do CSS.
+
+## Achados
+1. [menor, fora desta fatia] CA-R31 continua divergente. Não bloqueia R95.
+
+## Veredito
+R95 passou. "Aprovado" publica. Sem `develop` (D-006).
+
+---
+
+
 REVIEW: passou
 Data: 2026-12-03 · Fase: qa
 Validador: Iago, fala "Aprovado"
