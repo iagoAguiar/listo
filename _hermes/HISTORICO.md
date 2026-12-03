@@ -131,6 +131,8 @@ Append-only. Uma linha por evento relevante, com data.
 - 2026-12-02 — Fala "Sim, finalizar". D-023 / A-23. Spec v13 (R94). O botão do cabeçalho e o título do passo passam a Finalizar. Unlock só no nome dos oráculos de R89 e R92, saiu antes do commit de código. `fechar-cabecalho` e `fecha-movimento` verdes. `main` não.
 - 2026-12-03 — Fala "Aprovado" sobre Finalizar. REVIEW: passou, código `f3b42f7`. Preview `:8448` despublicado. `main` não.
 - 2026-12-03 — Fala "Publique a alteração no site publico". `main` `f7b909e` no remoto. `gh-pages` `683f864`. Pages `built`. HTML público aponta `index-Dt1AMScP.js` e `index-h2z3eMJS.css`, ambos HTTP 200. O JS público tem "Finalizar" e não tem "Fechar?". O CSS público tem `fechar-lista` e `linha-flip`.
+- 2026-12-03 — Fala "1. Aprovado." REVIEW: passou, código `2b4e570`. Publica o chip. O primeiro oráculo lia `getComputedStyle` e o jsdom devolve cinza; reescrito para ler a regra no CSS, com unlock antes do código. `feature/chip-finalizar`: teste `85c4fff`, chip `2b4e570`. 4 testes verdes. No app publicado, 390px: fundo `rgb(30, 36, 48)`, texto `rgb(247, 241, 228)`, 44px, raio 2px. "Feira de sábado" inteiro, chip de 83px. `main` não.
+- 2026-12-03 — Fala "2- abri o link e ele não fez nada", e de novo no Chrome do computador. Causa medida: a aba abria escondida e o Chrome reduz o relógio a um disparo por segundo. Com a aba na frente, o risco desenha e desfaz (10 → 318 → 0 px) e o total atravessa. O estudo não usa mais animação de CSS. GSAP continua fora (D-025).
 
 
 
